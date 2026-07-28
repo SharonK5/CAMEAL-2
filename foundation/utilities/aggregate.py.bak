@@ -1,0 +1,23 @@
+"""
+Foundation — Aggregate
+Cluster of entities treated as a single unit with invariant rules.
+"""
+from dataclasses import dataclass, field
+from typing import List, Optional, Callable
+from uuid import UUID
+from knowledge.foundation.core.entity import Entity
+
+@dataclass
+class Aggregate:
+    """Cluster of entities treated as a single unit."""
+    root_id: UUID
+    entities: List[Entity] = field(default_factory=list)
+    invariant_rules: List[Callable[[], bool]] = field(default_factory=list)
+
+    def add_entity(self, entity: Entity) -> None:
+        """Add an entity to the aggregate."""
+        self.entities.append(entity)
+
+    def validate(self) -> bool:
+        """Validate all invariant rules."""
+        return all(rule() for rule in self.invariant_rules)

@@ -1,61 +1,108 @@
-module:
-  name: Context
-  package: context
-  version: 1.0.0
-  status: development
-  description: >
-    Multidimensional governance context subsystem for CAMEAL.
+# ==============================================================================
+# CAMEAL Kernel Context Subsystem Manifest
+# ==============================================================================
 
-author:
-  name: Sharon Kaitano
-  project: CAMEAL
-  license: MIT
+id: cameal.kernel.context
 
-dependencies:
-  required:
-    - kernel
+name: Kernel Context
 
-  optional:
-    - security
-    - repository
+description: >
+  Runtime context management subsystem for the CAMEAL Kernel.
+  Responsible for creating, validating, propagating, and managing
+  execution context throughout the request lifecycle.
 
-provides:
-  - GovernanceContext
-  - InstitutionalContext
-  - JurisdictionalContext
-  - SpatialContext
-  - TemporalContext
-  - OperationalContext
+version: 1.0.0
+api_version: 1.0
+
+status: stable
+
+author: CAMEAL Project
+
+license: Apache-2.0
+
+category: kernel
+
+type: runtime
+
+entry_point: cameal.kernel.context
+
+documentation:
+  readme: README.md
+  architecture: ARCHITECTURE.md
+  design: DESIGN.md
+  api: API.md
+  execution_flow: EXECUTION_FLOW.md
+
+public_api:
+  - ExecutionContext
+  - RequestContext
+  - WorkflowContext
+  - SecurityContext
+  - TraceContext
+  - ProvenanceContext
   - ContextBuilder
   - ContextValidator
+
+internal_components:
   - ContextRegistry
-  - ContextResolver
+  - ContextFactory
 
-consumed_by:
-  - security
-  - repository
-  - query
-  - analytics
-  - monitoring
-  - evaluation
-  - accountability
-  - learning
-  - adaptation
-  - rag
+dependencies:
+  kernel:
+    - lifecycle
+    - container
+    - events
 
-design:
-  immutable: true
-  thread_safe: true
-  ai_ready: true
-  yaml_ready: true
-  database_ready: true
-  extensible: true
+used_by:
+  - bootstrap
+  - orchestrator
+  - engine_manager
+  - workflow_manager
+  - repository_manager
+  - scheduler
 
-future_extensions:
-  - YAML registries
-  - Knowledge graphs
-  - Semantic reasoning
-  - GIS integration
-  - Climate data integration
-  - Enterprise governance
-  - Multi-agent systems
+provides:
+  - execution_context
+  - request_context
+  - security_context
+  - workflow_context
+  - trace_context
+  - provenance_context
+  - context_validation
+  - context_propagation
+
+lifecycle:
+
+  initialize: true
+
+  validate: true
+
+  boot: true
+
+  start: true
+
+  stop: true
+
+  shutdown: true
+
+observability:
+
+  metrics: true
+
+  tracing: true
+
+  logging: true
+
+  diagnostics: true
+
+thread_safe: true
+
+immutable_context: true
+
+supports_plugins: false
+
+supports_hot_reload: false
+
+test_directory: tests/
+
+version_file: version.py

@@ -1,0 +1,51 @@
+"""
+Foundation — Lifecycle State Machine
+Generic finite state machine for epistemic objects.
+"""
+from dataclasses import dataclass, field
+from typing import List, Dict, Optional, Callable, Any
+from enum import Enum, auto
+
+@dataclass
+class State:
+    """State definition."""
+    name: str
+    description: str = ""
+
+@dataclass
+class Transition:
+    """State transition definition."""
+    from_state: str
+    to_state: str
+    event: str
+    condition: Optional[str] = None
+    condition_fn: Optional[Callable[[Any], bool]] = None
+
+@dataclass
+class StateMachine:
+    """Finite state machine definition."""
+    states: List[State] = field(default_factory=list)
+    transitions: List[Transition] = field(default_factory=list)
+    initial_state: str = ""
+
+    def __post_init__(self):
+        self._transition_map: Dict[str, List[Transition]] = {}
+        for t in self.transitions:
+            self._transition_map.setdefault(t.from_state, []).append(t)
+
+    def get_transitions(self, from_state: str) -> List[Transition]:
+        """Get all valid transitions from a state."""
+        return self._transition_map.get(from_state, [])
+
+    def can_transition(self, from_state: str, to_state: str, context: Any = None) -> bool:
+        """Check if a transition is allowed."""
+        for t in self.get_transitions(from_state):
+            if t.to_state == to_state:
+                if t.condition_fn is not None and context is not None:
+                    return t.condition_fn(context)
+                return True
+        return False
+
+    def get_allowed_events(self, from_state: str) -> List[str]:
+        """Get all events that can trigger a transition from a state."""
+        return [t.event for t in self.get_transitions(from_state)]

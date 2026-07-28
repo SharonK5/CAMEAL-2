@@ -1,7 +1,7 @@
 import pytest
 
 from context.context import GovernanceContext
-from context.context_builder import ContextBuilder
+from context.engine.context_builder import ContextBuilder
 from context.institutional import InstitutionalContext
 from context.jurisdictional import JurisdictionalContext
 from context.operational import OperationalContext

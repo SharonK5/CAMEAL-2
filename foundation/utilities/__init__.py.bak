@@ -1,0 +1,18 @@
+"""
+Foundation Core Domain Primitives.
+"""
+from knowledge.foundation.core.entity import Entity
+from knowledge.foundation.core.aggregate import Aggregate
+from knowledge.foundation.core.knowledge_object import (
+    KnowledgeObject,
+    KnowledgeType,
+    KnowledgeStatus,
+)
+
+__all__ = [
+    "Entity",
+    "Aggregate",
+    "KnowledgeObject",
+    "KnowledgeType",
+    "KnowledgeStatus",
+]

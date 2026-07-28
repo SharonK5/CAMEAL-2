@@ -8,8 +8,8 @@ from query.query_builder import QueryBuilder
 from query.query_intent import QueryIntent
 
 # For context tests
-from context.context_builder import ContextBuilder
-from context.context_registry import ContextRegistry
+from context.engine.context_builder import ContextBuilder
+from context.registry.context_registry import ContextRegistry
 from context.institutional import InstitutionalContext
 from context.jurisdictional import JurisdictionalContext
 from context.spatial import SpatialContext

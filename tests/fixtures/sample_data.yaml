@@ -1,0 +1,36 @@
+# tests/fixtures/sample_data.yaml
+concepts:
+  - id: concept_001
+    name: Drought
+    description: Prolonged period of abnormally low rainfall
+    domain: climate
+  - id: concept_002
+    name: Vulnerability
+    description: Susceptibility to harm from climate events
+    domain: climate
+  - id: concept_003
+    name: Resilience
+    description: Ability to recover from shocks
+    domain: climate
+
+entities:
+  - id: entity_001
+    name: Kakamega County
+    type: location
+    description: County in western Kenya
+  - id: entity_002
+    name: Ministry of Agriculture
+    type: institution
+    description: Government ministry responsible for agriculture
+
+relationships:
+  - id: rel_001
+    source: Drought
+    target: Vulnerability
+    type: causes
+    weight: 0.8
+  - id: rel_002
+    source: Resilience
+    target: Vulnerability
+    type: mitigates
+    weight: 0.6

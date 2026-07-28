@@ -1,0 +1,77 @@
+cameal/
+│
+├── knowledge/                              # 📚 THE SOURCE OF TRUTH (AI Context)
+│   │
+│   ├── constitution/                       # RULES FOR AI (Governs everything below)
+│   │   ├── core/invariants.yaml           # e.g., AI confidence must be > 0.85
+│   │   ├── governance/ai_oversight.yaml   # When to involve humans
+│   │   └── context/                       # Operational, Spatial, etc. (used by AI)
+│   │
+│   ├── cross_cutting/ai/                   # 📜 AI POLICY DEFINITIONS
+│   │   ├── ai_governance.yaml             # Allowed models, risk tiers
+│   │   ├── model_risk.yaml                # Risk assessment for each model
+│   │   ├── explainability.yaml            # Requirements for SHAP/LIME/Chain-of-Thought
+│   │   └── human_oversight.yaml           # HITL triggers for AI decisions
+│   │
+│   ├── intelligence/                       # 🧠 AI KNOWLEDGE ASSETS
+│   │   ├── ontology/                      # Domain concepts (used by RAG)
+│   │   ├── prompts/                       # 📝 LLM Prompt Templates
+│   │   │   ├── drafting_prompts.yaml      # For policy briefs
+│   │   │   ├── explanation_prompts.yaml   # For Chain-of-Thought
+│   │   │   └── research_prompts.yaml      # For Q&A over evidence
+│   │   └── models/                        # 🤖 MODEL REGISTRY
+│   │       ├── llm_registry.yaml          # Available LLMs (Llama, GPT, etc.)
+│   │       ├── embedding_models.yaml      # Available Embedders
+│   │       └── ml_registry.yaml           # RandomForest, XGBoost, etc.
+│   │
+│   ├── evidence/                           # 📄 DATA FOR AI (RAG Context)
+│   │   ├── evidence_objects/               # The actual data (context tagged)
+│   │   └── confidence/                    # Confidence scores for evidence
+│   │
+│   └── parameters/                         # ⚙️ AI HYPERPARAMETERS
+│       ├── rag_params.yaml                # Chunk size, top-k retrieval, similarity threshold
+│       └── confidence.yaml                # Thresholds for AI outputs
+│
+├── pipeline/                               # ⚙️ THE EXECUTION ENGINE
+│   │
+│   ├── preprocessing/                      # (Basic) No heavy AI here, just text extraction.
+│   │
+│   ├── classification/                     # 🏷️ ML & STATISTICAL CLASSIFIERS
+│   │   ├── evidence_classifier/
+│   │   │   └── classifier.py              # Uses ML (Scikit-learn) to tag evidence
+│   │   └── intent_router/
+│   │       └── router.py                  # Uses LLM (zero-shot) or ML to parse query intent
+│   │
+│   ├── processing/                         # 🧠 CORE AI RUNTIME
+│   │   ├── inference/                     # (Shared AI utilities)
+│   │   │   ├── rag_pipeline.py            # ⭐ RAG: Chunking, Embedding, Retrieval
+│   │   │   ├── embeddings.py              # Vectorization interface (OpenAI, HuggingFace)
+│   │   │   ├── llm_client.py              # Unified API for calling LLMs (local or cloud)
+│   │   │   ├── ml_predictor.py            # Loads ML models for prediction
+│   │   │   └── vector_store/              # Chroma/FAISS database
+│   │   │
+│   │   ├── engines/                       # 🧩 SPECIALIZED AI AGENTS
+│   │   │   ├── meal_engine.py             # AI: Anomaly detection (Monitoring) + Root cause (Evaluation)
+│   │   │   ├── decision_engine.py         # AI: Simulates outcomes, risk scoring
+│   │   │   ├── drafting_engine.py         # ⭐ LLM + RAG: Generates policy briefs
+│   │   │   ├── research_engine.py         # ⭐ LLM + RAG: Q&A over evidence
+│   │   │   ├── prediction_engine.py       # ⭐ ML: Time-series forecasting
+│   │   │   ├── prescription_engine.py     # ⭐ LLM + ML: Generates recommendations
+│   │   │   ├── explanation_engine.py      # ⭐ LLM: Chain-of-Thought reasoning traces
+│   │   │   └── diagnosis_engine.py        # ML: Root-cause analysis
+│   │   │
+│   │   └── orchestration/                 # 🔀 AI AGENT ORCHESTRATOR
+│   │       └── agent_orchestrator.py      # 🕵️ Multi-agent system (AutoGen/LangGraph style)
+│   │                                        # Routes tasks to the correct engine, handles
+│   │                                        # complex chains (e.g., "Fetch data, draft report, check compliance")
+│   │
+│   ├── output/                             # AI-generated content
+│   └── feedback/                           # AI Learning (Retraining triggers)
+│
+├── engines/                                # (Optional root-level orchestrators)
+│   ├── enforcement_engine.py               # Checks if AI output violates constitution
+│   └── adaptation_engine.py                # Retrains ML models based on feedback
+│
+└── infrastructure/
+    └── observability/
+        └── ai_monitoring.py                # 💡 Tracks AI drift, token usage, latency

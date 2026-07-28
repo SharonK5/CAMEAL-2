@@ -1,0 +1,42 @@
+"""
+Foundation — Epistemic Validator
+Validation rules for epistemic state transitions.
+"""
+from datetime import datetime
+from typing import Optional, Any
+from knowledge.foundation.epistemic_state.epistemic_state import EpistemicState, EpistemicStatus
+from knowledge.foundation.epistemic_state.policy import EpistemicPolicy
+
+class EpistemicValidator:
+    """Validates epistemic state transitions and policies."""
+    def __init__(self, policy: Optional[EpistemicPolicy] = None):
+        self.policy = policy or EpistemicPolicy()
+
+    def validate_transition(self, state: EpistemicState, new_status: EpistemicStatus, evidence_present: bool = False) -> tuple[bool, str]:
+        """Validate if a transition is allowed under the current policy."""
+        # 1. Check if transition is valid in the state machine
+        if not state.can_transition_to(new_status):
+            return False, f"Invalid transition: {state.status} → {new_status}"
+
+        # 2. Check evidence requirement
+        if self.policy.require_evidence and not evidence_present:
+            return False, f"Evidence required for transition to {new_status}"
+
+        # 3. Check human review requirement
+        if self.policy.requires_human(new_status.value):
+            return False, f"Human review required for {new_status}"
+
+        return True, "Valid transition"
+
+    def check_decay(self, state: EpistemicState, current_time: datetime) -> bool:
+        """Check if the state has decayed (needs review)."""
+        if state.status in [EpistemicStatus.RETIRED, EpistemicStatus.SUPERSEDED]:
+            return False
+        age_days = (current_time - state.updated_at).days
+        return age_days > self.policy.review_interval_days
+
+    def requires_review(self, state: EpistemicState, current_time: datetime) -> bool:
+        """Check if the state requires review."""
+        if state.status == EpistemicStatus.UNKNOWN:
+            return False
+        return self.check_decay(state, current_time)

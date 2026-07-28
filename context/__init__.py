@@ -1,36 +1,78 @@
+# kernel/context/__init__.py
 """
-===============================================================================
-Context subsystem – governance contexts, providers, builders, and resolvers.
-===============================================================================
+CAMEAL Kernel Context.
+
+Execution context management for the CAMEAL Kernel.
+
+Provides immutable runtime context propagation, traceability, provenance,
+security, workflow, and request context.
+
+Public API:
+    - ExecutionContext
+    - RequestContext
+    - SecurityContext
+    - WorkflowContext
+    - TraceContext
+    - ProvenanceContext
+    - ContextBuilder
 """
 
-from .context import GovernanceContext
+from .execution_context import ExecutionContext
+from .request_context import RequestContext
+from .security_context import SecurityContext
+from .workflow_context import WorkflowContext
+from .trace_context import TraceContext
+from .provenance_context import ProvenanceContext
 from .context_builder import ContextBuilder
-from .context_cache import CachedContextProvider
-from .context_loader import ContextLoader
-from .context_provider import ContextProvider
-from .context_registry import ContextRegistry, ReadOnlyContextRegistry
-from .context_resolver import ContextResolver
-from .institutional import InstitutionalContext
-from .jurisdictional import JurisdictionalContext
-from .spatial import SpatialContext
-from .temporal import TemporalContext
-from .operational import OperationalContext
-from .yaml_context_provider import YamlContextProvider
+from .context_validator import ContextValidator
+from .context_registry import ContextRegistry
+
+from .exceptions import (
+    ContextError,
+    ContextValidationError,
+    ContextBuilderError,
+    ContextNotFoundError,
+    ContextRegistryError,
+)
+
+from .version import (
+    __version__,
+    __api_version__,
+    VERSION,
+    API_VERSION,
+    API_STATUS,
+    PACKAGE_NAME,
+    DESCRIPTION,
+    MIN_KERNEL_VERSION,
+    MAX_KERNEL_VERSION,
+    AUTHOR,
+    LICENSE,
+)
 
 __all__ = [
-    "GovernanceContext",
+    "ExecutionContext",
+    "RequestContext",
+    "SecurityContext",
+    "WorkflowContext",
+    "TraceContext",
+    "ProvenanceContext",
     "ContextBuilder",
-    "CachedContextProvider",
-    "ContextLoader",
-    "ContextProvider",
+    "ContextValidator",
     "ContextRegistry",
-    "ReadOnlyContextRegistry",
-    "ContextResolver",
-    "InstitutionalContext",
-    "JurisdictionalContext",
-    "SpatialContext",
-    "TemporalContext",
-    "OperationalContext",
-    "YamlContextProvider",
+    "ContextError",
+    "ContextValidationError",
+    "ContextBuilderError",
+    "ContextNotFoundError",
+    "ContextRegistryError",
+    "__version__",
+    "__api_version__",
+    "VERSION",
+    "API_VERSION",
+    "API_STATUS",
+    "PACKAGE_NAME",
+    "DESCRIPTION",
+    "MIN_KERNEL_VERSION",
+    "MAX_KERNEL_VERSION",
+    "AUTHOR",
+    "LICENSE",
 ]

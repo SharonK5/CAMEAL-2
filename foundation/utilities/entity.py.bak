@@ -1,0 +1,30 @@
+"""
+Foundation — Core Entity
+Base class for all domain objects with identity.
+INV-001: Entity is the root of all domain objects.
+"""
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from uuid import UUID, uuid4
+from typing import Optional
+
+@dataclass
+class Entity:
+    """Base class for all domain objects with identity."""
+    id: UUID = field(default_factory=uuid4)
+    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: Optional[datetime] = None
+    version: int = 1
+
+    def touch(self) -> None:
+        """Update the timestamp and increment version."""
+        self.updated_at = datetime.now(timezone.utc)
+        self.version += 1
+
+    def __hash__(self) -> int:
+        return hash(self.id)
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Entity):
+            return False
+        return self.id == other.id

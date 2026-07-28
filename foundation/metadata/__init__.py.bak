@@ -1,0 +1,11 @@
+"""
+Foundation — Metadata Management.
+"""
+from knowledge.foundation.metadata.model import MetadataModel, FieldDefinition
+from knowledge.foundation.metadata.registry import MetadataRegistry
+
+__all__ = [
+    "MetadataModel",
+    "FieldDefinition",
+    "MetadataRegistry",
+]

@@ -133,7 +133,7 @@ ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-python_files = ["test_*.py"]
+python_files = ["test_*.py", "*_test.py"]   # <-- added "*_test.py"
 addopts = "-ra"
 filterwarnings = [
     "ignore::DeprecationWarning"

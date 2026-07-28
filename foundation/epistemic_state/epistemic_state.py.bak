@@ -1,0 +1,72 @@
+"""
+Foundation — Epistemic State
+Epistemic status machine (truth progression).
+"""
+from enum import Enum, auto
+from dataclasses import dataclass, field
+from typing import Optional, List
+from datetime import datetime, timezone
+
+class EpistemicStatus(str, Enum):
+    """Epistemic status values."""
+    UNKNOWN = "UNKNOWN"
+    OBSERVED = "OBSERVED"
+    SUPPORTED = "SUPPORTED"
+    ASSERTED = "ASSERTED"
+    VALIDATED = "VALIDATED"
+    INSTITUTIONALIZED = "INSTITUTIONALIZED"
+    ACTIONABLE = "ACTIONABLE"
+    SUPERSEDED = "SUPERSEDED"
+    RETIRED = "RETIRED"
+
+@dataclass
+class EpistemicState:
+    """Epistemic state of a knowledge object."""
+    status: EpistemicStatus = EpistemicStatus.UNKNOWN
+    confidence: float = 0.0  # 0.0 to 1.0
+    updated_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    history: List[tuple] = field(default_factory=list)  # list of (from, to, timestamp, reason)
+
+    def transition_to(self, new_status: EpistemicStatus, reason: str = "") -> bool:
+        """Transition to a new epistemic status."""
+        if not self.can_transition_to(new_status):
+            return False
+
+        self.history.append((
+            self.status.value,
+            new_status.value,
+            datetime.now(timezone.utc),
+            reason
+        ))
+        self.status = new_status
+        self.updated_at = datetime.now(timezone.utc)
+        return True
+
+    def can_transition_to(self, new_status: EpistemicStatus) -> bool:
+        """Check if transition is valid."""
+        # Valid transitions based on YAML
+        valid_transitions = {
+            EpistemicStatus.UNKNOWN: [EpistemicStatus.OBSERVED, EpistemicStatus.RETIRED],
+            EpistemicStatus.OBSERVED: [EpistemicStatus.SUPPORTED, EpistemicStatus.RETIRED],
+            EpistemicStatus.SUPPORTED: [EpistemicStatus.ASSERTED, EpistemicStatus.RETIRED],
+            EpistemicStatus.ASSERTED: [EpistemicStatus.VALIDATED, EpistemicStatus.RETIRED],
+            EpistemicStatus.VALIDATED: [EpistemicStatus.INSTITUTIONALIZED, EpistemicStatus.SUPERSEDED, EpistemicStatus.RETIRED],
+            EpistemicStatus.INSTITUTIONALIZED: [EpistemicStatus.ACTIONABLE, EpistemicStatus.SUPERSEDED, EpistemicStatus.RETIRED],
+            EpistemicStatus.ACTIONABLE: [EpistemicStatus.SUPERSEDED, EpistemicStatus.RETIRED],
+            EpistemicStatus.SUPERSEDED: [EpistemicStatus.RETIRED],
+            EpistemicStatus.RETIRED: [],  # Terminal
+        }
+        return new_status in valid_transitions.get(self.status, [])
+
+    def is_active(self) -> bool:
+        """Check if the state is active (not terminal)."""
+        return self.status not in [EpistemicStatus.SUPERSEDED, EpistemicStatus.RETIRED]
+
+    def requires_human_review(self) -> bool:
+        """Check if this state requires human review."""
+        requires = [
+            EpistemicStatus.VALIDATED,
+            EpistemicStatus.INSTITUTIONALIZED,
+            EpistemicStatus.ACTIONABLE
+        ]
+        return self.status in requires

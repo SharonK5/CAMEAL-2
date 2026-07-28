@@ -1,0 +1,61 @@
+"""
+Foundation — Knowledge Object
+Base class for all institutional knowledge artifacts.
+INV-001: No KnowledgeObject without corresponding Assertion.
+INV-007: No epistemic object without ContextEnvelope.
+"""
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from typing import Optional, Any, Dict
+from enum import Enum
+from uuid import UUID, uuid4
+
+from knowledge.foundation.core.entity import Entity
+from knowledge.foundation.epistemic_state.epistemic_state import EpistemicState
+
+class KnowledgeType(str, Enum):
+    CONCEPT = "concept"
+    HYPOTHESIS = "hypothesis"
+    ASSERTION = "assertion"
+    DECISION = "decision"
+
+class KnowledgeStatus(str, Enum):
+    CANDIDATE = "candidate"
+    VALIDATED = "validated"
+    PROMOTED = "promoted"
+    DEPRECATED = "deprecated"
+    RETIRED = "retired"
+
+# Forward reference for ContextEnvelope (defined later in contracts)
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from knowledge.foundation.models.context_envelope import ContextEnvelope
+    from knowledge.core.provenance import ProvenanceChain
+
+@dataclass
+class KnowledgeObject(Entity):
+    """Base class for all institutional knowledge artifacts."""
+    type: KnowledgeType = KnowledgeType.CONCEPT
+    status: KnowledgeStatus = KnowledgeStatus.CANDIDATE
+    context_envelope: Optional[Any] = None  # ContextEnvelope
+    provenance: Optional[Any] = None  # ProvenanceChain
+    epistemic_state: Optional[EpistemicState] = None
+    payload: Dict[str, Any] = field(default_factory=dict)
+
+    def promote(self) -> None:
+        """Promote knowledge to the next status."""
+        if self.status == KnowledgeStatus.CANDIDATE:
+            self.status = KnowledgeStatus.VALIDATED
+        elif self.status == KnowledgeStatus.VALIDATED:
+            self.status = KnowledgeStatus.PROMOTED
+        self.touch()
+
+    def deprecate(self) -> None:
+        """Deprecate knowledge."""
+        self.status = KnowledgeStatus.DEPRECATED
+        self.touch()
+
+    def retire(self) -> None:
+        """Retire knowledge (terminal state)."""
+        self.status = KnowledgeStatus.RETIRED
+        self.touch()

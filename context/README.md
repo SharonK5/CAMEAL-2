@@ -1,162 +1,301 @@
-# Context Subsystem
-
-**Project:** CAMEAL (Context-Aware Monitoring, Evaluation, Accountability and Learning)
+# CAMEAL Kernel Context
 
 ## Overview
 
-The Context subsystem provides the semantic foundation for CAMEAL.
+The **Kernel Context** subsystem provides the execution context for every request processed by the CAMEAL runtime.
 
-Rather than treating context as simple metadata, CAMEAL models context as a multidimensional governance environment that influences decision-making, evidence interpretation, monitoring, evaluation, accountability, learning, and adaptation.
+It is responsible for creating, validating, propagating, and managing immutable execution context as requests move through the kernel and the engine pipeline.
 
-Every major subsystem—including Repository, Query, Security, Analytics, Monitoring, Evaluation, Accountability, Learning, Adaptation, and RAG—consumes the Context subsystem.
+The Context subsystem is **the shared state carrier of the runtime**. It enables secure, deterministic, explainable, and traceable execution without allowing engines to share mutable state.
 
----
-
-## Objectives
-
-The Context subsystem is responsible for:
-
-- Representing governance environments
-- Providing contextual metadata for decisions
-- Supporting contextual reasoning
-- Standardizing contextual information across CAMEAL
-- Enabling contextual retrieval
-- Supporting future semantic and AI reasoning
+The Context subsystem contains **no business logic**. It only carries execution state.
 
 ---
 
-## Governance Dimensions
+# Design Goals
 
-CAMEAL currently models governance context through five primary dimensions.
+The Context subsystem is designed around six principles.
 
-### Institutional
-
-Represents organizations and governance structures.
-
-Examples:
-
-- Ministry
-- County Government
-- NGO
-- University
-- Cooperative
-- Enterprise
+1. **Immutable execution state**
+2. **Complete traceability**
+3. **Separation of runtime from domain state**
+4. **Deterministic execution**
+5. **Explainable processing**
+6. **Safe context propagation**
 
 ---
 
-### Jurisdictional
+# Responsibilities
 
-Represents applicable governance domains.
-
-Examples:
-
-- Country
-- County
-- District
-- Administrative Region
-- Regulatory Authority
-
----
-
-### Spatial
-
-Represents geographical context.
-
-Examples:
-
-- Coordinates
-- Administrative boundaries
-- Watersheds
-- Agricultural zones
-- Climate zones
+| Responsibility | Description |
+|---------------|-------------|
+| Context Creation | Creates execution contexts for incoming requests |
+| Context Validation | Validates context integrity |
+| Context Propagation | Passes context through every engine |
+| Trace Management | Maintains request tracing |
+| Provenance Tracking | Carries evidence lineage |
+| Workflow State | Maintains execution progress |
+| Security Context | Carries identity and authorization metadata |
+| Request Metadata | Stores runtime metadata |
+| Diagnostics Support | Supplies tracing and metrics information |
 
 ---
 
-### Temporal
+# What the Context Subsystem Does NOT Do
 
-Represents time.
+The Context subsystem does **not** perform:
 
-Examples:
+- Authentication
+- Authorization
+- Policy Evaluation
+- Retrieval
+- Reasoning
+- Machine Learning
+- RAG
+- LLM Prompting
+- Monitoring
+- Evaluation
+- Learning
+- Adaptation
 
-- Timestamp
-- Reporting period
-- Project phase
-- Fiscal year
-- Season
-- Forecast horizon
-
----
-
-### Operational
-
-Represents execution context.
-
-Examples:
-
-- Workflow
-- Environment
-- Deployment profile
-- Emergency mode
-- Runtime state
+These responsibilities belong to their respective engines.
 
 ---
 
-## Core Components
+# Core Context Types
 
-- GovernanceContext
-- InstitutionalContext
-- JurisdictionalContext
-- SpatialContext
-- TemporalContext
-- OperationalContext
-- ContextBuilder
-- ContextValidator
-- ContextRegistry
-- ContextResolver
+The subsystem manages multiple specialized contexts.
 
----
-
-## Dependencies
-
-Required:
-
-- kernel
-
-Uses:
-
-- Python Standard Library
+| Context | Purpose |
+|----------|---------|
+| ExecutionContext | Overall runtime state |
+| RequestContext | Request metadata |
+| SecurityContext | Identity, roles, permissions |
+| WorkflowContext | Current workflow state |
+| TraceContext | Distributed tracing |
+| ProvenanceContext | Evidence lineage |
 
 ---
 
-## Consumers
+# Context Lifecycle
 
-- security
-- repository
-- query
-- analytics
-- monitoring
-- evaluation
-- accountability
-- learning
-- adaptation
-- rag
+Every request creates a new immutable execution context.
+
+```
+Incoming Request
+        │
+        ▼
+Create Execution Context
+        │
+        ▼
+Validate
+        │
+        ▼
+Attach Trace Information
+        │
+        ▼
+Attach Security Context
+        │
+        ▼
+Attach Workflow Context
+        │
+        ▼
+Propagate Through Engines
+        │
+        ▼
+Return Final Context
+```
+
+Each engine receives an immutable context and produces a new derived context.
 
 ---
 
-## Design Principles
+# Runtime Flow
 
-- Immutable
-- Strongly typed
-- Extensible
-- Framework independent
-- AI compatible
-- Deterministic
-- Testable
+```
+Request
+
+      │
+
+      ▼
+
+Execution Context
+
+      │
+
+      ▼
+
+Security Engine
+
+      │
+
+      ▼
+
+Retrieval Engine
+
+      │
+
+      ▼
+
+Reasoning Engine
+
+      │
+
+      ▼
+
+Monitoring Engine
+
+      │
+
+      ▼
+
+Evaluation Engine
+
+      │
+
+      ▼
+
+Accountability Engine
+
+      │
+
+      ▼
+
+Learning Engine
+
+      │
+
+      ▼
+
+Adaptation Engine
+
+      │
+
+      ▼
+
+Response
+```
+
+The context accompanies every stage of execution.
 
 ---
 
-## Status
+# Context Ownership
 
-Development Phase
+The Context subsystem owns only runtime state.
 
-Version 1.0.0
+| State | Owner |
+|---------|-------|
+| Identity | Security Context |
+| Trace IDs | Trace Context |
+| Workflow Status | Workflow Context |
+| Evidence Provenance | Provenance Context |
+| Runtime Metadata | Request Context |
+
+Domain objects remain inside repositories.
+
+---
+
+# Immutability
+
+Contexts are immutable.
+
+Instead of modifying context,
+
+```
+Context A
+
+↓
+
+Engine
+
+↓
+
+Context B
+```
+
+This enables:
+
+- deterministic execution
+- replay
+- auditability
+- thread safety
+- distributed execution
+
+---
+
+# Runtime Guarantees
+
+The Context subsystem guarantees:
+
+- immutable execution state
+- deterministic propagation
+- end-to-end traceability
+- provenance preservation
+- thread safety
+- engine isolation
+- workflow consistency
+- reproducible execution
+
+---
+
+# Extension Model
+
+Additional context types may be added as plugins.
+
+Examples include:
+
+- TenantContext
+- SessionContext
+- GeoContext
+- ComplianceContext
+- ExperimentContext
+- SimulationContext
+
+The Kernel automatically propagates registered context types.
+
+---
+
+# Example
+
+```python
+from cameal.kernel.context import ExecutionContext
+
+context = ExecutionContext(
+    request_id="REQ-1001",
+    trace_id="TRACE-abc123",
+    workflow="policy_review"
+)
+
+response = kernel.execute(request, context)
+```
+
+---
+
+# Relationship to Other Kernel Components
+
+```
+Kernel
+   │
+   ├── Container
+   ├── Lifecycle
+   ├── Events
+   ├── Context
+   ├── Managers
+   ├── Scheduler
+   └── Orchestrator
+```
+
+The Context subsystem is shared by every runtime component.
+
+---
+
+# Version
+
+Current Version
+
+**1.0.0**
+
+Public API Status
+
+**Stable**

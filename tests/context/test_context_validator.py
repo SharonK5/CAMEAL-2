@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 
 from context.context import GovernanceContext
-from context.context_builder import ContextBuilder
+from context.engine.context_builder import ContextBuilder
 from context.context_validator import ContextValidator
 from context.institutional import InstitutionalContext
 from context.jurisdictional import JurisdictionalContext

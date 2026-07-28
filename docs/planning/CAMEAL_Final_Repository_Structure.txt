@@ -1,0 +1,169 @@
+CAMEAL/
+
+├── kernel/
+│   ├── lifecycle/
+│   ├── runtime/
+│   ├── configuration/
+│   ├── service_registry/
+│   ├── dependency/
+│   └── exceptions/
+│
+├── security/
+│   ├── identity/
+│   ├── authentication/
+│   ├── authorization/
+│   ├── access_control/
+│   ├── input_security/
+│   ├── ai_security/
+│   ├── data_security/
+│   ├── audit/
+│   └── threat_detection/
+│
+├── governance/
+│   ├── policies/
+│   ├── rules/
+│   ├── controls/
+│   ├── accountability/
+│   ├── compliance/
+│   ├── human_review/
+│   ├── explainability/
+│   └── decision_records/
+│
+├── events/
+│   ├── schemas/
+│   ├── publishers/
+│   ├── subscribers/
+│   ├── event_store/
+│   └── handlers/
+│
+├── shared/
+│   ├── classification/
+│   │   ├── asset_classifier/
+│   │   ├── query_classifier/
+│   │   ├── sector_classifier/
+│   │   └── domain_classifier/
+│   │
+│   ├── context/
+│   │   ├── spatial/
+│   │   ├── temporal/
+│   │   ├── institutional/
+│   │   └── jurisdiction/
+│   │
+│   ├── metadata/
+│   ├── ontology/
+│   ├── schemas/
+│   ├── provenance/
+│   ├── validation/
+│   ├── embeddings/
+│   └── ranking/
+│
+├── ingestion/
+│   ├── connectors/
+│   │   ├── documents/
+│   │   ├── databases/
+│   │   ├── APIs/
+│   │   ├── sensors/
+│   │   └── datasets/
+│   │
+│   ├── pipelines/
+│   │
+│   ├── preprocessing/
+│   │   ├── ocr/
+│   │   ├── cleaning/
+│   │   ├── parsing/
+│   │   └── normalization/
+│   │
+│   ├── extraction/
+│   │   ├── metadata/
+│   │   ├── entities/
+│   │   ├── concepts/
+│   │   └── relationships/
+│   │
+│   ├── quality/
+│   │   ├── deduplication/
+│   │   ├── validation/
+│   │   └── confidence/
+│   │
+│   ├── transformation/
+│   │   ├── chunking/
+│   │   ├── embedding/
+│   │   └── indexing/
+│   │
+│   └── registry/
+│
+├── repository/
+│   ├── source/
+│   │   └── original_immutable_assets/
+│   │
+│   ├── evidence/
+│   │
+│   ├── knowledge/
+│   │
+│   ├── context/
+│   │
+│   ├── intelligence/
+│   │   ├── rag/
+│   │   ├── vector_store/
+│   │   └── retrieval_history/
+│   │
+│   ├── analytics/
+│   │
+│   ├── decisions/
+│   │
+│   ├── models/
+│   │
+│   ├── quarantine/
+│   │
+│   └── archive/
+│
+├── query/
+│   ├── query_processor/
+│   ├── intent_detection/
+│   ├── context_resolution/
+│   ├── retrieval/
+│   ├── reasoning/
+│   ├── answer_generation/
+│   └── confidence/
+│
+├── workflow/
+│   ├── definitions/
+│   ├── execution/
+│   ├── tasks/
+│   ├── approvals/
+│   ├── escalations/
+│   └── state_management/
+│
+├── intelligence/
+│   ├── rag/
+│   ├── llm/
+│   ├── machine_learning/
+│   ├── predictive_models/
+│   ├── simulation/
+│   ├── digital_twin/
+│   ├── advisory/
+│   └── recommendation/
+│
+├── analytics/
+│   ├── descriptive/
+│   ├── diagnostic/
+│   ├── predictive/
+│   ├── prescriptive/
+│   └── visualization/
+│
+├── meal/
+│   ├── monitoring/
+│   ├── evaluation/
+│   ├── accountability/
+│   └── learning/
+│
+├── interfaces/
+│   ├── api/
+│   ├── dashboard/
+│   ├── integrations/
+│   └── reporting/
+│
+└── deployment/
+    ├── docker/
+    ├── cloud/
+    ├── offline/
+    └── configuration/

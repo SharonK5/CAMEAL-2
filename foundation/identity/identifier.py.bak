@@ -1,0 +1,35 @@
+"""
+Foundation — Identity Management
+Globally unique identifier generator.
+"""
+from enum import Enum
+from uuid import UUID, uuid4
+from typing import Optional
+
+class IdentifierScheme(str, Enum):
+    UUID = "UUID"
+    URN = "URN"
+    URI = "URI"
+
+class Identifier:
+    """Globally unique identifier generator."""
+    def __init__(self, scheme: IdentifierScheme = IdentifierScheme.UUID):
+        self.scheme = scheme
+
+    def generate(self) -> UUID:
+        """Generate a new identifier."""
+        return uuid4()
+
+    @staticmethod
+    def from_string(value: str) -> UUID:
+        """Parse a string to UUID."""
+        return UUID(value)
+
+    @staticmethod
+    def is_valid(value: str) -> bool:
+        """Check if a string is a valid UUID."""
+        try:
+            UUID(value)
+            return True
+        except ValueError:
+            return False
