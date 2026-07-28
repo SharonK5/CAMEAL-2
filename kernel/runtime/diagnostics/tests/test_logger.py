@@ -1,6 +1,6 @@
 # kernel/diagnostics/tests/test_logger.py
 import pytest
-from kernel.diagnostics.base.logger import Logger
+from kernel.runtime.diagnostics.base.logger import Logger
 
 
 def test_log_event():

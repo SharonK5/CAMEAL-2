@@ -6,9 +6,9 @@ from uuid import uuid4
 from security.services.authorization.default_authorization_service import (
     DefaultAuthorizationService,
 )
-from security.services.base.security_context import SecurityContext
-from security.services.base.security_decision import DecisionType
-from security.services.base.lifecycle import ServiceState, HealthStatus
+from security.services.core.security_context import SecurityContext
+from security.services.core.security_decision import DecisionType
+from security.services.core.lifecycle import ServiceState, HealthStatus
 
 from security.authorization.models import (
     AuthorizationResult,

@@ -18,8 +18,8 @@ from abc import abstractmethod
 
 from services.service import Service
 
-from query.execution.execution_context import ExecutionContext
-from query.query_request import QueryRequest
+from query.core.execution_context import ExecutionContext
+from query.response.query_request import QueryRequest
 from .analytics_result import AnalyticsResult
 
 

@@ -1,8 +1,8 @@
 # kernel/bootstrap/tests/test_dependency_graph.py
 import pytest
 
-from kernel.bootstrap.dependency_graph import DependencyGraph
-from kernel.bootstrap.exceptions import DependencyError
+from kernel.runtime.bootstrap.dependency_graph import DependencyGraph
+from kernel.runtime.bootstrap.exceptions import DependencyError
 
 
 class TestDependencyGraph:

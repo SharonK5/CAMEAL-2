@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import Mock
 
-from query.execution import StageRegistry
+from query.core import StageRegistry
 
 
 def test_register_and_get():

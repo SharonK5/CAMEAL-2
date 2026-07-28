@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from query.query_request import QueryRequest
+from query.response.query_request import QueryRequest
 
 from .contracts import StageResult
 from .execution_context import ExecutionContext

@@ -12,8 +12,8 @@ License: MIT
 
 from __future__ import annotations
 
-from query.execution.execution_context import ExecutionContext
-from query.query_request import QueryRequest
+from query.core.execution_context import ExecutionContext
+from query.response.query_request import QueryRequest
 from .analytics_result import AnalyticsResult
 
 from .analytics_service import AnalyticsService

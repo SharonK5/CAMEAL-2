@@ -3,8 +3,8 @@ import pytest
 from unittest.mock import Mock
 from uuid import uuid4
 
-from kernel.orchestrator.router import Router
-from kernel.orchestrator.exceptions import WorkflowNotFoundError
+from kernel.orchestration.router import Router
+from kernel.orchestration.exceptions import WorkflowNotFoundError
 from kernel.models import Request
 
 

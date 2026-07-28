@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from context.context import GovernanceContext          # new import
+from context.engine.context import GovernanceContext          # new import
 from .query_intent import QueryIntent
 
 

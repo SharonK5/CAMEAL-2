@@ -2,7 +2,7 @@
 import pytest
 from unittest.mock import Mock, patch
 
-from kernel.bootstrap import Bootstrap
+from kernel.runtime.bootstrap import Bootstrap
 from kernel.kernel import Kernel
 
 

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Sequence
 
-from query.query_request import QueryRequest
+from query.response.query_request import QueryRequest
 from .execution_context import ExecutionContext
 from .execution_stage_registry import ReadOnlyExecutionStageRegistry
 from .stage import ExecutionStage

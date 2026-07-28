@@ -1,5 +1,5 @@
 import pytest
-from kernel.diagnostics.base.tracer import Tracer
+from kernel.runtime.diagnostics.base.tracer import Tracer
 
 
 def test_trace_event():

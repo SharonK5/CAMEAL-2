@@ -3,8 +3,8 @@ import pytest
 from unittest.mock import Mock
 
 from security.services.risk.default_risk_service import DefaultRiskService
-from security.services.base.security_context import SecurityContext
-from security.services.base.lifecycle import ServiceState, HealthStatus
+from security.services.core.security_context import SecurityContext
+from security.services.core.lifecycle import ServiceState, HealthStatus
 from security.risk.models import (
     RiskRequest,
     RiskResult,

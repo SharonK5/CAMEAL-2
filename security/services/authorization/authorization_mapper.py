@@ -3,7 +3,7 @@
 Mapper for converting authorization domain objects to service-layer objects.
 """
 
-from security.services.base.security_decision import SecurityDecision, DecisionType, Evidence
+from security.services.core.security_decision import SecurityDecision, DecisionType, Evidence
 from security.authorization.models import AuthorizationResult, AuthorizationDecisionType, AuthorizationEvidence
 
 

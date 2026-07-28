@@ -2,11 +2,11 @@
 import pytest
 from unittest.mock import Mock, patch
 
-from kernel.plugins.loader import PluginLoader
-from kernel.plugins.registry import PluginRegistry
-from kernel.plugins.manifest import PluginManifest
-from kernel.plugins.base.plugin import Plugin
-from kernel.plugins.exceptions import PluginLoadError   # ✅ added
+from kernel.runtime.plugins.loader import PluginLoader
+from kernel.runtime.plugins.registry import PluginRegistry
+from kernel.runtime.plugins.manifest import PluginManifest
+from kernel.runtime.plugins.base.plugin import Plugin
+from kernel.runtime.plugins.exceptions import PluginLoadError   # ✅ added
 from kernel.container import Container
 from kernel.lifecycle import HealthStatus
 

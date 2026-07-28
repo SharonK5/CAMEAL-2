@@ -2,9 +2,9 @@
 import pytest
 from unittest.mock import Mock
 
-from kernel.plugins.activator import PluginActivator
-from kernel.plugins.base.plugin import Plugin
-from kernel.plugins.exceptions import PluginRegistrationError
+from kernel.runtime.plugins.activator import PluginActivator
+from kernel.runtime.plugins.base.plugin import Plugin
+from kernel.runtime.plugins.exceptions import PluginRegistrationError
 from kernel.providers import ProviderRegistry
 from kernel.managers import EngineManager, WorkflowManager, SchedulerManager
 from kernel.lifecycle import HealthStatus

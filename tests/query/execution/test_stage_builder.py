@@ -1,8 +1,8 @@
 import pytest
 
-from query.execution import StageRegistry, StageResolver, StageBuilder, Pipeline
-from query.execution.stage import Stage
-from query.execution.contracts import StageResult
+from query.core import StageRegistry, StageResolver, StageBuilder, Pipeline
+from query.core.stage import Stage
+from query.core.contracts import StageResult
 
 
 class DummyStage(Stage):

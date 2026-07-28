@@ -3,8 +3,8 @@ import pytest
 import tempfile
 import os
 
-from kernel.bootstrap.discovery import Discovery
-from kernel.bootstrap.exceptions import DiscoveryError
+from kernel.runtime.bootstrap.discovery import Discovery
+from kernel.runtime.bootstrap.exceptions import DiscoveryError
 
 
 class TestDiscovery:

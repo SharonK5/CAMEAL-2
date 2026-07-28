@@ -2,8 +2,8 @@
 import pytest
 from unittest.mock import Mock
 
-from kernel.bootstrap.registrar import Registrar
-from kernel.bootstrap.exceptions import RegistrationError
+from kernel.runtime.bootstrap.registrar import Registrar
+from kernel.runtime.bootstrap.exceptions import RegistrationError
 from kernel.managers import EngineManager, RepositoryManager, WorkflowManager
 
 

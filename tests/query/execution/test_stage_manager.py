@@ -1,8 +1,8 @@
 import pytest
 from unittest.mock import Mock
 
-from query.execution import StageManager, ExecutionStage
-from query.execution.contracts import StageResult
+from query.core import StageManager, ExecutionStage
+from query.core.contracts import StageResult
 
 
 class DummyStage(ExecutionStage):

@@ -14,9 +14,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from context.context import GovernanceContext
+from context.engine.context import GovernanceContext
 from context.registry.context_registry import ContextRegistry
-from context.context_resolver import ContextResolver
+from context.engine.context_resolver import ContextResolver
 from .query_intent import QueryIntent
 from .query_request import QueryRequest
 

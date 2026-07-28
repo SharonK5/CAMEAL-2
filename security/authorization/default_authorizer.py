@@ -11,7 +11,7 @@ from .models import (
     AuthorizationEvidence,
     AuthorizationReasonCode,
 )
-from security.services.base.lifecycle import HealthStatus
+from security.services.core.lifecycle import HealthStatus
 
 
 class DefaultAuthorizer(Authorizer):

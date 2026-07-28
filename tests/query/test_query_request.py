@@ -1,5 +1,5 @@
-from query.query_intent import QueryIntent
-from query.query_request import QueryRequest
+from query.intent.query_intent import QueryIntent
+from query.response.query_request import QueryRequest
 
 
 def make_request():

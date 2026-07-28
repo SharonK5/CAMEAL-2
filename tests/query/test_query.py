@@ -10,8 +10,8 @@ License: MIT
 
 from __future__ import annotations
 
-from query.query import Query
-from query.query_intent import QueryIntent
+from query.retrieval.query import Query
+from query.intent.query_intent import QueryIntent
 
 
 class DummyQuery(Query):

@@ -1,13 +1,13 @@
 import pytest
 
-from query.execution.pipeline import ExecutionPipeline
-from query.execution.stage import ExecutionStage
-from query.execution.execution_context import ExecutionContext
-from query.execution.exceptions import DuplicateStageError
+from query.core.pipeline import ExecutionPipeline
+from query.core.stage import ExecutionStage
+from query.core.execution_context import ExecutionContext
+from query.core.exceptions import DuplicateStageError
 
-from query.query_request import QueryRequest
-from query.query_response import QueryResponse
-from query.query_intent import QueryIntent
+from query.response.query_request import QueryRequest
+from query.response.query_response import QueryResponse
+from query.intent.query_intent import QueryIntent
 
 
 def make_request():

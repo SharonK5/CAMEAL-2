@@ -1,8 +1,8 @@
 # kernel/workflows/tests/test_parser.py
 import pytest
 
-from kernel.workflows.parser.yaml_parser import WorkflowYAMLParser
-from kernel.workflows.base.exceptions import WorkflowValidationError
+from kernel.runtime.workflows.parser.yaml_parser import WorkflowYAMLParser
+from kernel.runtime.workflows.base.exceptions import WorkflowValidationError
 
 
 class TestWorkflowYAMLParser:

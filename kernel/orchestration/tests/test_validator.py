@@ -4,9 +4,9 @@
 import pytest
 from unittest.mock import Mock
 
-from kernel.orchestrator.validator import Validator
-from kernel.orchestrator.pipeline import Pipeline
-from kernel.orchestrator.exceptions import PlanValidationError
+from kernel.orchestration.validator import Validator
+from kernel.orchestration.pipeline import Pipeline
+from kernel.orchestration.exceptions import PlanValidationError
 
 
 class TestValidator:

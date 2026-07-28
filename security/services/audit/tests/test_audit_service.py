@@ -4,8 +4,8 @@ from unittest.mock import Mock
 from uuid import uuid4
 
 from security.services.audit.default_audit_service import DefaultAuditService
-from security.services.base.security_context import SecurityContext
-from security.services.base.lifecycle import ServiceState, HealthStatus
+from security.services.core.security_context import SecurityContext
+from security.services.core.lifecycle import ServiceState, HealthStatus
 from security.audit.models import AuditEvent, AuditResult, AuditRequest, AuditCategory, AuditSeverity, AuditOutcome
 
 

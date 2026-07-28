@@ -13,7 +13,7 @@ License: MIT
 from __future__ import annotations
 
 from security.identity.authorization_request import AuthorizationRequest
-from context.context import GovernanceContext
+from context.engine.context import GovernanceContext
 from security.governance.policy import Policy
 from security.core.risk_level import RiskLevel
 

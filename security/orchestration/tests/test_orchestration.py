@@ -16,8 +16,8 @@ from security.orchestration.models import (
 from security.orchestration.decision_pipeline import DecisionPipeline
 from security.orchestration.decision_fusion import DecisionFusion
 from security.orchestration.recommendation_engine import RecommendationEngine
-from security.services.base.security_decision import SecurityDecision, DecisionType, Evidence
-from security.services.base.security_context import SecurityContext
+from security.services.core.security_decision import SecurityDecision, DecisionType, Evidence
+from security.services.core.security_context import SecurityContext
 
 
 def _decision(decision_type: DecisionType, confidence: float, rationale: str) -> SecurityDecision:

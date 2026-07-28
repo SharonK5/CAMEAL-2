@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from typing import Tuple
 
-from security.services.base.security_context import SecurityContext
-from security.services.base.security_decision import SecurityDecision
-from security.services.base.lifecycle import HealthStatus
+from security.services.core.security_context import SecurityContext
+from security.services.core.security_decision import SecurityDecision
+from security.services.core.lifecycle import HealthStatus
 
 from security.policy.policy_engine import PolicyEngine
 from security.policy.policy_provider import PolicyRepositoryProvider

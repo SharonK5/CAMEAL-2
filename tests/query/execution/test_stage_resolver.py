@@ -1,9 +1,9 @@
 import pytest
 from unittest.mock import Mock
 
-from query.execution import StageRegistry, StageResolver, ExecutionContext
-from query.query_request import QueryRequest
-from query.execution.stage import Stage
+from query.core import StageRegistry, StageResolver, ExecutionContext
+from query.response.query_request import QueryRequest
+from query.core.stage import Stage
 
 
 def test_resolve_returns_all_stages_in_registration_order():

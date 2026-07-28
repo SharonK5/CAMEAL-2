@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple, Union
 from uuid import UUID, uuid4
 
 from security.core.exceptions import SecurityValidationError
-from security.services.base.security_decision import SecurityDecision
+from security.services.core.security_decision import SecurityDecision
 
 
 class OrchestrationDecisionType(str, Enum):

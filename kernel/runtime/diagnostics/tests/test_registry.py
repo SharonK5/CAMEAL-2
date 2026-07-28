@@ -1,6 +1,6 @@
 # kernel/diagnostics/tests/test_registry.py
 import pytest
-from kernel.diagnostics.registry import DiagnosticsRegistry
+from kernel.runtime.diagnostics.registry import DiagnosticsRegistry
 from kernel.lifecycle import HealthStatus
 
 

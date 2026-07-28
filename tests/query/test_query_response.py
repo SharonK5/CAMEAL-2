@@ -6,7 +6,7 @@ Tests for query.query_response
 
 import pytest
 
-from query.query_response import QueryResponse
+from query.response.query_response import QueryResponse
 
 
 def make_response():

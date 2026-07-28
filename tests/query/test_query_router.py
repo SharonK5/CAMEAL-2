@@ -6,10 +6,10 @@ Tests for query.query_router
 
 import pytest
 
-from query.query_intent import QueryIntent
-from query.query_request import QueryRequest
-from query.query_response import QueryResponse
-from query.query_router import QueryRouter
+from query.intent.query_intent import QueryIntent
+from query.response.query_request import QueryRequest
+from query.response.query_response import QueryResponse
+from query.retrieval.query_router import QueryRouter
 
 
 def handler(request):

@@ -14,8 +14,8 @@ from __future__ import annotations
 
 import warnings
 
-from query.query_request import QueryRequest
-from query.query_response import QueryResponse
+from query.response.query_request import QueryRequest
+from query.response.query_response import QueryResponse
 
 from .execution_context import ExecutionContext
 from .exceptions import DuplicateStageError

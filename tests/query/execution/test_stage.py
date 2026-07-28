@@ -1,9 +1,9 @@
-from query.execution.stage import ExecutionStage
-from query.execution.execution_context import ExecutionContext
+from query.core.stage import ExecutionStage
+from query.core.execution_context import ExecutionContext
 
-from query.query_request import QueryRequest
-from query.query_response import QueryResponse
-from query.query_intent import QueryIntent
+from query.response.query_request import QueryRequest
+from query.response.query_response import QueryResponse
+from query.intent.query_intent import QueryIntent
 
 
 class DummyStage(ExecutionStage):

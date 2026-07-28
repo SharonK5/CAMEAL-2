@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from typing import Any, Dict, Optional
 
-from security.services.base.security_context import SecurityContext
-from security.services.base.security_result import SecurityResult
-from security.services.base.lifecycle import HealthStatus
+from security.services.core.security_context import SecurityContext
+from security.services.core.security_result import SecurityResult
+from security.services.core.lifecycle import HealthStatus
 
 from security.authentication.authenticator import Authenticator
 from security.authentication.audit_logger import AuditLogger

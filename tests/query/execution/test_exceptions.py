@@ -1,4 +1,4 @@
-from query.execution.exceptions import (
+from query.core.exceptions import (
     ExecutionError,
     StageExecutionError,
     PipelineExecutionError,

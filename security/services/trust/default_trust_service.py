@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from security.services.base.security_context import SecurityContext
-from security.services.base.security_decision import SecurityDecision
-from security.services.base.lifecycle import HealthStatus
+from security.services.core.security_context import SecurityContext
+from security.services.core.security_decision import SecurityDecision
+from security.services.core.lifecycle import HealthStatus
 
 from security.trust.trust_engine import TrustEngine
 from security.trust.trust_provider import TrustProvider

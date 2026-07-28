@@ -8,8 +8,8 @@ for all information assets used by CAMEAL decision‑support capabilities.
 The public API is exposed via `api.py`. Use:
 
     from repository import RawRepository, EvidenceRepository, ...
-    from repository.events import RepositoryEvent, RawDocumentCreated
-    from repository.providers import StorageProvider
+    from repository.asset_repository.legacy import RepositoryEvent, RawDocumentCreated
+    from repository.asset_repository.legacy import StorageProvider
 """
 
 # Core foundation

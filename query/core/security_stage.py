@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Protocol, runtime_checkable
 
-from query.query_request import QueryRequest
+from query.response.query_request import QueryRequest
 
 from .base_stage import BaseStage
 from .contracts import SecurityResult

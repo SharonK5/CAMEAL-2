@@ -1,4 +1,4 @@
-from query.execution.contracts import StageResult
+from query.core.contracts import StageResult
 
 
 def test_create():

@@ -5,8 +5,8 @@ import os
 import json
 import yaml
 
-from kernel.bootstrap import Configuration
-from kernel.bootstrap.exceptions import ConfigurationError
+from kernel.runtime.bootstrap import Configuration
+from kernel.runtime.bootstrap.exceptions import ConfigurationError
 
 
 class TestConfiguration:

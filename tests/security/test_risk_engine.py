@@ -6,7 +6,7 @@ Tests for security.risk_engine
 """
 
 from security.identity.authorization_request import AuthorizationRequest
-from context.context import GovernanceContext
+from context.engine.context import GovernanceContext
 from security.identity.permissions import Permission
 from security.governance.policy import Policy
 from security.core.risk_engine import RiskEngine

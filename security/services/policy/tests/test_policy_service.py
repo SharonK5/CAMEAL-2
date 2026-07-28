@@ -3,8 +3,8 @@ import pytest
 from unittest.mock import Mock
 
 from security.services.policy.default_policy_service import DefaultPolicyService
-from security.services.base.security_context import SecurityContext
-from security.services.base.lifecycle import ServiceState, HealthStatus
+from security.services.core.security_context import SecurityContext
+from security.services.core.lifecycle import ServiceState, HealthStatus
 from security.policy.models import (
     PolicyRequest,
     PolicyResult,

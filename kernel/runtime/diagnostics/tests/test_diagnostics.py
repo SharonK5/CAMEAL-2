@@ -1,8 +1,8 @@
 # kernel/diagnostics/tests/test_diagnostics.py
 import pytest
 from unittest.mock import Mock
-from kernel.diagnostics import Diagnostics, DiagnosticsRegistry
-from kernel.diagnostics.lifecycle import DiagnosticsLifecycle
+from kernel.runtime.diagnostics import Diagnostics, DiagnosticsRegistry
+from kernel.runtime.diagnostics.lifecycle import DiagnosticsLifecycle
 from kernel.events.event import Event
 from kernel.lifecycle import HealthStatus
 

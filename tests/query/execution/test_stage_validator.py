@@ -1,9 +1,9 @@
 import pytest
 from unittest.mock import Mock
 
-from query.execution import StageValidator
-from query.execution.stage import Stage
-from query.execution.contracts import StageResult
+from query.core import StageValidator
+from query.core.stage import Stage
+from query.core.contracts import StageResult
 
 
 class DummyStage(Stage):

@@ -7,10 +7,10 @@ Tests for AnalyticsStage
 import pytest
 from unittest.mock import Mock
 
-from query.execution import AnalyticsStage, ExecutionContext, ContextKeys
+from query.core import AnalyticsStage, ExecutionContext, ContextKeys
 from services.analytics import AnalyticsResult
-from query.query_request import QueryRequest
-from query.query_intent import QueryIntent
+from query.response.query_request import QueryRequest
+from query.intent.query_intent import QueryIntent
 
 
 class DescriptiveAnalytics:

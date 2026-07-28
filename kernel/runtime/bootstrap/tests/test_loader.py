@@ -1,8 +1,8 @@
 # kernel/bootstrap/tests/test_loader.py
 import pytest
 
-from kernel.bootstrap.loader import Loader
-from kernel.bootstrap.exceptions import LoaderError
+from kernel.runtime.bootstrap.loader import Loader
+from kernel.runtime.bootstrap.exceptions import LoaderError
 
 
 class DummyClass:

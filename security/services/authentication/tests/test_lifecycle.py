@@ -4,7 +4,7 @@ from unittest.mock import Mock
 from security.services.authentication.default_authentication_service import (
     DefaultAuthenticationService,
 )
-from security.services.base.lifecycle import ServiceState, HealthStatus
+from security.services.core.lifecycle import ServiceState, HealthStatus
 
 
 def test_service_lifecycle():

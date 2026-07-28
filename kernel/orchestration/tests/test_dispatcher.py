@@ -4,8 +4,8 @@
 import pytest
 from unittest.mock import Mock
 
-from kernel.orchestrator.dispatcher import Dispatcher
-from kernel.orchestrator.exceptions import EngineNotFoundError, DispatcherError
+from kernel.orchestration.dispatcher import Dispatcher
+from kernel.orchestration.exceptions import EngineNotFoundError, DispatcherError
 
 
 class TestDispatcher:

@@ -1,6 +1,6 @@
 # kernel/plugins/tests/test_plugin.py
 import pytest
-from kernel.plugins.base.plugin import Plugin
+from kernel.runtime.plugins.base.plugin import Plugin
 from kernel.lifecycle import Lifecycle
 
 

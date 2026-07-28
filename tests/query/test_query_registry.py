@@ -6,10 +6,10 @@ Tests for query.query_registry
 
 import pytest
 
-from query.query_builder import QueryBuilder
-from query.query_intent import QueryIntent
-from query.query_registry import QueryRegistry
-from query.query_request import QueryRequest
+from query.retrieval.query_builder import QueryBuilder
+from query.intent.query_intent import QueryIntent
+from query.retrieval.query_registry import QueryRegistry
+from query.response.query_request import QueryRequest
 
 
 def make_query(identifier="query001", query_text="test query"):

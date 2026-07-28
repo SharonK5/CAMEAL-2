@@ -1,7 +1,7 @@
 # kernel/diagnostics/tests/test_health.py
 import pytest
 
-from kernel.diagnostics.base.health_checker import HealthChecker
+from kernel.runtime.diagnostics.base.health_checker import HealthChecker
 from kernel.lifecycle import HealthStatus
 
 

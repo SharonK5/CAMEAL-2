@@ -3,13 +3,13 @@ import pytest
 from datetime import datetime, timezone
 from uuid import UUID
 
-from security.services.base.exceptions import ServiceValidationError
-from security.services.base.security_decision import (
+from security.services.core.exceptions import ServiceValidationError
+from security.services.core.security_decision import (
     DecisionType,
     Evidence,
     SecurityDecision,
 )
-from security.services.base.security_result import SecurityResult
+from security.services.core.security_result import SecurityResult
 
 
 # ------------------------------------------------------------------

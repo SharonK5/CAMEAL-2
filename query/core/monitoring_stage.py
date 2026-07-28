@@ -14,7 +14,7 @@ from .context_keys import ContextKeys
 from .contracts import StageResult
 from .execution_context import ExecutionContext
 from .stage import ExecutionStage
-from query.query_request import QueryRequest
+from query.response.query_request import QueryRequest
 
 
 class MonitoringStage(ExecutionStage):

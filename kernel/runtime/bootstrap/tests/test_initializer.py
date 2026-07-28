@@ -2,8 +2,8 @@
 import pytest
 from unittest.mock import Mock
 
-from kernel.bootstrap.initializer import Initializer
-from kernel.bootstrap.exceptions import InitializationError
+from kernel.runtime.bootstrap.initializer import Initializer
+from kernel.runtime.bootstrap.exceptions import InitializationError
 from kernel.lifecycle import Lifecycle, HealthStatus
 
 

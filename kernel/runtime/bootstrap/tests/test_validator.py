@@ -2,8 +2,8 @@
 import pytest
 from unittest.mock import Mock
 
-from kernel.bootstrap.validator import Validator
-from kernel.bootstrap.exceptions import ValidationError
+from kernel.runtime.bootstrap.validator import Validator
+from kernel.runtime.bootstrap.exceptions import ValidationError
 
 
 class TestValidator:

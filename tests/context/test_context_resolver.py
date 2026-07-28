@@ -12,7 +12,7 @@ import pytest
 
 from context.engine.context_builder import ContextBuilder
 from context.registry.context_registry import ContextRegistry
-from context.context_resolver import ContextResolver
+from context.engine.context_resolver import ContextResolver
 from context.institutional import InstitutionalContext
 from context.jurisdictional import JurisdictionalContext
 from context.spatial import SpatialContext

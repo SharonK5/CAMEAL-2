@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from typing import Any, Tuple
 
-from security.services.base.security_context import SecurityContext
-from security.services.base.security_decision import SecurityDecision
-from security.services.base.lifecycle import HealthStatus
+from security.services.core.security_context import SecurityContext
+from security.services.core.security_decision import SecurityDecision
+from security.services.core.lifecycle import HealthStatus
 
 from security.audit.audit_provider import AuditProvider
 from security.audit.audit_engine import AuditEngine

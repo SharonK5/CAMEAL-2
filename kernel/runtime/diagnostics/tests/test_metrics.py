@@ -1,7 +1,7 @@
 # kernel/diagnostics/tests/test_metrics.py
 import pytest
 
-from kernel.diagnostics.base.metrics_collector import MetricsCollector
+from kernel.runtime.diagnostics.base.metrics_collector import MetricsCollector
 
 
 class TestMetricsCollector:

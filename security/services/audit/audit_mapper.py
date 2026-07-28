@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from security.services.base.security_decision import SecurityDecision, DecisionType, Evidence
+from security.services.core.security_decision import SecurityDecision, DecisionType, Evidence
 from security.audit.models import AuditResult
 
 

@@ -12,8 +12,8 @@ from uuid import UUID
 
 import pytest
 
-from security.services.base.exceptions import ServiceValidationError
-from security.services.base.security_context import (
+from security.services.core.exceptions import ServiceValidationError
+from security.services.core.security_context import (
     PrincipalType,
     SecurityContext,
 )

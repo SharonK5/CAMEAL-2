@@ -1,9 +1,9 @@
 # kernel/workflows/tests/test_registry.py
 import pytest
 
-from kernel.workflows.registry.workflow_registry import WorkflowRegistry
-from kernel.workflows.base.workflow import Workflow
-from kernel.workflows.base.exceptions import WorkflowNotFoundError, WorkflowValidationError
+from kernel.runtime.workflows.registry.workflow_registry import WorkflowRegistry
+from kernel.runtime.workflows.base.workflow import Workflow
+from kernel.runtime.workflows.base.exceptions import WorkflowNotFoundError, WorkflowValidationError
 
 
 class TestWorkflowRegistry:

@@ -2,10 +2,10 @@
 import pytest
 from unittest.mock import Mock
 
-from repository.data_memory.evidence_repository import EvidenceRepository
-from repository.data_memory.evidence_repository.models import EvidenceObject, EvidenceClaim
-from repository.foundation.exceptions import ValidationError, DuplicateEntityError
-from repository.foundation.models import HealthStatus
+from repository.asset_repository.legacy.evidence_repository import EvidenceRepository
+from repository.asset_repository.legacy.evidence_repository.models import EvidenceObject, EvidenceClaim
+from repository.asset_repository.legacy.exceptions import ValidationError, DuplicateEntityError
+from repository.asset_repository.legacy.models import HealthStatus
 
 
 class TestEvidenceRepository:

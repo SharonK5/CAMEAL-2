@@ -6,11 +6,11 @@ Tests for query.query_engine
 
 import pytest
 
-from query.query_engine import QueryEngine
-from query.query_router import QueryRouter
-from query.query_request import QueryRequest
-from query.query_response import QueryResponse
-from query.query_intent import QueryIntent
+from query.retrieval.query_engine import QueryEngine
+from query.retrieval.query_router import QueryRouter
+from query.response.query_request import QueryRequest
+from query.response.query_response import QueryResponse
+from query.intent.query_intent import QueryIntent
 
 
 def make_request():

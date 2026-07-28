@@ -6,9 +6,9 @@ Default Monitoring Service
 
 from __future__ import annotations
 
-from query.execution import MonitoringService, ExecutionContext, ContextKeys
-from query.execution.contracts import MonitoringResult
-from query.query_request import QueryRequest
+from query.core import MonitoringService, ExecutionContext, ContextKeys
+from query.core.contracts import MonitoringResult
+from query.response.query_request import QueryRequest
 
 
 class DefaultMonitoringService(MonitoringService):

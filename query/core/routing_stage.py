@@ -6,7 +6,7 @@ Module: query.execution.routing_stage
 
 from __future__ import annotations
 
-from query.query_router import QueryRouter
+from query.retrieval.query_router import QueryRouter
 
 from .context_keys import ContextKeys
 from .contracts import RoutingResult

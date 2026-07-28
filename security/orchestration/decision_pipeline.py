@@ -6,8 +6,8 @@ from typing import Dict, Optional, Any
 from datetime import datetime, timezone
 from uuid import uuid4  # ADDED
 
-from security.services.base.security_context import SecurityContext
-from security.services.base.security_decision import SecurityDecision
+from security.services.core.security_context import SecurityContext
+from security.services.core.security_decision import SecurityDecision
 from security.services.authentication.authentication_service import AuthenticationService
 from security.services.authorization.authorization_service import AuthorizationService
 from security.services.policy.policy_service import PolicyService

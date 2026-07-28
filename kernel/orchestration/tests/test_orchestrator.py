@@ -3,8 +3,8 @@ import pytest
 from unittest.mock import Mock, patch
 from uuid import uuid4
 
-from kernel.orchestrator.orchestrator import Orchestrator
-from kernel.orchestrator.exceptions import OrchestratorError, PlanValidationError
+from kernel.orchestration.orchestrator import Orchestrator
+from kernel.orchestration.exceptions import OrchestratorError, PlanValidationError
 from kernel.models import Request
 from kernel.lifecycle import HealthStatus
 

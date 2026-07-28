@@ -1,10 +1,10 @@
 import pytest
 from unittest.mock import Mock
 
-from query.execution import RepositoryStage, ExecutionContext, ContextKeys
-from query.execution.contracts import RepositoryResult
-from query.query_request import QueryRequest
-from query.query_intent import QueryIntent
+from query.core import RepositoryStage, ExecutionContext, ContextKeys
+from query.core.contracts import RepositoryResult
+from query.response.query_request import QueryRequest
+from query.intent.query_intent import QueryIntent
 
 
 class DummyRepositoryManager:

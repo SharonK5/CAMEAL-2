@@ -8,7 +8,7 @@ Resolves GovernanceContext for execution.
 
 from __future__ import annotations
 
-from context.context_resolver import ContextResolver
+from context.engine.context_resolver import ContextResolver
 
 from .context_keys import ContextKeys
 from .contracts import StageResult

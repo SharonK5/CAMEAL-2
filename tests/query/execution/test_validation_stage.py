@@ -1,10 +1,10 @@
-from query.execution.execution_context import ExecutionContext
-from query.execution.validation_stage import ValidationStage
-from query.execution.context_keys import ContextKeys  # new import
+from query.core.execution_context import ExecutionContext
+from query.core.validation_stage import ValidationStage
+from query.core.context_keys import ContextKeys  # new import
 
-from query.query_intent import QueryIntent
-from query.query_request import QueryRequest
-from query.query_validator import QueryValidator
+from query.intent.query_intent import QueryIntent
+from query.response.query_request import QueryRequest
+from query.retrieval.query_validator import QueryValidator
 
 
 def make_request():

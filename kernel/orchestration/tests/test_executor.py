@@ -4,9 +4,9 @@
 import pytest
 from unittest.mock import Mock
 
-from kernel.orchestrator.executor import Executor
-from kernel.orchestrator.pipeline import Pipeline
-from kernel.orchestrator.exceptions import ExecutionError
+from kernel.orchestration.executor import Executor
+from kernel.orchestration.pipeline import Pipeline
+from kernel.orchestration.exceptions import ExecutionError
 
 
 class TestExecutor:

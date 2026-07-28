@@ -1,4 +1,4 @@
-from query.execution.contracts import SecurityResult
+from query.core.contracts import SecurityResult
 
 
 def test_allowed():

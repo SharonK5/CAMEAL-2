@@ -2,8 +2,8 @@
 import pytest
 from unittest.mock import Mock, patch
 
-from kernel.bootstrap.builder import Builder
-from kernel.bootstrap.configuration import Configuration
+from kernel.runtime.bootstrap.builder import Builder
+from kernel.runtime.bootstrap.configuration import Configuration
 
 
 class TestBuilder:

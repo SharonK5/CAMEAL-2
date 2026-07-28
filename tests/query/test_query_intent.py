@@ -4,7 +4,7 @@ Tests for query.query_intent
 ===============================================================================
 """
 
-from query.query_intent import QueryIntent
+from query.intent.query_intent import QueryIntent
 
 
 def test_unique_values():

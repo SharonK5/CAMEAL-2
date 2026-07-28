@@ -2,8 +2,8 @@
 import tempfile
 import yaml
 from pathlib import Path
-from kernel.plugins.discovery import PluginDiscovery
-from kernel.plugins.exceptions import PluginError
+from kernel.runtime.plugins.discovery import PluginDiscovery
+from kernel.runtime.plugins.exceptions import PluginError
 
 
 class TestPluginDiscovery:

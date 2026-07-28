@@ -29,7 +29,7 @@ class OperationalContext:
 # -----------------------------------------------------------------------------
 # Real imports
 # -----------------------------------------------------------------------------
-from context.context import GovernanceContext
+from context.engine.context import GovernanceContext
 from context.institutional import InstitutionalContext
 
 

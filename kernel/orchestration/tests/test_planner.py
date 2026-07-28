@@ -4,8 +4,8 @@
 import pytest
 from unittest.mock import Mock
 
-from kernel.orchestrator.planner import Planner
-from kernel.orchestrator.exceptions import PlanValidationError
+from kernel.orchestration.planner import Planner
+from kernel.orchestration.exceptions import PlanValidationError
 
 
 class TestPlanner:

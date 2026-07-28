@@ -14,9 +14,9 @@ License: MIT
 
 from __future__ import annotations
 
-from query.query_request import QueryRequest
-from query.query_response import QueryResponse
-from query.query_validator import QueryValidator
+from query.response.query_request import QueryRequest
+from query.response.query_response import QueryResponse
+from query.retrieval.query_validator import QueryValidator
 
 from .execution_context import ExecutionContext
 from .stage import ExecutionStage

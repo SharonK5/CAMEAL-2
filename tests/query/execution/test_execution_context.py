@@ -1,5 +1,5 @@
-from query.execution.execution_context import ExecutionContext
-from query.execution.context_keys import ContextKeys
+from query.core.execution_context import ExecutionContext
+from query.core.context_keys import ContextKeys
 
 
 def test_set_get():

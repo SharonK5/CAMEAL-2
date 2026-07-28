@@ -4,8 +4,8 @@ Tests for query.query_builder
 ===============================================================================
 """
 
-from query.query_builder import QueryBuilder
-from query.query_intent import QueryIntent
+from query.retrieval.query_builder import QueryBuilder
+from query.intent.query_intent import QueryIntent
 
 # For context tests
 from context.engine.context_builder import ContextBuilder

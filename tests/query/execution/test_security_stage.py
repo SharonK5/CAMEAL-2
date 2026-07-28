@@ -1,12 +1,12 @@
 import pytest
 from unittest.mock import Mock
 
-from query.execution.context_keys import ContextKeys
-from query.execution.contracts import SecurityResult
-from query.execution.execution_context import ExecutionContext
-from query.execution.security_stage import SecurityStage
-from query.query_intent import QueryIntent
-from query.query_request import QueryRequest
+from query.core.context_keys import ContextKeys
+from query.core.contracts import SecurityResult
+from query.core.execution_context import ExecutionContext
+from query.core.security_stage import SecurityStage
+from query.intent.query_intent import QueryIntent
+from query.response.query_request import QueryRequest
 
 
 def test_security_stage_execute_success():

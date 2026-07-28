@@ -6,7 +6,7 @@ Mapper for converting policy domain objects to service-layer objects.
 from uuid import uuid4
 from datetime import datetime, timezone
 
-from security.services.base.security_decision import SecurityDecision, DecisionType, Evidence
+from security.services.core.security_decision import SecurityDecision, DecisionType, Evidence
 from security.policy.models import PolicyResult, PolicyDecisionType
 
 

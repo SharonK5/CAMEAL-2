@@ -7,8 +7,8 @@ from datetime import datetime, timezone
 from security.services.authentication.default_authentication_service import (
     DefaultAuthenticationService,
 )
-from security.services.base.security_context import SecurityContext
-from security.services.base.security_result import SecurityResult
+from security.services.core.security_context import SecurityContext
+from security.services.core.security_result import SecurityResult
 from security.authentication.models import (
     Identity,
     IdentityType,

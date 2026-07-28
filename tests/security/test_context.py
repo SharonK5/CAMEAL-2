@@ -4,7 +4,7 @@ Tests for context.context (security integration)
 ===============================================================================
 """
 
-from context.context import GovernanceContext
+from context.engine.context import GovernanceContext
 
 
 def test_defaults():

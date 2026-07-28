@@ -13,7 +13,7 @@ from security.authorization.models import (
     AuthorizationDecisionType,
     AuthorizationReasonCode,
 )
-from security.services.base.lifecycle import HealthStatus
+from security.services.core.lifecycle import HealthStatus
 
 
 def test_default_authorizer_evaluate():

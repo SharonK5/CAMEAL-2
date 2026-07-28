@@ -1,10 +1,10 @@
 import pytest
 from unittest.mock import Mock
 
-from query.execution import ContextStage, ExecutionContext, ContextKeys
-from query.execution.contracts import StageResult
-from query.query_request import QueryRequest
-from query.query_intent import QueryIntent
+from query.core import ContextStage, ExecutionContext, ContextKeys
+from query.core.contracts import StageResult
+from query.response.query_request import QueryRequest
+from query.intent.query_intent import QueryIntent
 from context import GovernanceContext
 
 

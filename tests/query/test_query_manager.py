@@ -6,10 +6,10 @@ Tests for query.query_manager
 
 import pytest
 
-from query.query_builder import QueryBuilder
-from query.query_intent import QueryIntent
-from query.query_manager import QueryManager
-from query.query_request import QueryRequest
+from query.retrieval.query_builder import QueryBuilder
+from query.intent.query_intent import QueryIntent
+from query.retrieval.query_manager import QueryManager
+from query.response.query_request import QueryRequest
 
 
 def make_query(identifier="query001", query_text="Climate Search"):

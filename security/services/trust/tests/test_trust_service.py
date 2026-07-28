@@ -5,8 +5,8 @@ from types import MappingProxyType
 from datetime import datetime, timezone, timedelta
 
 from security.services.trust.default_trust_service import DefaultTrustService
-from security.services.base.security_context import SecurityContext
-from security.services.base.lifecycle import ServiceState, HealthStatus
+from security.services.core.security_context import SecurityContext
+from security.services.core.lifecycle import ServiceState, HealthStatus
 from security.trust.models import (
     TrustSignal,
     TrustSignalType,

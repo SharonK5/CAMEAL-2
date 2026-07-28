@@ -6,9 +6,9 @@ Tests for query.query_validator
 
 import pytest
 
-from query.query_intent import QueryIntent
-from query.query_request import QueryRequest
-from query.query_validator import QueryValidator
+from query.intent.query_intent import QueryIntent
+from query.response.query_request import QueryRequest
+from query.retrieval.query_validator import QueryValidator
 
 
 def make_request():
