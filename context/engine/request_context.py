@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 from uuid import UUID, uuid4
 
-from .exceptions import ContextValidationError
+from ..exceptions.exceptions import ContextValidationError
 
 
 @dataclass(frozen=True)

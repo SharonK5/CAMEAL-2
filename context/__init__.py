@@ -1,33 +1,60 @@
-# kernel/context/__init__.py
 """
-CAMEAL Kernel Context.
-
-Execution context management for the CAMEAL Kernel.
-
-Provides immutable runtime context propagation, traceability, provenance,
-security, workflow, and request context.
-
-Public API:
-    - ExecutionContext
-    - RequestContext
-    - SecurityContext
-    - WorkflowContext
-    - TraceContext
-    - ProvenanceContext
-    - ContextBuilder
+CAMEAL Context Package
 """
+# Providers
+from .providers.context_provider import ContextProvider
+from .providers.cached_context_provider import CachedContextProvider
+from .providers.yaml_context_provider import YamlContextProvider
+from .providers.context_loader import ContextLoader
+from .providers.context_resolver import ContextResolver
 
-from .execution_context import ExecutionContext
-from .request_context import RequestContext
-from .security_context import SecurityContext
-from .workflow_context import WorkflowContext
-from .trace_context import TraceContext
-from .provenance_context import ProvenanceContext
-from .context_builder import ContextBuilder
-from .context_validator import ContextValidator
-from .context_registry import ContextRegistry
+# Registry & Ontology
+from .registry.registry_service import RegistryService
+from .ontology.ontology_service import ContextOntologyService
+from .context_registry import ContextRegistry, ReadOnlyContextRegistry
 
-from .exceptions import (
+# Manager (governance context)
+from .manager import (
+    ContextManager,
+    ContextBuilder,
+    ContextMerger,
+    ContextResolver as ManagerResolver,
+    ContextLifecycle,
+    ContextLifecycleState,
+    ContextSnapshot,
+    ContextFactory,
+    ContextService,
+)
+
+# Validators
+from .validators.context_validator import ContextValidator
+from .validators.spatial_validator import SpatialValidator
+
+# Infrastructure
+from .infrastructure.cache.context_cache import ContextCache
+
+# Engine (runtime context)
+from .engine.execution_context_validator import ExecutionContextValidator
+from .engine.context_builder import ContextBuilder as ExecutionContextBuilder
+from .engine.execution_context import ExecutionContext
+from .engine.request_context import RequestContext
+from .engine.security_context import SecurityContext
+from .engine.workflow_context import WorkflowContext
+from .engine.trace_context import TraceContext
+from .engine.provenance_context import ProvenanceContext
+from .engine.validation import ContextValidator as RuntimeContextValidator
+from .engine.governance_builder import GovernanceBuilder
+from .engine.stages import ContextStage, InvalidContextTransition
+
+# Inference & Confidence
+from .inference import InferenceTrace
+from .confidence import ContextConfidenceAggregator
+
+# Governance
+from .governance import GovernanceContext, ConfidenceDecisionGate, GovernanceDecision
+
+# Exceptions
+from .exceptions.exceptions import (
     ContextError,
     ContextValidationError,
     ContextBuilderError,
@@ -35,44 +62,63 @@ from .exceptions import (
     ContextRegistryError,
 )
 
-from .version import (
-    __version__,
-    __api_version__,
-    VERSION,
-    API_VERSION,
-    API_STATUS,
-    PACKAGE_NAME,
-    DESCRIPTION,
-    MIN_KERNEL_VERSION,
-    MAX_KERNEL_VERSION,
-    AUTHOR,
-    LICENSE,
-)
+# Version
+from .versioning.version import __version__, VERSION
 
 __all__ = [
+    # Providers
+    "ContextProvider",
+    "CachedContextProvider",
+    "YamlContextProvider",
+    "ContextLoader",
+    "ContextResolver",
+    # Registry & Ontology
+    "RegistryService",
+    "ContextOntologyService",
+    "ContextRegistry",
+    "ReadOnlyContextRegistry",
+    # Manager
+    "ContextManager",
+    "ContextBuilder",
+    "ContextMerger",
+    "ManagerResolver",
+    "ContextLifecycle",
+    "ContextLifecycleState",
+    "ContextSnapshot",
+    "ContextFactory",
+    "ContextService",
+    # Validators
+    "ContextValidator",
+    "SpatialValidator",
+    # Infrastructure
+    "ContextCache",
+    # Engine (runtime)
+    "ExecutionContextValidator",
+    "ExecutionContextBuilder",
     "ExecutionContext",
     "RequestContext",
     "SecurityContext",
     "WorkflowContext",
     "TraceContext",
     "ProvenanceContext",
-    "ContextBuilder",
-    "ContextValidator",
-    "ContextRegistry",
+    "RuntimeContextValidator",
+    "GovernanceBuilder",
+    "ContextStage",
+    "InvalidContextTransition",
+    # Inference & Confidence
+    "InferenceTrace",
+    "ContextConfidenceAggregator",
+    # Governance
+    "GovernanceContext",
+    "ConfidenceDecisionGate",
+    "GovernanceDecision",
+    # Exceptions
     "ContextError",
     "ContextValidationError",
     "ContextBuilderError",
     "ContextNotFoundError",
     "ContextRegistryError",
+    # Version
     "__version__",
-    "__api_version__",
     "VERSION",
-    "API_VERSION",
-    "API_STATUS",
-    "PACKAGE_NAME",
-    "DESCRIPTION",
-    "MIN_KERNEL_VERSION",
-    "MAX_KERNEL_VERSION",
-    "AUTHOR",
-    "LICENSE",
 ]

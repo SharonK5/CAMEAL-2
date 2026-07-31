@@ -6,7 +6,7 @@ Provenance context – evidence lineage.
 from dataclasses import dataclass, field
 from typing import Dict, List
 
-from .exceptions import ContextValidationError
+from ..exceptions.exceptions import ContextValidationError
 
 
 @dataclass(frozen=True)

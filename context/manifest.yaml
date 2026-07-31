@@ -1,108 +1,277 @@
-# ==============================================================================
-# CAMEAL Kernel Context Subsystem Manifest
-# ==============================================================================
+# ============================================================
+# CAMEAL Context Registry Manifest
+# ============================================================
 
-id: cameal.kernel.context
+manifest_version: "1.0.0"
 
-name: Kernel Context
+repository:
+  id: "cameal-context"
+  name: "CAMEAL Context Registry"
+  version: "1.0.0"
 
-description: >
-  Runtime context management subsystem for the CAMEAL Kernel.
-  Responsible for creating, validating, propagating, and managing
-  execution context throughout the request lifecycle.
+  type: "context_intelligence_service"
 
-version: 1.0.0
-api_version: 1.0
+  description: >
+    Shared context intelligence layer responsible for defining,
+    resolving, enriching, validating, and propagating contextual
+    information across CAMEAL repositories, services, and workflows.
 
-status: stable
+  owner: "CAMEAL"
 
-author: CAMEAL Project
+  status: "stable"
 
-license: Apache-2.0
 
-category: kernel
+# ============================================================
+# Purpose and Responsibilities
+# ============================================================
 
-type: runtime
+purpose:
 
-entry_point: cameal.kernel.context
+  primary_function:
+    - "Define context dimensions"
+    - "Resolve contextual relationships"
+    - "Enrich assets and knowledge objects"
+    - "Validate contextual completeness"
+    - "Maintain context lineage"
 
-documentation:
-  readme: README.md
-  architecture: ARCHITECTURE.md
-  design: DESIGN.md
-  api: API.md
-  execution_flow: EXECUTION_FLOW.md
+  responsibilities:
 
-public_api:
-  - ExecutionContext
-  - RequestContext
-  - WorkflowContext
-  - SecurityContext
-  - TraceContext
-  - ProvenanceContext
-  - ContextBuilder
-  - ContextValidator
+    - id: "CTX-001"
+      name: "Context Definition"
+      description: >
+        Maintains authoritative definitions of CAMEAL context dimensions.
 
-internal_components:
-  - ContextRegistry
-  - ContextFactory
+    - id: "CTX-002"
+      name: "Context Resolution"
+      description: >
+        Determines applicable context for assets, knowledge,
+        queries, and decisions.
+
+    - id: "CTX-003"
+      name: "Context Propagation"
+      description: >
+        Transfers validated context between related objects.
+
+
+# ============================================================
+# Core Context Dimensions
+# ============================================================
+
+dimensions:
+
+  core:
+    - spatial
+    - temporal
+    - jurisdictional
+    - institutional
+    - operational
+
+  extensions:
+    - environmental
+    - socioeconomic
+    - technological
+    - political
+    - cultural
+    - demographic
+    - legal
+    - security
+    - infrastructure
+
+
+# ============================================================
+# Components
+# ============================================================
+
+components:
+
+  registry:
+    path: "registry/"
+    description:
+      "Context dimension definitions and controlled vocabularies."
+
+  engine:
+    path: "engine/"
+    description:
+      "Context resolution, enrichment, inference, and conflict handling."
+
+  ontology:
+    path: "ontology/"
+    description:
+      "Semantic relationships between context entities."
+
+  validators:
+    path: "validators/"
+    description:
+      "Context quality and consistency validation."
+
+  provenance:
+    path: "provenance/"
+    description:
+      "Context lineage and transformation history."
+
+  services:
+    path: "services/"
+    description:
+      "Context APIs and service interfaces."
+
+
+# ============================================================
+# Integration Dependencies
+# ============================================================
 
 dependencies:
-  kernel:
-    - lifecycle
-    - container
-    - events
 
-used_by:
-  - bootstrap
-  - orchestrator
-  - engine_manager
-  - workflow_manager
-  - repository_manager
-  - scheduler
+  repositories:
 
-provides:
-  - execution_context
-  - request_context
-  - security_context
-  - workflow_context
-  - trace_context
-  - provenance_context
-  - context_validation
-  - context_propagation
+    source_repository:
+      required: true
+      purpose:
+        "Provides source metadata and origin information."
 
-lifecycle:
+    catalogs:
+      required: true
+      purpose:
+        "Provides discoverable asset metadata."
 
-  initialize: true
+    assets_repository:
+      required: true
+      purpose:
+        "Provides physical asset references."
 
-  validate: true
+    knowledge_repository:
+      required: true
+      purpose:
+        "Consumes enriched context for reasoning."
 
-  boot: true
 
-  start: true
+  services:
 
-  stop: true
+    query_engine:
+      required: false
 
-  shutdown: true
+    intelligence_engine:
+      required: false
 
-observability:
+    security_service:
+      required: true
 
-  metrics: true
 
-  tracing: true
+# ============================================================
+# Interfaces
+# ============================================================
 
-  logging: true
+interfaces:
 
-  diagnostics: true
+  api:
+    type: "REST"
+    version: "v1"
 
-thread_safe: true
+  events:
 
-immutable_context: true
+    publishes:
+      - "context.created"
+      - "context.updated"
+      - "context.validated"
 
-supports_plugins: false
+    subscribes:
+      - "asset.registered"
+      - "knowledge.created"
 
-supports_hot_reload: false
 
-test_directory: tests/
+# ============================================================
+# Data Contracts
+# ============================================================
 
-version_file: version.py
+contracts:
+
+  input_objects:
+
+    - asset
+    - document
+    - dataset
+    - query
+    - evidence
+    - knowledge_object
+
+
+  output_objects:
+
+    - enriched_context
+    - context_profile
+    - context_validation_report
+
+
+# ============================================================
+# Standards
+# ============================================================
+
+standards:
+
+  provenance:
+    - "W3C PROV-O"
+
+  metadata:
+    - "CAMEAL Metadata Standard"
+
+  ontology:
+    - "RDF/OWL compatible"
+
+
+# ============================================================
+# Security Requirements
+# ============================================================
+
+security:
+
+  authentication_required: true
+
+  authorization_required: true
+
+  audit_logging: true
+
+  data_classification:
+    supported:
+      - public
+      - internal
+      - confidential
+      - restricted
+
+
+# ============================================================
+# Governance
+# ============================================================
+
+governance:
+
+  change_control:
+    enabled: true
+
+  versioning:
+    strategy: "semantic_versioning"
+
+  approval_required:
+    context_schema_changes: true
+    core_dimension_changes: true
+
+
+# ============================================================
+# Compatibility
+# ============================================================
+
+compatibility:
+
+  minimum_cameal_version: "1.0.0"
+
+  api_version: "v1"
+
+  schema_version: "1.0.0"
+
+
+# ============================================================
+# Maintainers
+# ============================================================
+
+maintainers:
+
+  - name: "CAMEAL Architecture Team"
+    role: "Context Governance"

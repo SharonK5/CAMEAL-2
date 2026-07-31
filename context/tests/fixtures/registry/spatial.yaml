@@ -1,0 +1,28 @@
+version: "1.0.0"
+registry:
+  Kenya:
+    type: country
+    parent: null
+    children:
+      - Western
+      - Nairobi County
+  Western:
+    type: region
+    parent: Kenya
+    children:
+      - Kakamega County
+  Kakamega County:
+    type: county
+    parent: Western
+    children:
+      - Lugari Sub-County
+      - Likuyani Sub-County
+  Lugari Sub-County:
+    type: sub_county
+    parent: Kakamega County
+  Likuyani Sub-County:
+    type: sub_county
+    parent: Kakamega County
+  Nairobi County:
+    type: county
+    parent: Kenya

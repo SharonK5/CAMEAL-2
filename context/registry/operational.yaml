@@ -1,0 +1,223 @@
+version: "1.0.0"
+
+description: >
+  Operational context registry defining execution environments,
+  workflows, capabilities, resources, service states,
+  implementation conditions, and operational constraints.
+
+metadata:
+  owner: CAMEAL
+  domain: operational
+  classification: internal
+  updated: "2026-07-29"
+
+registry:
+
+  Agriculture Production:
+
+    type: operational_domain
+
+    description: >
+      Agricultural production activities including farming,
+      input management, harvesting, and post-harvest operations.
+
+    active: true
+
+    aliases:
+      - Farming Operations
+      - Crop Production
+
+    identifiers:
+      code: OPS-AGRI-001
+
+    parent: Agriculture
+
+    attributes:
+
+      lifecycle_stage:
+        - planning
+        - production
+        - harvesting
+        - post_harvest
+
+      operating_model:
+        - smallholder
+        - cooperative
+        - commercial
+
+      resource_dependency:
+        - land
+        - labor
+        - inputs
+        - climate
+
+      monitoring_frequency:
+        default: monthly
+
+
+  Data Collection:
+
+    type: operational_process
+
+    description: >
+      Processes involved in collecting, validating,
+      and transmitting operational data.
+
+    active: true
+
+    aliases:
+      - Data Capture
+      - Field Data Collection
+
+    identifiers:
+      code: OPS-DATA-001
+
+    parent: Information Management
+
+    attributes:
+
+      collection_method:
+        - survey
+        - sensor
+        - satellite
+        - administrative_data
+
+      validation_required: true
+
+      quality_threshold:
+        minimum_score: 0.85
+
+
+  Evidence Validation:
+
+    type: operational_process
+
+    description: >
+      Activities responsible for verifying evidence quality,
+      reliability, and provenance.
+
+    active: true
+
+    aliases:
+      - Evidence Verification
+
+    identifiers:
+      code: OPS-EVID-001
+
+    parent: Knowledge Management
+
+    attributes:
+
+      validation_methods:
+        - automated
+        - human_review
+        - expert_assessment
+
+      confidence_required:
+        minimum: 0.80
+
+      escalation_enabled: true
+
+
+  Decision Support:
+
+    type: operational_capability
+
+    description: >
+      Operational capability for generating insights,
+      recommendations, and decisions.
+
+    active: true
+
+    aliases:
+      - Decision Intelligence
+      - Advisory System
+
+    identifiers:
+      code: OPS-DEC-001
+
+    parent: Intelligence Services
+
+    attributes:
+
+      decision_level:
+        - strategic
+        - tactical
+        - operational
+
+      human_oversight:
+        required: true
+
+      explainability_required:
+        required: true
+
+
+  Human Review:
+
+    type: operational_control
+
+    description: >
+      Human authority mechanisms for validation,
+      approval, escalation, and override.
+
+    active: true
+
+    aliases:
+      - HITL Review
+      - Human Oversight
+
+    identifiers:
+      code: OPS-HUMAN-001
+
+    parent: Governance
+
+    attributes:
+
+      review_type:
+        - approval
+        - adjudication
+        - exception_handling
+
+      authorization_required:
+        true
+
+      audit_required:
+        true
+
+
+  System Runtime:
+
+    type: operational_environment
+
+    description: >
+      Technical execution environment where CAMEAL
+      services and models operate.
+
+    active: true
+
+    aliases:
+      - Runtime Environment
+      - Execution Layer
+
+    identifiers:
+      code: OPS-RUNTIME-001
+
+    parent: Infrastructure
+
+    attributes:
+
+      deployment_mode:
+        - cloud
+        - edge
+        - hybrid
+
+      availability_requirement:
+        tier:
+          - critical
+          - standard
+
+      monitoring:
+        enabled: true
+
+      logging:
+        enabled: true

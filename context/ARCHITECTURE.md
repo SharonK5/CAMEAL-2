@@ -1,523 +1,382 @@
-# CAMEAL Kernel Events Subsystem Architecture
+# CAMEAL Context Registry Architecture
 
-**Subsystem:** Kernel Events  
-**Package:** `cameal.kernel.events`  
-**Version:** 1.0.0  
-**Status:** Stable Public API
+## 1. Overview
 
----
+The CAMEAL Context Registry is a first-class shared intelligence service responsible for defining, resolving, managing, and distributing contextual information across the CAMEAL ecosystem.
 
-# 1. Purpose
+Context provides the situational understanding required for evidence interpretation, reasoning, analytics, decision support, adaptation, and accountability.
 
-The Events subsystem provides the asynchronous communication backbone of the CAMEAL Kernel.
+The Context Registry ensures that every asset, evidence object, knowledge object, query, workflow, and decision is interpreted within the correct:
 
-It enables loose coupling between runtime components by implementing a publish/subscribe event architecture. Rather than invoking components directly, runtime services exchange immutable events that are routed through the Event Bus and Execution Pipeline.
+- Spatial context
+- Temporal context
+- Jurisdictional context
+- Institutional context
+- Operational context
 
-The subsystem is completely generic and contains no domain-specific logic.
+with optional extensions such as:
 
----
+- Environmental context
+- Socioeconomic context
+- Technological context
+- Legal context
+- Security context
+- Political context
 
-# 2. Architectural Goals
-
-The Events subsystem is designed around the following principles:
-
-- Immutable event contracts
-- Loose coupling
-- Event-driven execution
-- Deterministic routing
-- Thread-safe publishing
-- High extensibility
-- Traceability
-- Explainability
-- Replay capability
-- Plugin compatibility
 
 ---
 
-# 3. Position within the Kernel
+# 2. Architectural Position
 
-```
-                    Kernel
-                       │
-        ┌──────────────┼──────────────┐
-        │              │              │
-        ▼              ▼              ▼
-   Container      Lifecycle      Events
-                                        │
-                                        ▼
-                                  Event Bus
-                                        │
-                     ┌──────────────────┼──────────────────┐
-                     ▼                  ▼                  ▼
-               Dispatcher          Subscribers       Execution Pipeline
-                                        │
-                                        ▼
-                             Runtime Components
-```
+The Context Registry operates as a shared service between ingestion, knowledge, intelligence, and decision layers.
 
-The Events subsystem is shared by every runtime component.
+```text
+                         CAMEAL OS
+                             |
+                             |
+                    Context Registry Service
+                             |
+        +--------------------+--------------------+
+        |                    |                    |
+        v                    v                    v
 
----
+ Source Repository     Assets Repository   Knowledge Repository
+        |                    |                    |
+        v                    v                    v
 
-# 4. Internal Architecture
+ Source Metadata      Asset Metadata       Evidence Objects
 
-```
-                     Event
-               (Immutable Contract)
-                        │
-                        ▼
-                  Event Validator
-                        │
-                        ▼
-                    Event Bus
-                        │
-            ┌───────────┼───────────┐
-            ▼           ▼           ▼
-      Registry     Dispatcher    Filters
-            │           │
-            └──────┬────┘
-                   ▼
-         Execution Pipeline
-                   │
-         ┌─────────┼─────────┐
-         ▼         ▼         ▼
-   Subscriber  Subscriber  Subscriber
-```
 
----
+                             |
+                             v
 
-# 5. Components
+                  Intelligence Layer
+                             |
+          +------------------+----------------+
+          |                  |                |
+          v                  v                v
 
-## Event
+       Query            Analytics        Adaptation
 
-Represents an immutable runtime event.
+3. Architectural Responsibilities
 
-Responsibilities
+The Context Registry provides:
 
-- carries event data
-- identifies event type
-- provides serialization
-- supports tracing
-- supports replay
-
-Events never execute logic.
-
----
-
-## Event Bus
-
-Central publish/subscribe mechanism.
-
-Responsibilities
-
-- publish events
-- subscribe handlers
-- unsubscribe handlers
-- dispatch events
-
-The Event Bus owns no business logic.
-
----
-
-## Registry
-
-Stores subscriber registrations.
-
-Responsibilities
-
-- add subscriber
-- remove subscriber
-- enumerate subscribers
-- lookup by event type
-
----
-
-## Dispatcher
-
-Responsible for routing.
-
-Responsibilities
-
-- select subscribers
-- apply filters
-- order by priority
-- invoke execution pipeline
-
----
-
-## Filters
-
-Filters determine whether a subscriber should receive an event.
-
-Examples
-
-```
-By Type
-
-SecurityValidated
-
-By Source
-
-Reasoning Engine
-
-By Metadata
-
-tenant == "Kenya"
-
-By Payload
-
-confidence > 0.9
-```
-
----
-
-## Execution Pipeline
-
-Coordinates subscriber execution.
-
-Responsibilities
-
-- synchronous execution
-- asynchronous execution
-- ordering
-- retries (future)
-- dead-letter queue (future)
-
----
-
-## Validator
-
-Validates event contracts.
-
-Checks include
-
-- valid event type
-- payload schema
-- required fields
-- metadata
-- version
-
----
-
-# 6. Event Flow
-
-```
-Runtime Component
-
-        │
-        ▼
-
-Create Event
-
-        │
-        ▼
-
-Validate Event
-
-        │
-        ▼
-
-Publish
-
-        │
-        ▼
-
-Event Bus
-
-        │
-        ▼
-
-Dispatcher
-
-        │
-        ▼
-
-Subscriber Registry
-
-        │
-        ▼
-
-Execution Pipeline
-
-        │
-        ▼
-
-Subscribers
-
-        │
-        ▼
-
-Completion
-```
-
----
-
-# 7. Runtime Interaction
-
-Example
-
-```
-Reasoning Engine
-
-publishes
-
-ReasoningCompleted
-
-↓
-
-Monitoring Engine
-
-↓
-
-Evaluation Engine
-
-↓
-
-Learning Engine
-
-↓
-
-Adaptation Engine
-```
-
-No component calls another directly.
-
-Communication occurs exclusively through events.
-
----
-
-# 8. Event Lifecycle
-
-```
-Create
-
-↓
-
-Validate
-
-↓
-
-Publish
-
-↓
-
-Route
-
-↓
-
-Dispatch
-
-↓
-
-Execute
-
-↓
-
-Complete
-```
-
-Future versions may extend this lifecycle with:
-
-- Retry
-- Dead Letter Queue
-- Persistence
-- Replay
-
----
-
-# 9. Event Categories
-
-Typical kernel events include:
-
-```
-SYSTEM
-
-BOOT_COMPLETED
-
-SHUTDOWN
-
-REQUEST_RECEIVED
-
-REQUEST_COMPLETED
-
-WORKFLOW_SELECTED
-
-SECURITY_VALIDATED
-
-REPOSITORY_RETRIEVED
-
-REASONING_COMPLETED
-
-MONITORING_COMPLETED
-
-EVALUATION_COMPLETED
-
-ACCOUNTABILITY_COMPLETED
-
-LEARNING_COMPLETED
-
-ADAPTATION_COMPLETED
-```
-
-Plugins may define additional event types.
-
----
-
-# 10. Thread Safety
-
-The subsystem is designed to be thread-safe.
-
-- immutable events
-- concurrent publishing
-- thread-safe subscriber registry
-- thread-safe dispatch
-- isolated execution pipeline
-
-No shared mutable event state exists.
-
----
-
-# 11. Error Handling
-
-Errors are isolated.
-
-```
-Subscriber Failure
-
-↓
-
-Execution Pipeline
-
-↓
-
-Log Failure
-
-↓
-
-Continue Remaining Subscribers
-```
-
-A failing subscriber must never terminate the Event Bus.
-
----
-
-# 12. Extension Model
-
-Plugins may register:
-
-- new event types
-- subscribers
-- filters
-- dispatch strategies
-- execution strategies
-
-Kernel code never changes when extending the subsystem.
-
----
-
-# 13. Public API
-
-Stable Public API
-
-```
-Event
-
-EventBus
-
-Dispatcher
-
-ExecutionPipeline
-
-Filter
-
-Registry
-```
-
-These classes follow semantic versioning.
-
----
-
-# 14. Internal Components
-
-Internal implementation details include:
-
-```
-SubscriberRegistry
-
-Internal Dispatcher Helpers
-
-Routing Tables
-
-Execution Queue
-
-Validation Utilities
-```
-
-These are not considered public contracts.
-
----
-
-# 15. Dependencies
-
-The Events subsystem depends only on:
-
-- Lifecycle
-- Container (for dependency resolution)
-
-It has no dependency on:
-
-- Security
-- Retrieval
-- Reasoning
-- Monitoring
-- Evaluation
-- Accountability
-- Learning
-- Adaptation
-
-This keeps the subsystem reusable throughout the platform.
-
----
-
-# 16. Design Decisions
-
-The subsystem intentionally uses immutable events because they:
-
-- simplify concurrency
-- enable replay
-- improve auditability
-- simplify tracing
-- eliminate shared mutable state
-
-The Event Bus is intentionally unaware of business logic.
-
-Its sole responsibility is transporting events between components.
-
----
-
-# 17. Future Evolution
-
-Planned enhancements include:
-
-- Distributed Event Bus
-- Persistent Event Store
-- Event Replay
-- Dead Letter Queue
-- Retry Policies
-- Event Prioritization Queues
-- Distributed Subscribers
-- Streaming Support
-- Event Metrics
-- OpenTelemetry Integration
-
-These features can be introduced without changing the public Event contract.
-
----
-
-# 18. Architectural Summary
-
-The Events subsystem forms the communication backbone of the CAMEAL Kernel.
-
-It enables scalable, event-driven coordination between independent runtime components while preserving loose coupling, immutability, deterministic execution, and full observability.
-
-It serves as the foundation upon which all kernel managers, workflows, and cognitive engines communicate.
+3.1 Context Definition
+
+Defines the allowed context dimensions, values, relationships, and constraints.
+
+Examples:
+
+What constitutes a geographic location?
+What defines a jurisdiction?
+Which institution owns a dataset?
+Which operational process consumes an asset?
+3.2 Context Resolution
+
+Determines the applicable context for an object.
+
+Example:
+
+Input:
+
+Climate dataset
+Kenya
+2025 rainfall anomaly
+
+Resolution:
+
+spatial:
+  country: Kenya
+
+temporal:
+  year: 2025
+
+environmental:
+  domain:
+    - climate
+
+institutional:
+  provider:
+    - meteorological agency
+3.3 Context Enrichment
+
+Adds missing contextual attributes using:
+
+metadata
+provenance
+ontology relationships
+external registries
+inference rules
+3.4 Context Validation
+
+Ensures contextual integrity.
+
+Examples:
+
+A dataset must have temporal validity.
+A policy document must have jurisdiction.
+A decision must have operational context.
+3.5 Context Propagation
+
+Allows context to flow between related objects.
+
+Example:
+
+Dataset
+   |
+   +--> Indicator
+            |
+            +--> Report
+                    |
+                    +--> Decision
+
+Inherited:
+
+spatial scope
+temporal period
+provenance
+institutional ownership
+4. Core Components
+context/
+
+├── registry/
+│
+│   Defines context dimensions and allowed values
+│
+├── engine/
+│
+│   Resolves and enriches context
+│
+├── ontology/
+│
+│   Defines semantic relationships
+│
+├── validators/
+│
+│   Ensures context quality
+│
+├── provenance/
+│
+│   Tracks context origins and changes
+│
+├── versioning/
+│
+│   Manages context evolution
+│
+├── storage/
+│
+│   Stores context definitions and instances
+│
+└── services/
+    
+    Exposes context capabilities to CAMEAL
+5. Context Model
+
+The CAMEAL Context Model consists of mandatory and extended dimensions.
+
+5.1 Core Dimensions
+Context
+ |
+ ├── Spatial
+ |
+ ├── Temporal
+ |
+ ├── Jurisdictional
+ |
+ ├── Institutional
+ |
+ └── Operational
+5.2 Extended Dimensions
+Context Extensions
+
+├── Environmental
+├── Socioeconomic
+├── Technological
+├── Political
+├── Cultural
+├── Demographic
+├── Legal
+├── Security
+└── Infrastructure
+6. Integration Points
+6.1 Source Repository
+
+Purpose:
+
+Provides origin and source information.
+
+Integration:
+
+Source Metadata
+        |
+        v
+Context Resolver
+6.2 Catalog Repository
+
+Purpose:
+
+Provides discoverable asset definitions.
+
+Integration:
+
+Catalog Asset
+        |
+        v
+Context Mapping
+        |
+        v
+Context Registry
+6.3 Assets Repository
+
+Purpose:
+
+Stores physical artifacts.
+
+Integration:
+
+Asset Metadata
+        |
+        v
+Context Enrichment
+6.4 Knowledge Repository
+
+Purpose:
+
+Stores evidence, facts, and relationships.
+
+Integration:
+
+Knowledge Object
+        |
+        v
+Context Association
+6.5 Query Engine
+
+Purpose:
+
+Provides context-aware retrieval.
+
+Example:
+
+User Query:
+
+Climate risks in Kakamega County
+
+Context resolution:
+
+spatial:
+  county: Kakamega
+
+domain:
+  climate
+
+temporal:
+  current
+7. Data Flow
+Raw Input
+    |
+    v
+Ingestion
+    |
+    v
+Metadata Extraction
+    |
+    v
+Context Resolver
+    |
+    +----------------+
+    |                |
+    v                v
+
+Context Store     Validation
+
+    |
+    v
+
+Context-Enriched Object
+
+    |
+    +----------------+
+    |
+    v
+
+Knowledge / Analytics / Decision Support
+
+8. Context Governance
+
+The Context Registry follows governance principles:
+
+Single Source of Truth
+
+Context definitions exist only in the Context Registry.
+
+Other systems consume context but do not redefine it.
+
+Version Controlled
+
+All context changes are tracked:
+
+additions
+modifications
+deprecations
+migrations
+Provenance Aware
+
+Every context value must have:
+
+source
+timestamp
+confidence
+authority
+Human Oversight
+
+High-impact context changes require HITL review.
+
+9. Security Architecture
+
+Context data is protected through:
+
+authentication
+authorization
+access policies
+audit logging
+integrity validation
+
+Security integration:
+
+Request
+  |
+  v
+Security Layer
+  |
+  v
+Context Service
+  |
+  v
+Authorized Context Response
+10. Future Evolution
+
+Planned capabilities:
+
+Context graph database
+Real-time context streaming
+Automated context inference
+Digital twin integration
+Adaptive context models
+Multi-agent context negotiation
+11. Summary
+
+The CAMEAL Context Registry acts as the system's situational intelligence foundation.
+
+It enables CAMEAL to move beyond simple data retrieval by ensuring every piece of information is understood according to:
+
+where it applies,
+when it applies,
+who governs it,
+who is responsible,
+how it is used,
+and what conditions influence it.
+
+Without context, information remains data.
+With context, information becomes actionable intelligence.

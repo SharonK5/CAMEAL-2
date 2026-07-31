@@ -6,7 +6,7 @@ Trace context – distributed tracing.
 from dataclasses import dataclass, field
 from typing import Dict, Optional
 
-from .exceptions import ContextValidationError
+from ..exceptions.exceptions import ContextValidationError
 
 
 @dataclass(frozen=True)

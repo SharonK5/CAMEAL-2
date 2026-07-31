@@ -1,0 +1,609 @@
+# =============================================================================
+# CAMEAL Context Quality Weights Registry
+# =============================================================================
+# Defines quality scoring methodology for contextual objects.
+#
+# Used by:
+# - Context Quality Engine
+# - Confidence Engine
+# - Reasoning Engine
+# - HITL Escalation Engine
+# - Governance Enforcement
+#
+# Version: 1.0.0
+# =============================================================================
+
+version: "1.0.0"
+
+
+quality_model:
+
+  name: "CAMEAL Context Quality Model"
+
+  description: >
+    Calculates confidence in contextual validity based on completeness,
+    accuracy, consistency, provenance, timeliness and governance compliance.
+
+
+  scoring_range:
+
+    minimum: 0.0
+
+    maximum: 1.0
+
+
+  scoring_method:
+
+    type: weighted_average
+
+
+
+# =============================================================================
+# Dimension Weights
+# =============================================================================
+# Total = 1.0
+# =============================================================================
+
+dimension_weights:
+
+
+  completeness:
+
+    weight: 0.20
+
+    description:
+      "Presence of required context dimensions and attributes"
+
+
+
+  accuracy:
+
+    weight: 0.20
+
+    description:
+      "Correctness of context values against authoritative registries"
+
+
+
+  consistency:
+
+    weight: 0.20
+
+    description:
+      "Logical compatibility between context dimensions"
+
+
+
+  provenance:
+
+    weight: 0.15
+
+    description:
+      "Traceability and origin reliability"
+
+
+
+  temporal_validity:
+
+    weight: 0.10
+
+    description:
+      "How current and applicable the context is"
+
+
+
+  governance_compliance:
+
+    weight: 0.10
+
+    description:
+      "Alignment with CAMEAL policies and constitutional rules"
+
+
+
+  human_validation:
+
+    weight: 0.05
+
+    description:
+      "Human review and approval contribution"
+
+
+
+# =============================================================================
+# Dimension Specific Scoring
+# =============================================================================
+
+dimension_quality:
+
+
+  spatial:
+
+
+    weight: 0.15
+
+
+    factors:
+
+      location_accuracy:
+
+        weight: 0.40
+
+
+      administrative_match:
+
+        weight: 0.30
+
+
+      geographic_precision:
+
+        weight: 0.30
+
+
+
+  temporal:
+
+
+    weight: 0.15
+
+
+    factors:
+
+
+      timestamp_validity:
+
+        weight: 0.40
+
+
+      freshness:
+
+        weight: 0.40
+
+
+      validity_period:
+
+        weight: 0.20
+
+
+
+  jurisdictional:
+
+
+    weight: 0.15
+
+
+    factors:
+
+
+      authority_verification:
+
+        weight: 0.50
+
+
+      mandate_alignment:
+
+        weight: 0.50
+
+
+
+  institutional:
+
+
+    weight: 0.15
+
+
+    factors:
+
+
+      identity_resolution:
+
+        weight: 0.40
+
+
+      accountability_assignment:
+
+        weight: 0.30
+
+
+      institutional_reputation:
+
+        weight: 0.30
+
+
+
+  operational:
+
+
+    weight: 0.15
+
+
+    factors:
+
+
+      process_definition:
+
+        weight: 0.40
+
+
+      lifecycle_alignment:
+
+        weight: 0.30
+
+
+      implementation_status:
+
+        weight: 0.30
+
+
+
+  environmental:
+
+
+    weight: 0.10
+
+
+    factors:
+
+
+      measurement_quality:
+
+        weight: 0.40
+
+
+      data_source_reliability:
+
+        weight: 0.40
+
+
+      update_frequency:
+
+        weight: 0.20
+
+
+
+# =============================================================================
+# Source Reliability Weights
+# =============================================================================
+
+source_reliability:
+
+
+  authoritative:
+
+
+    examples:
+
+      - legislation
+
+      - government_database
+
+      - peer_reviewed_research
+
+      - official_statistics
+
+
+    score: 1.0
+
+
+
+  verified:
+
+
+    examples:
+
+      - institutional_reports
+
+      - audited_datasets
+
+      - validated_surveys
+
+
+    score: 0.85
+
+
+
+  operational:
+
+
+    examples:
+
+      - field_reports
+
+      - monitoring_records
+
+
+    score: 0.70
+
+
+
+  unverified:
+
+
+    examples:
+
+      - user_input
+
+      - anonymous_sources
+
+
+    score: 0.40
+
+
+
+# =============================================================================
+# Freshness Rules
+# =============================================================================
+
+temporal_decay:
+
+
+  enabled: true
+
+
+  models:
+
+
+    static:
+
+      decay_rate: 0
+
+
+    slow:
+
+      years:
+
+        5
+
+      minimum_score:
+
+        0.70
+
+
+    medium:
+
+      years:
+
+        2
+
+      minimum_score:
+
+        0.50
+
+
+    fast:
+
+      months:
+
+        6
+
+      minimum_score:
+
+        0.30
+
+
+
+# =============================================================================
+# Quality Thresholds
+# =============================================================================
+
+quality_levels:
+
+
+  critical_failure:
+
+
+    range:
+
+      min: 0.0
+
+      max: 0.49
+
+
+    action:
+
+      - reject
+
+      - quarantine
+
+
+
+  low_quality:
+
+
+    range:
+
+      min: 0.50
+
+      max: 0.69
+
+
+    action:
+
+      - allow_with_warning
+
+      - restrict_reasoning
+
+
+
+  acceptable:
+
+
+    range:
+
+      min: 0.70
+
+      max: 0.84
+
+
+    action:
+
+      - allow_standard_processing
+
+
+
+  high_quality:
+
+
+    range:
+
+      min: 0.85
+
+      max: 0.94
+
+
+    action:
+
+      - allow_reasoning
+
+
+
+  trusted:
+
+
+    range:
+
+      min: 0.95
+
+      max: 1.00
+
+
+    action:
+
+      - allow_autonomous_processing
+
+
+
+# =============================================================================
+# Domain Adjustments
+# =============================================================================
+
+domain_modifiers:
+
+
+  agriculture:
+
+
+    required_dimensions:
+
+
+      - spatial
+
+      - temporal
+
+      - environmental
+
+
+    environmental_weight_multiplier:
+
+      1.5
+
+
+
+  climate:
+
+
+    required_dimensions:
+
+
+      - spatial
+
+      - temporal
+
+      - environmental
+
+
+    temporal_weight_multiplier:
+
+      1.5
+
+
+
+  health:
+
+
+    required_dimensions:
+
+
+      - spatial
+
+      - temporal
+
+      - institutional
+
+      - jurisdictional
+
+
+    provenance_weight_multiplier:
+
+      1.5
+
+
+
+  governance:
+
+
+    required_dimensions:
+
+
+      - jurisdictional
+
+      - institutional
+
+
+    governance_weight_multiplier:
+
+      1.5
+
+
+
+# =============================================================================
+# Confidence Interaction
+# =============================================================================
+
+confidence_rules:
+
+
+  minimum_reasoning_confidence:
+
+    context_quality:
+
+      0.85
+
+
+
+  autonomous_decision_threshold:
+
+    context_quality:
+
+      0.95
+
+
+
+  human_review_required_below:
+
+    context_quality:
+
+      0.70
+
+
+
+# =============================================================================
+# Audit Requirements
+# =============================================================================
+
+audit:
+
+
+  store_score_breakdown:
+
+    true
+
+
+  preserve_weight_version:
+
+    true
+
+
+  record_adjustments:
+
+    true

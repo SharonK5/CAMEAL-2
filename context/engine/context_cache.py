@@ -11,7 +11,7 @@ from __future__ import annotations
 import time
 from typing import Sequence, Optional
 
-from .context import GovernanceContext
+from .governance import GovernanceContext
 from .context_provider import ContextProvider
 
 

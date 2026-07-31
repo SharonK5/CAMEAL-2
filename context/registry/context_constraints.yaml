@@ -1,0 +1,467 @@
+# =============================================================================
+# CAMEAL Context Constraints Registry
+# =============================================================================
+# Defines cross-dimensional consistency rules for context validation.
+#
+# Used by:
+# - ContextConsistencyValidator
+# - ContextConflictValidator
+# - Reasoning Guardrails
+# - Governance Enforcement Engine
+#
+# Version: 1.0.0
+# =============================================================================
+
+version: "1.0.0"
+
+
+constraint_model:
+
+  name: "CAMEAL Context Constraint Model"
+
+  description: >
+    Defines logical, temporal, spatial, institutional and operational
+    relationships required for valid context interpretation.
+
+
+
+# =============================================================================
+# Spatial Constraints
+# =============================================================================
+
+spatial_constraints:
+
+
+  - id: "SPATIAL-001"
+
+    name: "Administrative hierarchy consistency"
+
+    description: >
+      Child administrative units must belong to the declared parent unit.
+
+    rule:
+
+      condition:
+
+        spatial.administrative_level:
+          exists: true
+
+      validate:
+
+        hierarchy_match: true
+
+
+    severity: "ERROR"
+
+
+
+  - id: "SPATIAL-002"
+
+    name: "Jurisdiction location alignment"
+
+    description: >
+      Jurisdiction must operate within or explicitly govern the spatial area.
+
+    rule:
+
+      compare:
+
+        - spatial.location
+        - jurisdictional.authority
+
+
+      relationship:
+
+        must_be_compatible: true
+
+
+    severity: "ERROR"
+
+
+
+# =============================================================================
+# Temporal Constraints
+# =============================================================================
+
+temporal_constraints:
+
+
+  - id: "TEMPORAL-001"
+
+    name: "Future context restriction"
+
+    description: >
+      Historical evidence cannot be represented as current operational state.
+
+    rule:
+
+      condition:
+
+        temporal.timestamp:
+          greater_than:
+            current_date: true
+
+
+      action:
+
+        reject: true
+
+
+    severity: "ERROR"
+
+
+
+  - id: "TEMPORAL-002"
+
+    name: "Temporal validity window"
+
+    description: >
+      Context must fall within its declared validity period.
+
+    rule:
+
+      validate:
+
+        timestamp_between:
+
+          start: temporal.validity_period.start
+
+          end: temporal.validity_period.end
+
+
+    severity: "WARNING"
+
+
+
+# =============================================================================
+# Jurisdiction Constraints
+# =============================================================================
+
+jurisdictional_constraints:
+
+
+  - id: "JUR-001"
+
+    name: "Authority mandate validation"
+
+    description: >
+      Institutions must have authority matching their operational role.
+
+    rule:
+
+      compare:
+
+        - jurisdictional.authority
+        - institutional.organization
+
+
+      validate:
+
+        mandate_alignment: true
+
+
+    severity: "ERROR"
+
+
+
+  - id: "JUR-002"
+
+    name: "Governance level compatibility"
+
+    description: >
+      Governance level must match operational intervention scope.
+
+    examples:
+
+      valid:
+
+        - county_authority + county_program
+
+        - national_ministry + national_policy
+
+
+      invalid:
+
+        - community_group + national_regulation
+
+
+    severity: "WARNING"
+
+
+
+# =============================================================================
+# Institutional Constraints
+# =============================================================================
+
+institutional_constraints:
+
+
+  - id: "INST-001"
+
+    name: "Institution identity requirement"
+
+    description: >
+      Institutions must resolve to a known identity.
+
+    rule:
+
+      require:
+
+        institution_registry_match: true
+
+
+    severity: "ERROR"
+
+
+
+  - id: "INST-002"
+
+    name: "Accountability ownership"
+
+    description: >
+      Operational activities must have an accountable institution.
+
+    rule:
+
+      operational.process:
+
+        requires:
+
+          institutional.organization
+
+
+    severity: "ERROR"
+
+
+
+# =============================================================================
+# Operational Constraints
+# =============================================================================
+
+operational_constraints:
+
+
+  - id: "OPS-001"
+
+    name: "Lifecycle alignment"
+
+    description: >
+      Operational lifecycle stage must align with available evidence.
+
+    mapping:
+
+      planning:
+
+        requires:
+
+          - baseline_evidence
+
+
+      monitoring:
+
+        requires:
+
+          - indicators
+
+
+      evaluation:
+
+        requires:
+
+          - outcome_data
+
+
+      adaptation:
+
+        requires:
+
+          - evaluation_results
+
+
+    severity: "WARNING"
+
+
+
+  - id: "OPS-002"
+
+    name: "Process-context compatibility"
+
+    description: >
+      Operational processes must belong to recognized domains.
+
+    rule:
+
+      validate_against:
+
+        - domain_registry
+
+
+    severity: "ERROR"
+
+
+
+# =============================================================================
+# Cross Dimension Constraints
+# =============================================================================
+
+cross_dimension_constraints:
+
+
+  - id: "CTX-001"
+
+    name: "Five-dimensional minimum coherence"
+
+    description: >
+      All mandatory CAMEAL dimensions must describe the same real-world
+      situation.
+
+    dimensions:
+
+      - spatial
+      - temporal
+      - jurisdictional
+      - institutional
+      - operational
+
+
+    validation:
+
+      coherence_check: true
+
+
+    severity: "CRITICAL"
+
+
+
+  - id: "CTX-002"
+
+    name: "Evidence applicability"
+
+    description: >
+      Evidence context must match the decision context.
+
+    rule:
+
+      compare:
+
+        evidence.context
+
+        decision.context
+
+
+      required:
+
+        - spatial_match
+
+        - temporal_relevance
+
+        - jurisdiction_match
+
+
+    severity: "ERROR"
+
+
+
+  - id: "CTX-003"
+
+    name: "Environmental dependency"
+
+    description: >
+      Environmental context becomes mandatory for climate-sensitive
+      decisions.
+
+    trigger:
+
+      domain:
+
+        in:
+
+          - agriculture
+
+          - climate
+
+          - biodiversity
+
+
+    requirement:
+
+      environmental:
+
+        required: true
+
+
+    severity: "WARNING"
+
+
+
+# =============================================================================
+# Conflict Resolution Rules
+# =============================================================================
+
+conflict_resolution:
+
+
+  strategies:
+
+
+    - priority_order
+
+    - latest_authoritative_source
+
+    - human_review
+
+
+
+  default_strategy:
+
+    latest_authoritative_source
+
+
+
+  unresolved_conflict:
+
+    action:
+
+      - quarantine_context
+
+      - request_HITL_review
+
+
+
+# =============================================================================
+# Enforcement Policy
+# =============================================================================
+
+enforcement:
+
+
+  blocking_severity:
+
+    - CRITICAL
+
+    - ERROR
+
+
+
+  warning_severity:
+
+    - WARNING
+
+
+
+  audit_required:
+
+    true
+
+
+
+  human_override:
+
+    allowed: true
+
+    requires:
+
+      - reason
+
+      - reviewer_identity
+      - timestamp

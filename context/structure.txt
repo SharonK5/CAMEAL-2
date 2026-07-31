@@ -1,23 +1,23 @@
-kernel/
-└── context/
-    ├── README.md
-    ├── ARCHITECTURE.md
-    ├── DESIGN.md
-    ├── API.md
-    ├── EXECUTION_FLOW.md
-    ├── manifest.yaml
-    ├── version.py
-    ├── __init__.py
-    │
-    ├── execution_context.py
-    ├── request_context.py
-    ├── security_context.py
-    ├── workflow_context.py
-    ├── provenance_context.py
-    ├── trace_context.py
-    ├── context_builder.py
-    ├── context_validator.py
-    ├── context_registry.py
-    ├── exceptions.py
-    │
-    └── tests/
+context/
+│
+├── README.md            # Module overview
+├── ARCHITECTURE.md      # Architecture and component interactions
+├── DESIGN.md            # Design decisions and rationale
+├── API.md               # Public APIs and service contracts
+├── CHANGELOG.md         # Change history
+├── VERSION              # Module version
+├── manifest.yaml        # Module metadata, dependencies, capabilities
+│
+├── registry/
+├── schemas/
+├── models/
+├── engine/
+├── ontology/
+├── validators/
+├── provenance/
+├── memory/
+├── events/
+├── api/
+├── security/
+├── versioning/
+└── tests/

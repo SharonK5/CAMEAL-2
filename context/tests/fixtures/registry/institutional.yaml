@@ -1,0 +1,8 @@
+version: "1.0.0"
+registry:
+  MOALD-001:
+    type: government_ministry
+    name: Ministry of Agriculture and Livestock Development
+    jurisdiction: Kenya
+    operating_areas:
+      - Kenya

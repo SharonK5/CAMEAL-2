@@ -1,0 +1,78 @@
+version: "1.0.0"
+
+policy_id: "default"
+
+name: "Default Governance Policy"
+
+description: >
+  Default governance policy controlling autonomous execution,
+  human review, and blocking decisions for context processing.
+
+enabled: true
+
+metadata:
+  owner: "CAMEAL Governance"
+  created: "2026-07-30"
+  schema_version: "1.0.0"
+
+decision_policy:
+
+  confidence:
+
+    autonomous:
+      minimum: 0.85
+
+    review:
+      minimum: 0.70
+
+    blocked:
+      maximum: 0.70
+
+  lifecycle:
+
+    autonomous_allowed:
+      - validated
+
+    review_allowed:
+      - enriched
+      - validated
+
+    blocked:
+      - invalid
+      - failed
+      - rejected
+
+  validation:
+
+    allow_failed_validation: false
+    allow_blocked_validation: false
+
+  actions:
+
+    AUTONOMOUS:
+      - reasoning
+      - persistence
+
+    REVIEW_RECOMMENDED:
+      - create_review_task
+
+    BLOCKED:
+      - reject
+
+review:
+
+  priorities:
+
+    confidence_review_band: NORMAL
+    validation_failure: CRITICAL
+    unresolved_conflicts: HIGH
+    regulatory_evidence: CRITICAL
+
+  auto_assign: false
+
+audit:
+
+  enabled: true
+  capture_policy_version: true
+  capture_decision_factors: true
+  retain_decision_history: true

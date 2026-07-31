@@ -1,0 +1,365 @@
+version: "1.0.0"
+
+description: >
+  CAMEAL Temporal Context Registry.
+  Defines canonical temporal concepts, periods,
+  intervals, cycles, and temporal relationships
+  used across evidence, intelligence, and adaptation.
+
+metadata:
+  owner: CAMEAL
+  domain: temporal
+  status: active
+  last_updated: "2026-07-29"
+
+
+configuration:
+
+  supported_granularities:
+
+    - instant
+    - hour
+    - day
+    - week
+    - month
+    - quarter
+    - season
+    - year
+    - multi_year_period
+
+
+  temporal_types:
+
+    observation_time:
+      description: >
+        When an event, measurement, or observation occurred.
+
+    publication_time:
+      description: >
+        When information became available.
+
+    processing_time:
+      description: >
+        When CAMEAL processed the information.
+
+    validity_period:
+      description: >
+        Period during which information remains valid.
+
+    forecast_period:
+      description: >
+        Future interval covered by a prediction.
+
+
+registry:
+
+
+  calendars:
+
+    gregorian:
+
+      type: calendar
+
+      active: true
+
+      description:
+        International civil calendar system.
+
+      identifiers:
+        code: GREGORIAN
+
+
+    fiscal_year:
+
+      type: calendar
+
+      active: true
+
+      description:
+        Organization-specific financial reporting calendar.
+
+      metadata:
+        configurable: true
+
+
+
+  periods:
+
+
+    year:
+
+      type: temporal_unit
+
+      granularity: year
+
+      active: true
+
+      duration:
+        unit: year
+        value: 1
+
+
+
+    quarter:
+
+      type: temporal_unit
+
+      granularity: quarter
+
+      active: true
+
+      duration:
+        unit: month
+        value: 3
+
+
+
+    month:
+
+      type: temporal_unit
+
+      granularity: month
+
+      active: true
+
+      duration:
+        unit: month
+        value: 1
+
+
+
+    week:
+
+      type: temporal_unit
+
+      granularity: week
+
+      active: true
+
+      duration:
+        unit: day
+        value: 7
+
+
+
+  seasons:
+
+
+    agricultural:
+
+      type: seasonal_period
+
+      active: true
+
+      description:
+        Agricultural production seasons.
+
+      regions:
+
+        Kenya:
+
+          seasons:
+
+
+            long_rains:
+
+              start:
+                month: March
+
+              end:
+                month: May
+
+
+            short_rains:
+
+              start:
+                month: October
+
+              end:
+                month: December
+
+
+
+    climatic:
+
+      type: seasonal_period
+
+      active: true
+
+      description:
+        Climate-related seasonal classification.
+
+      categories:
+
+        wet_season:
+          rainfall_condition: high
+
+
+        dry_season:
+          rainfall_condition: low
+
+
+
+  reporting_cycles:
+
+
+    monthly:
+
+      type: reporting_cycle
+
+      active: true
+
+      frequency:
+        unit: month
+        value: 1
+
+
+    quarterly:
+
+      type: reporting_cycle
+
+      active: true
+
+      frequency:
+        unit: quarter
+        value: 1
+
+
+    annual:
+
+      type: reporting_cycle
+
+      active: true
+
+      frequency:
+        unit: year
+        value: 1
+
+
+
+  scenario_periods:
+
+
+    historical:
+
+      type: scenario_period
+
+      active: true
+
+      description:
+        Observed historical period.
+
+
+    baseline:
+
+      type: scenario_period
+
+      active: true
+
+      description:
+        Reference period used for comparison.
+
+
+    projection:
+
+      type: scenario_period
+
+      active: true
+
+      description:
+        Future modeled period.
+
+
+
+  temporal_relationships:
+
+
+    before:
+
+      description:
+        Temporal entity occurs earlier than another.
+
+
+    after:
+
+      description:
+        Temporal entity occurs later than another.
+
+
+    overlaps:
+
+      description:
+        Two temporal intervals share time.
+
+
+    contains:
+
+      description:
+        One temporal interval includes another.
+
+
+    concurrent:
+
+      description:
+        Two events occur during the same period.
+
+
+
+constraints:
+
+
+  validity:
+
+    require_start_date: true
+
+    require_end_date_for_intervals: true
+
+
+  evidence:
+
+    maximum_age:
+
+      policy_documents:
+        years: 10
+
+      climate_observations:
+        years: 5
+
+      operational_data:
+        years: 2
+
+
+  forecasting:
+
+    minimum_forecast_horizon:
+
+      climate:
+        months: 12
+
+      agriculture:
+        months: 6
+
+
+
+identifiers:
+
+
+  formats:
+
+
+    ISO8601:
+
+      pattern: >
+        YYYY-MM-DDTHH:MM:SSZ
+
+
+    YEAR:
+
+      pattern:
+        YYYY
+
+
+    YEAR_RANGE:
+
+      pattern:
+        YYYY-YYYY

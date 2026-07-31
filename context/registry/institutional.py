@@ -103,6 +103,8 @@ class InstitutionalContext:
     def from_dict(cls, data: dict[str, Any]) -> InstitutionalContext:
         """Create an instance from a dict (e.g., loaded from YAML)."""
         data_copy = data.copy()
+        if "identifier" not in data_copy or not data_copy["identifier"]:
+            data_copy["identifier"] = data_copy.get("name", "unknown")
         for field_name in ("mandates", "responsibilities"):
             if field_name in data_copy and isinstance(data_copy[field_name], list):
                 data_copy[field_name] = tuple(data_copy[field_name])

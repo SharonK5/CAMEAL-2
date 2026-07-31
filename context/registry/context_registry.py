@@ -6,7 +6,7 @@ Context registry – manages context types.
 from typing import Dict, Type
 from threading import RLock
 
-from .exceptions import ContextRegistryError, ContextNotFoundError
+from ..exceptions import ContextRegistryError, ContextNotFoundError
 
 
 class ContextRegistry:
@@ -37,3 +37,4 @@ class ContextRegistry:
     def clear(self) -> None:
         with self._lock:
             self._types.clear()
+ReadOnlyContextRegistry = ContextRegistry

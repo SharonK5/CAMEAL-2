@@ -1,0 +1,421 @@
+# =============================================================================
+# CAMEAL Environmental Context Registry
+# =============================================================================
+# Purpose:
+#   Defines canonical environmental entities used by the Context Engine.
+#
+# Scope:
+#   - Ecosystems
+#   - Climate zones
+#   - Environmental classifications
+#   - Hazards
+#   - Natural resource contexts
+#
+# Runtime:
+#   Used by:
+#     - RegistryEngine
+#     - ContextResolver
+#     - EnvironmentalValidator
+#     - Knowledge Graph Builder
+#
+# Version:
+#   Semantic versioning
+# =============================================================================
+
+version: "1.0.0"
+
+metadata:
+
+  name: environmental_registry
+
+  description: >
+    Canonical registry for environmental context dimensions
+    within CAMEAL.
+
+  owner:
+    organization: CAMEAL Governance Layer
+
+  last_updated: "2026-07-29"
+
+  governance:
+    controlled: true
+    requires_provenance: true
+    requires_validation: true
+
+
+# =============================================================================
+# Registry Definitions
+# =============================================================================
+
+registry:
+
+
+  # ---------------------------------------------------------------------------
+  # Ecosystem Classification
+  # ---------------------------------------------------------------------------
+
+  ecosystems:
+
+    tropical_agricultural_landscape:
+
+      type: ecosystem
+
+      description:
+        Agricultural landscapes within tropical climate systems.
+
+      aliases:
+        - tropical farmland
+        - tropical agroecosystem
+
+      parent:
+        - terrestrial_ecosystem
+
+      characteristics:
+
+        climate:
+          - tropical
+
+        vegetation:
+          - cultivated vegetation
+
+        dominant_use:
+          - agriculture
+
+
+      identifiers:
+
+        ecosystem_code:
+          value: ECO-TROP-AGR
+
+
+      active: true
+
+
+
+    forest_ecosystem:
+
+      type: ecosystem
+
+      description:
+        Natural forest ecosystem supporting biodiversity,
+        carbon storage and ecological regulation.
+
+      aliases:
+
+        - woodland ecosystem
+        - forest zone
+
+
+      parent:
+
+        - terrestrial_ecosystem
+
+
+      identifiers:
+
+        ecosystem_code:
+          value: ECO-FOR
+
+
+      active: true
+
+
+
+  # ---------------------------------------------------------------------------
+  # Climate Zones
+  # ---------------------------------------------------------------------------
+
+  climate_zones:
+
+
+    tropical_humid:
+
+      type: climate_zone
+
+      description:
+        Warm climate zone with high rainfall availability.
+
+      aliases:
+
+        - humid tropics
+
+
+      characteristics:
+
+        temperature_range:
+
+          minimum_celsius: 18
+
+          maximum_celsius: 35
+
+
+        precipitation:
+
+          category: high
+
+
+      identifiers:
+
+        climate_code:
+          value: CLIM-TROP-HUMID
+
+
+      active: true
+
+
+
+    semi_arid:
+
+      type: climate_zone
+
+      description:
+        Climate zone characterized by limited rainfall
+        and seasonal water stress.
+
+
+      aliases:
+
+        - dryland
+        - semi-dry region
+
+
+      characteristics:
+
+        precipitation:
+
+          category: low
+
+
+        drought_risk:
+
+          level: high
+
+
+      identifiers:
+
+        climate_code:
+          value: CLIM-SEMI-ARID
+
+
+      active: true
+
+
+
+  # ---------------------------------------------------------------------------
+  # Environmental Hazards
+  # ---------------------------------------------------------------------------
+
+  hazards:
+
+
+    drought:
+
+      type: environmental_hazard
+
+      description:
+        Extended period of below-normal precipitation
+        affecting ecosystems and livelihoods.
+
+
+      aliases:
+
+        - water stress
+        - rainfall deficit
+
+
+      severity_levels:
+
+        - low
+        - moderate
+        - high
+        - extreme
+
+
+      indicators:
+
+        - rainfall_anomaly
+
+        - soil_moisture_deficit
+
+        - vegetation_stress
+
+
+      data_sources:
+
+        - CHIRPS
+
+        - ERA5
+
+        - MODIS_NDVI
+
+
+      active: true
+
+
+
+    flooding:
+
+      type: environmental_hazard
+
+      description:
+        Excess water accumulation causing ecosystem
+        and infrastructure impacts.
+
+
+      aliases:
+
+        - flood event
+        - inundation
+
+
+      indicators:
+
+        - precipitation_extreme
+
+        - river_level
+
+        - soil_saturation
+
+
+      data_sources:
+
+        - ERA5
+
+        - satellite_observation
+
+
+      active: true
+
+
+
+  # ---------------------------------------------------------------------------
+  # Environmental Resources
+  # ---------------------------------------------------------------------------
+
+
+  resources:
+
+
+    freshwater:
+
+      type: natural_resource
+
+      description:
+        Surface and groundwater resources.
+
+
+      aliases:
+
+        - water resources
+
+
+      indicators:
+
+        - availability
+
+        - quality
+
+        - seasonal_variation
+
+
+      active: true
+
+
+
+# =============================================================================
+# Relationships
+# =============================================================================
+
+relationships:
+
+
+  ecosystem_to_hazard:
+
+
+    tropical_agricultural_landscape:
+
+      exposed_to:
+
+        - drought
+
+        - flooding
+
+
+
+  climate_to_ecosystem:
+
+
+    tropical_humid:
+
+      supports:
+
+        - tropical_agricultural_landscape
+
+        - forest_ecosystem
+
+
+
+    semi_arid:
+
+      supports:
+
+        - dryland_ecosystem
+
+
+
+# =============================================================================
+# Validation Rules
+# =============================================================================
+
+validation:
+
+
+  required_fields:
+
+    - type
+
+    - description
+
+    - active
+
+
+  identifier_required: true
+
+
+  allowed_types:
+
+    - ecosystem
+
+    - climate_zone
+
+    - environmental_hazard
+
+    - natural_resource
+
+
+
+# =============================================================================
+# Provenance
+# =============================================================================
+
+provenance:
+
+
+  sources:
+
+
+    - IPCC Assessment Reports
+
+    - UNEP Ecosystem Classifications
+
+    - FAO Environmental Data Standards
+
+
+  update_frequency:
+
+    recommended: annual
+
+
+  authority_level:
+
+    classification: high

@@ -1,0 +1,229 @@
+version: "1.0.0"
+
+description: >
+  CAMEAL Spatial Context Registry.
+  Defines canonical geographic entities, administrative hierarchies,
+  identifiers, and spatial metadata used across the platform.
+
+metadata:
+  owner: "CAMEAL"
+  registry_type: "spatial"
+  last_updated: "2026-07-29"
+  authority:
+    - "ISO 3166"
+    - "Kenya Administrative Boundaries"
+    - "GeoNames"
+
+configuration:
+  hierarchy_levels:
+    - continent
+    - country
+    - region
+    - county
+    - sub_county
+    - ward
+    - locality
+
+  coordinate_system:
+    default: "EPSG:4326"
+
+
+registry:
+
+  Africa:
+
+    type: continent
+
+    active: true
+
+    aliases:
+      - African Continent
+
+    identifiers:
+      UN_M49: "002"
+
+    parent: null
+
+    metadata:
+      population_region: true
+
+
+  Kenya:
+
+    type: country
+
+    active: true
+
+    aliases:
+
+      - Republic of Kenya
+      - KE
+
+    identifiers:
+
+      ISO3166_alpha2: "KE"
+
+      ISO3166_alpha3: "KEN"
+
+      ISO3166_numeric: "404"
+
+      UN_M49: "404"
+
+    parent: Africa
+
+    metadata:
+
+      capital: Nairobi
+
+      currency: KES
+
+      timezone:
+        - Africa/Nairobi
+
+
+  Western Kenya:
+
+    type: region
+
+    active: true
+
+    aliases:
+
+      - Western Region
+
+    parent: Kenya
+
+    metadata:
+
+      description: >
+        Regional grouping containing counties in western Kenya.
+
+
+  Kakamega County:
+
+    type: county
+
+    active: true
+
+    aliases:
+
+      - Kakamega
+
+      - County 37
+
+    identifiers:
+
+      KE_COUNTY_CODE: "037"
+
+    parent: Western Kenya
+
+    metadata:
+
+      administrative_level: county
+
+      headquarters: Kakamega Town
+
+      coordinates:
+
+        latitude: -0.2827
+
+        longitude: 34.7519
+
+      area_km2: 3051
+
+
+      boundaries:
+
+        source: "Kenya Administrative Boundaries"
+
+        version: "2023"
+
+
+  Lugari Sub County:
+
+    type: sub_county
+
+    active: true
+
+    aliases:
+
+      - Lugari
+
+    identifiers:
+
+      KE_SUBCOUNTY_CODE: "03701"
+
+    parent: Kakamega County
+
+    metadata:
+
+      administrative_level: sub_county
+
+      coordinates:
+
+        latitude: 0.5601
+
+        longitude: 34.9503
+
+
+  Kakamega North Sub County:
+
+    type: sub_county
+
+    active: true
+
+    aliases:
+
+      - Kakamega North
+
+    identifiers:
+
+      KE_SUBCOUNTY_CODE: "03702"
+
+    parent: Kakamega County
+
+    metadata:
+
+      administrative_level: sub_county
+
+
+  Sabatia Sub County:
+
+    type: sub_county
+
+    active: true
+
+    aliases:
+
+      - Sabatia
+
+    identifiers:
+
+      KE_SUBCOUNTY_CODE: "03703"
+
+    parent: Kakamega County
+
+    metadata:
+
+      administrative_level: sub_county
+
+
+  Mumias East Sub County:
+
+    type: sub_county
+
+    active: true
+
+    aliases:
+
+      - Mumias East
+
+    identifiers:
+
+      KE_SUBCOUNTY_CODE: "03704"
+
+    parent: Kakamega County
+
+    metadata:
+
+      administrative_level: sub_county

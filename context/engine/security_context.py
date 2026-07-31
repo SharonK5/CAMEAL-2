@@ -6,7 +6,7 @@ Security context – identity, roles, permissions.
 from dataclasses import dataclass, field
 from typing import Dict, Tuple
 
-from .exceptions import ContextValidationError
+from ..exceptions import ContextValidationError
 
 
 @dataclass(frozen=True)

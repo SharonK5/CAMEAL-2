@@ -1,0 +1,405 @@
+# =============================================================================
+# CAMEAL Context Requirements Registry
+# =============================================================================
+# Defines mandatory and optional context dimensions required by the CAMEAL
+# Context Engine.
+#
+# Used by:
+# - CompletenessValidator
+# - SchemaValidator
+# - Context Quality Engine
+# - Governance Enforcement Engine
+#
+# Version: 1.0.0
+# =============================================================================
+
+
+version: "1.0.0"
+
+context_model:
+
+  name: "CAMEAL Context Model"
+
+  description: >
+    Defines the minimum contextual information required for evidence,
+    reasoning, monitoring, evaluation, accountability and adaptation.
+
+  required_dimensions:
+
+    - spatial
+    - temporal
+    - jurisdictional
+    - institutional
+    - operational
+
+
+  optional_dimensions:
+
+    - environmental
+
+
+# =============================================================================
+# Global Metadata Requirements
+# =============================================================================
+
+metadata:
+
+  required:
+
+    context_id:
+      type: string
+      description: "Unique identifier for context instance"
+
+    created_at:
+      type: datetime
+      description: "Context creation timestamp"
+
+    source:
+      type: string
+      description: "Origin of contextual information"
+
+    provenance:
+      type: object
+      description: "Traceability information"
+
+
+  recommended:
+
+    version:
+      type: string
+
+    confidence:
+      type: float
+      range:
+        min: 0.0
+        max: 1.0
+
+    owner:
+      type: string
+
+
+# =============================================================================
+# Context Dimension Requirements
+# =============================================================================
+
+dimensions:
+
+
+  spatial:
+
+    required: true
+
+    description: >
+      Geographic or physical location where an event, evidence,
+      intervention or decision applies.
+
+    required_attributes:
+
+      location:
+        type: string
+
+      administrative_level:
+        type: string
+
+        allowed_values:
+
+          - country
+          - region
+          - county
+          - sub_county
+          - ward
+          - community
+
+
+    validation:
+
+      registry_check: true
+
+      geospatial_validation: true
+
+
+
+  temporal:
+
+    required: true
+
+    description: >
+      Time period, lifecycle stage or temporal validity of context.
+
+    required_attributes:
+
+      timestamp:
+        type: datetime
+
+
+      validity_period:
+
+        required: false
+
+        attributes:
+
+          start:
+            type: datetime
+
+          end:
+            type: datetime
+
+
+    validation:
+
+      chronology_check: true
+
+      future_date_allowed: false
+
+
+
+  jurisdictional:
+
+    required: true
+
+    description: >
+      Authority, legal mandate or governance boundary controlling
+      the context.
+
+    required_attributes:
+
+
+      authority:
+        type: string
+
+
+      governance_level:
+
+        type: string
+
+        allowed_values:
+
+          - international
+          - national
+          - county
+          - local
+          - institutional
+
+
+    validation:
+
+      authority_registry_check: true
+
+
+
+  institutional:
+
+    required: true
+
+    description: >
+      Organizations, agencies or actors responsible for implementation,
+      oversight or accountability.
+
+    required_attributes:
+
+
+      organization:
+        type: string
+
+
+      institution_type:
+
+        type: string
+
+        allowed_values:
+
+          - government
+          - ngo
+          - private_sector
+          - community
+          - research
+          - donor
+
+
+    validation:
+
+      identity_resolution: true
+
+
+
+  operational:
+
+    required: true
+
+    description: >
+      The operational environment, process or activity where context
+      is applied.
+
+    required_attributes:
+
+
+      process:
+        type: string
+
+
+      activity:
+
+        type: string
+
+        required: false
+
+
+      lifecycle_stage:
+
+        type: string
+
+        allowed_values:
+
+          - planning
+          - implementation
+          - monitoring
+          - evaluation
+          - adaptation
+          - closure
+
+
+    validation:
+
+      workflow_alignment: true
+
+
+
+  environmental:
+
+    required: false
+
+    description: >
+      Environmental conditions influencing evidence, risks or decisions.
+
+    required_attributes:
+
+
+      indicators:
+
+        type: list
+
+        required: false
+
+
+      climate_conditions:
+
+        type: object
+
+        required: false
+
+
+    validation:
+
+      external_data_check: true
+
+
+
+# =============================================================================
+# Completeness Rules
+# =============================================================================
+
+completeness_rules:
+
+
+  minimum_context_score:
+
+    value: 0.85
+
+    action:
+
+      below_threshold:
+
+        - flag_for_review
+        - prevent_high_confidence_reasoning
+
+
+
+  missing_dimension_policy:
+
+
+    critical_dimensions:
+
+      - spatial
+      - temporal
+      - jurisdictional
+
+
+    action:
+
+      - reject_context
+
+
+  missing_optional_dimension_policy:
+
+
+    environmental:
+
+      action:
+
+        - accept_with_warning
+
+
+
+# =============================================================================
+# Context Quality Levels
+# =============================================================================
+
+quality_levels:
+
+
+  incomplete:
+
+    range:
+
+      min: 0.0
+      max: 0.49
+
+
+  partial:
+
+    range:
+
+      min: 0.50
+      max: 0.84
+
+
+  validated:
+
+    range:
+
+      min: 0.85
+      max: 1.0
+
+
+
+# =============================================================================
+# Governance Controls
+# =============================================================================
+
+governance:
+
+
+  version_control:
+
+    enabled: true
+
+
+  change_management:
+
+    approval_required: true
+
+
+  audit:
+
+    enabled: true
+
+
+  overrides:
+
+    allowed: true
+
+    require:
+
+      - justification
+      - approver
+      - timestamp

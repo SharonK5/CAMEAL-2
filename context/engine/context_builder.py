@@ -12,7 +12,7 @@ from .security_context import SecurityContext
 from .workflow_context import WorkflowContext
 from .trace_context import TraceContext
 from .provenance_context import ProvenanceContext
-from .exceptions import ContextBuilderError
+from ..exceptions.exceptions import ContextBuilderError
 
 
 class ContextBuilder:

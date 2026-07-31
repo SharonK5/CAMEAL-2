@@ -13,7 +13,7 @@ import warnings
 from pathlib import Path
 from typing import Sequence
 
-from .context import GovernanceContext
+from .governance import GovernanceContext
 from .context_builder import ContextBuilder
 from .context_provider import ContextProvider
 from .institutional import InstitutionalContext

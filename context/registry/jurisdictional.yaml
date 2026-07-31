@@ -1,0 +1,241 @@
+version: "1.0.0"
+
+description: >
+  CAMEAL Jurisdictional Context Registry.
+  Defines legal, administrative, regulatory, and governance
+  authority boundaries and their relationships.
+
+metadata:
+  owner: CAMEAL
+  category: jurisdictional
+  last_updated: "2026-07-29"
+  governance_level: constitutional
+
+registry:
+
+  Republic of Kenya:
+
+    type: national_jurisdiction
+
+    active: true
+
+    description: >
+      Sovereign national jurisdiction responsible for national
+      legislation, policy frameworks, regulatory authority,
+      and national governance functions.
+
+    aliases:
+      - Kenya
+      - GoK
+      - Government of Kenya
+
+    identifiers:
+      iso_country_code: KE
+      code: KEN-NATIONAL
+
+    parent: null
+
+    authority:
+      level: national
+      powers:
+        - legislation
+        - national_policy
+        - regulation
+        - international_agreements
+
+    governing_bodies:
+
+      - Government of Kenya
+      - Parliament of Kenya
+      - Judiciary of Kenya
+
+    legal_frameworks:
+
+      - Constitution of Kenya 2010
+      - Public Finance Management Act
+      - Data Protection Act 2019
+
+    metadata:
+      region: East Africa
+      country: Kenya
+
+
+  County Government:
+
+    type: devolved_jurisdiction
+
+    active: true
+
+    description: >
+      County-level government authority established under
+      Kenya's devolved governance structure.
+
+    aliases:
+      - County Government of Kenya
+      - County Administration
+
+    identifiers:
+      code: KE-COUNTY
+
+    parent: Republic of Kenya
+
+    authority:
+
+      level: county
+
+      powers:
+
+        - county_legislation
+        - local_service_delivery
+        - county_planning
+        - county_budgeting
+
+    governing_bodies:
+
+      - County Assembly
+      - County Executive
+
+    legal_frameworks:
+
+      - Constitution of Kenya 2010 Chapter 11
+      - County Governments Act 2012
+
+    metadata:
+
+      governance_model: devolution
+
+
+  Kakamega County:
+
+    type: county_jurisdiction
+
+    active: true
+
+    description: >
+      County jurisdiction responsible for devolved functions
+      within Kakamega County.
+
+    aliases:
+
+      - Kakamega
+      - County 037
+
+    identifiers:
+
+      county_code: "037"
+
+    parent: County Government
+
+    spatial_reference:
+
+      registry: spatial
+      entity: Kakamega County
+
+    authority:
+
+      level: county
+
+      powers:
+
+        - agriculture_extension
+        - health_services
+        - county_environment_management
+        - local_development_planning
+
+    governing_bodies:
+
+      - County Government of Kakamega
+      - Kakamega County Assembly
+
+    legal_frameworks:
+
+      - Kakamega CIDP 2023-2027
+
+    metadata:
+
+      former_province:
+        Western Province
+
+      region:
+        Western Kenya
+
+
+  National Government Administration:
+
+    type: administrative_jurisdiction
+
+    active: true
+
+    description: >
+      National government administrative structure used
+      for coordination and implementation.
+
+    aliases:
+
+      - NGA
+
+      - National Administration
+
+    parent: Republic of Kenya
+
+    authority:
+
+      level: national_administration
+
+      powers:
+
+        - coordination
+        - national_program_delivery
+        - security_administration
+
+    governing_bodies:
+
+      - Office of the President
+      - National Government Administration Officers
+
+    metadata:
+
+      operational_role:
+        implementation_coordination
+
+
+  International Development Partner:
+
+    type: external_jurisdiction
+
+    active: true
+
+    description: >
+      External organizations operating under international
+      mandates, agreements, or funding frameworks.
+
+    aliases:
+
+      - Donor
+      - Development Partner
+
+    parent: null
+
+    authority:
+
+      level: international
+
+      powers:
+
+        - funding
+        - technical_assistance
+        - knowledge_support
+
+    governance_constraints:
+
+      required:
+        - partnership_agreement
+        - compliance_framework
+
+    metadata:
+
+      examples:
+
+        - World Bank
+        - United Nations Agencies
+        - Global Fund

@@ -1,0 +1,51 @@
+version: 1.0.0
+
+compatibility:
+
+  current_version: "1.0.0"
+
+
+  supported_versions:
+
+    - "1.0.0"
+    - "1.1.0"
+
+
+  rules:
+
+    major_version:
+
+      compatible: false
+
+      description:
+        >
+        Major version changes require migration.
+
+
+    minor_version:
+
+      compatible: true
+
+      description:
+        >
+        Minor versions maintain backward compatibility.
+
+
+    patch_version:
+
+      compatible: true
+
+      description:
+        >
+        Patch changes do not alter context structure.
+
+
+  migration_required:
+
+    from:
+
+      - "1.0.0"
+
+    to:
+
+      - "1.1.0"

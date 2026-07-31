@@ -1,0 +1,240 @@
+# ============================================================
+# CAMEAL Context Definition Registry Manifest
+# ============================================================
+
+manifest_version: "1.0.0"
+
+registry:
+  id: "cameal-context-registry"
+
+  name: "CAMEAL Context Definition Registry"
+
+  version: "1.0.0"
+
+  type: "context_definition_registry"
+
+  description: >
+    Authoritative registry containing CAMEAL context dimension
+    definitions, controlled vocabularies, validation rules,
+    and semantic specifications.
+
+  status: "stable"
+
+
+# ============================================================
+# Purpose
+# ============================================================
+
+purpose:
+
+  primary_function:
+    - "Define context dimensions"
+    - "Maintain context vocabularies"
+    - "Provide context schemas"
+    - "Support context validation"
+
+  scope:
+
+    includes:
+      - "Core CAMEAL dimensions"
+      - "Optional context extensions"
+      - "Custom organizational dimensions"
+
+    excludes:
+      - "Context resolution logic"
+      - "Runtime enrichment"
+      - "Context storage"
+      - "Inference execution"
+
+
+# ============================================================
+# Registry Organization
+# ============================================================
+
+structure:
+
+  core:
+
+    path: "core/"
+
+    description: >
+      Mandatory CAMEAL context dimensions required for
+      evidence interpretation and decision support.
+
+    dimensions:
+
+      - spatial
+      - temporal
+      - jurisdictional
+      - institutional
+      - operational
+
+
+  extensions:
+
+    path: "extensions/"
+
+    description: >
+      Optional context dimensions activated depending on
+      domain, use case, or operational requirements.
+
+    dimensions:
+
+      - environmental
+      - socioeconomic
+      - technological
+      - political
+      - cultural
+      - demographic
+      - legal
+      - security
+      - infrastructure
+
+
+  custom:
+
+    path: "custom/"
+
+    description: >
+      Organization-specific context extensions.
+
+
+# ============================================================
+# Context Definition Schema
+# ============================================================
+
+definition_schema:
+
+  required_fields:
+
+    - id
+    - name
+    - description
+    - version
+    - values
+    - validation_rules
+
+
+  optional_fields:
+
+    - relationships
+    - examples
+    - provenance
+    - mappings
+
+
+# ============================================================
+# Managed Resources
+# ============================================================
+
+resources:
+
+  dimensions:
+    type: "yaml_definition"
+
+  vocabularies:
+    type: "controlled_vocabulary"
+
+  schemas:
+    type: "context_schema"
+
+  rules:
+    type: "validation_rule"
+
+
+# ============================================================
+# Integration
+# ============================================================
+
+consumers:
+
+  - context_engine
+
+  - catalogs
+
+  - assets_repository
+
+  - knowledge_repository
+
+  - query_engine
+
+  - intelligence_engine
+
+
+# ============================================================
+# Dependencies
+# ============================================================
+
+dependencies:
+
+  ontology:
+    required: true
+    location: "../ontology/"
+
+  validators:
+    required: true
+    location: "../validators/"
+
+
+# ============================================================
+# Validation
+# ============================================================
+
+validation:
+
+  schema_validation:
+    enabled: true
+
+  vocabulary_validation:
+    enabled: true
+
+  duplicate_dimension_check:
+    enabled: true
+
+  version_compatibility_check:
+    enabled: true
+
+
+# ============================================================
+# Governance
+# ============================================================
+
+governance:
+
+  change_control:
+    enabled: true
+
+  approval_required:
+
+    new_core_dimension: true
+
+    core_dimension_modification: true
+
+    extension_dimension_modification: false
+
+
+# ============================================================
+# Compatibility
+# ============================================================
+
+compatibility:
+
+  minimum_context_version: "1.0.0"
+
+  schema_version: "1.0.0"
+
+  format:
+    - YAML
+
+
+# ============================================================
+# Metadata
+# ============================================================
+
+metadata:
+
+  owner: "CAMEAL"
+
+  maintained_by: "Context Governance"
+
+  license: "Inherited from CAMEAL root license"

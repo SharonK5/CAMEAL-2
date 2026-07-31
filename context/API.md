@@ -1,388 +1,437 @@
-# CAMEAL Kernel Events API
+# Context Registry API
 
-**Package:** `cameal.kernel.events`  
-**Version:** 1.0.0  
-**Status:** Stable Public API
+## 1. Overview
 
----
+The Context Registry API provides services for registering, resolving, enriching,
+validating, and managing contextual information across the CAMEAL ecosystem.
 
-# Overview
+The Context API enables CAMEAL components to understand the conditions under
+which data, knowledge, decisions, and actions exist.
 
-The Events subsystem provides the event-driven communication backbone of the
-CAMEAL Kernel.
+The API serves:
 
-It enables loosely coupled communication between runtime components using
-immutable events, publish/subscribe messaging, event routing, filtering,
-validation, and synchronous or asynchronous execution pipelines.
-
-The Events subsystem is transport-agnostic and contains no domain-specific
-logic.
-
----
-
-# Public API
-
-The following classes form the stable public API.
-
-| Class | Description | Stability |
-|---------|-------------|-----------|
-| Event | Immutable event object | Stable |
-| EventBus | Publish/Subscribe interface | Stable |
-| Dispatcher | Dispatches events to subscribers | Stable |
-| Subscriber | Base subscriber contract | Stable |
-| EventFilter | Filters events | Stable |
-| ExecutionPipeline | Executes event pipelines | Stable |
-
-Public APIs follow semantic versioning.
-
-Breaking changes will only occur in major versions.
+- Source Repository
+- Catalog Repository
+- Assets Repository
+- Knowledge Repository
+- Query Engine
+- Intelligence Services
+- Analytics Engine
+- Adaptation Engine
+- Governance Services
 
 ---
 
-# Core Concepts
+# 2. API Principles
 
-```
-Publisher
-     │
-     ▼
- EventBus
-     │
-     ▼
- Dispatcher
-     │
-     ▼
- Event Filters
-     │
-     ▼
- Subscribers
-```
+## 2.1 Context-First Design
 
----
+Every CAMEAL object may be associated with context:
 
-# Event
 
-Immutable runtime event.
+Asset
+Knowledge Object
+Query
+Decision
+Workflow
+Action
 
-```python
-Event(
-    event_type="request.received",
-    payload={"user": "alice"},
-    source="gateway"
-)
-```
 
-## Properties
-
-| Property | Type | Description |
-|----------|------|-------------|
-| event_id | UUID | Unique identifier |
-| event_type | str | Event type |
-| payload | dict | Event payload |
-| priority | EventPriority | Processing priority |
-| timestamp | datetime | UTC creation timestamp |
-| source | str | Publisher |
-| correlation_id | str | Workflow correlation |
-| metadata | dict | Additional metadata |
+Each object can inherit or resolve contextual dimensions.
 
 ---
 
-# EventBus
+## 2.2 Core Context Dimensions
 
-Central publish/subscribe interface.
+Mandatory CAMEAL dimensions:
 
-## Publish
 
-```python
-event_bus.publish(event)
-```
+spatial
+temporal
+jurisdictional
+institutional
+operational
 
-## Subscribe
 
-```python
-event_bus.subscribe(
-    "request.received",
-    subscriber
-)
-```
+Optional extensions:
 
-## Unsubscribe
 
-```python
-event_bus.unsubscribe(
-    "request.received",
-    subscriber
-)
-```
+environmental
+socioeconomic
+technological
+political
+cultural
+demographic
+legal
+security
+infrastructure
+
 
 ---
 
-# Dispatcher
+# 3. Base API Endpoint
 
-Routes events to matching subscribers.
+Example:
 
-Responsibilities
 
-- ordering
-- prioritisation
-- filtering
-- dispatch execution
-- subscriber invocation
+/api/v1/context
 
-```python
-dispatcher.dispatch(event)
-```
 
 ---
 
-# Subscriber
+# 4. Context Registry APIs
 
-Base subscriber interface.
 
-```python
-class Subscriber:
+## 4.1 Register Context Definition
 
-    def handle(
-        self,
-        event: Event
-    ) -> None:
-        ...
-```
+### POST
 
-Subscribers should
 
-- remain stateless
-- avoid blocking operations
-- raise meaningful exceptions
-- be idempotent whenever possible
+/context/registry
 
----
 
-# EventFilter
+Registers a new context dimension, vocabulary, or rule.
 
-Filters determine whether an event should reach a subscriber.
+### Request
 
-Examples
+```yaml
+id: environmental
+type: dimension
 
-```python
-ByTypeFilter("security.authenticated")
+description:
+  Climate and ecosystem conditions affecting decisions.
 
-BySourceFilter("kernel")
+version: 1.0.0
 
-PayloadFilter("tenant")
-```
+status: active
+Response
+status: registered
 
-Filters may be combined.
+context_id:
+  environmental
 
-```python
-CompositeFilter(
-    ByTypeFilter(...),
-    BySourceFilter(...)
-)
-```
+version:
+  1.0.0
+5. Context Resolution API
+GET Resolve Context
+GET /context/resolve/{object_id}
 
----
+Resolves the complete context associated with an object.
 
-# ExecutionPipeline
+Example:
 
-Coordinates execution.
+GET /context/resolve/dataset_era5_temperature
 
-Supports
+Response:
 
-- synchronous execution
-- asynchronous execution
-- priority ordering
-- filter evaluation
-- subscriber invocation
+object_id: dataset_era5_temperature
 
-```python
-pipeline.execute(event)
-```
+context:
 
----
+  spatial:
+    country: Kenya
+    county: Kakamega
 
-# Event Priorities
+  temporal:
+    start: 1990
+    end: 2025
 
-| Priority | Description |
-|-----------|-------------|
-| CRITICAL | Immediate execution |
-| HIGH | High priority |
-| NORMAL | Default |
-| LOW | Deferred |
-| BACKGROUND | Lowest priority |
+  jurisdictional:
+    authority:
+      - Kenya Meteorological Department
 
----
+  institutional:
+    owner:
+      - Copernicus CDS
 
-# Event Lifecycle
+  operational:
+    usage:
+      - climate_analysis
 
-```
-Create Event
-      │
-      ▼
-Validate
-      │
-      ▼
-Publish
-      │
-      ▼
-Dispatch
-      │
-      ▼
-Filter
-      │
-      ▼
-Subscribers
-      │
-      ▼
-Complete
-```
+confidence:
+  score: 0.94
+6. Context Enrichment API
+POST Enrich Object Context
+POST /context/enrich
 
----
+Adds missing context dimensions.
 
-# Serialization
+Request:
 
-Events support serialization.
+object_id:
+  asset_001
 
-```python
-event.to_dict()
+existing_context:
 
-event.to_json()
+  spatial:
+    country: Kenya
 
-Event.from_dict(data)
+requested_dimensions:
 
-Event.from_json(data)
-```
+  - temporal
+  - institutional
 
----
+Response:
 
-# Validation
+object_id:
+  asset_001
 
-Events are validated before publication.
+enriched_context:
 
-Validation includes
+  spatial:
+    country: Kenya
 
-- event type
-- payload structure
-- metadata
-- timestamp
-- identifiers
+  temporal:
+    period:
+      2020-2025
 
-Invalid events raise
+  institutional:
+    owner:
+      Ministry of Agriculture
 
-```
-EventValidationError
-```
+changes:
+  - temporal_added
+  - institutional_added
+7. Context Validation API
+POST Validate Context
+POST /context/validate
 
----
+Checks completeness, consistency, and compliance.
 
-# Thread Safety
+Request:
 
-The Events subsystem supports concurrent publishing.
+object_id:
+  document_001
 
-Guarantees
+context:
 
-- immutable events
-- thread-safe subscriber registry
-- deterministic dispatch ordering
-- isolated subscriber execution
+  spatial:
+    country: Kenya
 
----
+  temporal:
+    year: 2025
 
-# Error Handling
+Response:
 
-Primary exceptions
+valid: false
 
-```python
-EventError
+errors:
 
-EventValidationError
+  - missing:
+      institutional
 
-DispatchError
+  - missing:
+      provenance
+8. Context Inference API
+POST Infer Context
+POST /context/infer
 
-SubscriberError
+Uses rules and relationships to derive additional context.
 
-PipelineError
-```
+Example:
 
-Errors are propagated to the caller unless handled by the execution pipeline.
+Input:
 
----
+asset:
 
-# Extension Points
+  domain:
+    climate
 
-Applications may extend the subsystem by implementing:
+  source:
+    IPCC
 
-- custom subscribers
-- custom filters
-- custom dispatchers
-- custom execution pipelines
-- custom event validators
+Output:
 
-The core Event contract must not be modified.
+inferred_context:
 
----
+  environmental:
+    climate
 
-# Semantic Versioning
+  institutional:
+    international_organization
 
-Current Version
+  temporal:
+    policy_period
+9. Context Conflict Resolution API
+POST Resolve Conflict
+POST /context/conflicts/resolve
 
-```
-1.0.0
-```
+Handles conflicting context information.
 
-Public API Stability
+Request:
 
-| Component | Status |
-|-----------|--------|
-| Event | Stable |
-| EventBus | Stable |
-| Dispatcher | Stable |
-| Subscriber | Stable |
-| EventFilter | Stable |
-| ExecutionPipeline | Stable |
+conflict:
 
-Internal classes are **not** covered by semantic version guarantees.
+  dimension:
+    jurisdictional
 
----
+values:
 
-# Best Practices
+  - Kenya
+  - Uganda
 
-- Prefer immutable payloads.
-- Keep events small and self-contained.
-- Use correlation IDs for workflow tracing.
-- Design subscribers to be idempotent.
-- Avoid long-running work inside subscribers.
-- Publish events only after successful validation.
-- Use filters to reduce unnecessary dispatching.
-- Treat events as historical facts, not mutable state.
+priority_rule:
 
----
+  authoritative_source
 
-# Example
+Response:
 
-```python
-from cameal.kernel.events import Event, EventBus
+resolution:
 
-bus = EventBus()
+  selected:
+    Kenya
 
-event = Event(
-    event_type="document.ingested",
-    payload={
-        "document_id": "DOC-001",
-        "repository": "knowledge"
-    },
-    source="repository"
-)
+reason:
 
-bus.publish(event)
-```
+  Higher authority source selected
+10. Context Query API
+Search Context
+GET /context/search
 
----
+Example:
 
-# Compatibility
+GET /context/search?
+dimension=spatial&
+value=Kakamega
 
-| Version | Compatibility |
-|----------|---------------|
-| 1.x | Fully compatible |
-| 2.x | May introduce breaking changes |
+Response:
 
-Applications should depend only on the documented public API.
+results:
+
+  - object_id:
+      climate_dataset_001
+
+    context_match:
+      spatial
+11. Context Versioning API
+Get Context Version
+GET /context/version/{dimension}
+
+Example:
+
+GET /context/version/spatial
+
+Response:
+
+dimension:
+  spatial
+
+version:
+  1.2.0
+
+status:
+  active
+12. Context Events
+
+The Context Registry publishes events:
+
+context.created
+
+context.updated
+
+context.resolved
+
+context.conflict.detected
+
+context.validation.failed
+
+context.version.changed
+
+Example:
+
+event:
+  context.updated
+
+object:
+  dataset_001
+
+timestamp:
+  2026-07-28T12:00:00Z
+13. Service Interfaces
+Context Resolver
+
+Purpose:
+
+Resolve complete context for any CAMEAL object
+Context Enrichment Service
+
+Purpose:
+
+Add missing contextual dimensions
+Context Validation Service
+
+Purpose:
+
+Ensure context completeness and quality
+Context Inference Service
+
+Purpose:
+
+Derive implicit context relationships
+14. Security Requirements
+
+All API access must enforce:
+
+Authentication
+Authorization
+Encryption
+Audit Logging
+Data Provenance
+Policy Enforcement
+
+Security integration:
+
+Context API
+      |
+      v
+Security Layer
+      |
+      ├── Identity
+      ├── Access Control
+      ├── Permissions
+      └── Audit
+15. Integration Contracts
+Catalog Repository
+
+Provides:
+
+Asset metadata
+Asset identifiers
+Source information
+Knowledge Repository
+
+Consumes:
+
+Resolved context
+Context relationships
+Context provenance
+Query Engine
+
+Uses:
+
+Context filtering
+Context-aware retrieval
+Context-based reasoning
+Intelligence Layer
+
+Uses:
+
+Context signals
+Temporal changes
+Risk conditions
+16. API Versioning
+
+Current version:
+
+v1
+
+Compatibility policy:
+
+Backward compatible minor releases
+Major version changes require migration
+17. Health Endpoints
+GET /context/health
+
+GET /context/status
+
+GET /context/metrics

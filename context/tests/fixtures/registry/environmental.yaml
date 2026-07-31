@@ -1,0 +1,9 @@
+version: "1.0.0"
+registry:
+  El Niño:
+    type: climate_driver
+    hazards:
+      - Heavy Rainfall
+      - Drought
+  Heavy Rainfall:
+    type: hazard

@@ -1,0 +1,5 @@
+version: "1.0.0"
+registry:
+  Extension Services:
+    type: activity
+    sector: Agriculture

@@ -1,127 +1,27 @@
-"""
-===============================================================================
-Module: context.spatial
-
-Spatial governance context.
-
-Represents the geographical environment associated with governance
-decisions, policies, documents, workflows, observations, and services.
-
-The Spatial Context intentionally remains independent of any GIS,
-remote sensing, or mapping library.
-
-Author: Sharon Kaitano
-Project: CAMEAL
-License: MIT
-===============================================================================
-"""
-
 from __future__ import annotations
-
 from dataclasses import dataclass, field
 from typing import Any, Mapping
 
-
 @dataclass(slots=True, frozen=True)
 class SpatialContext:
-    """
-    Immutable spatial governance context.
-    """
+    country: str = ""
+    region: str = ""
+    county: str = ""
+    subcounty: str = ""
+    ward: str = ""
+    location: str = ""
+    metadata: Mapping[str, Any] = field(default_factory=dict)
 
-    # -------------------------------------------------------------------------
-    # Identity
-    # -------------------------------------------------------------------------
-
-    identifier: str |None = None
-
-    name: str |None = None
-
-    # -------------------------------------------------------------------------
-    # Administrative Geography
-    # -------------------------------------------------------------------------
-
-    country: str |None = None
-
-    region: str |None = None
-
-    county: str |None = None
-
-    district: str |None = None
-
-    subcounty: str |None = None
-
-    ward: str |None = None
-
-    locality: str |None = None
-
-    # -------------------------------------------------------------------------
-    # Coordinates
-    # -------------------------------------------------------------------------
-
-    latitude: float |None = None
-
-    longitude: float |None = None
-
-    elevation: float |None = None
-
-    # -------------------------------------------------------------------------
-    # Spatial Reference
-    # -------------------------------------------------------------------------
-
-    coordinate_reference_system: str |None = None
-
-    geometry_type: str |None = None
-
-    # Examples:
-    # Point
-    # Polygon
-    # MultiPolygon
-    # Raster
-    # BoundingBox
-
-    bounding_box: tuple[float, float, float, float] |None = None
-
-    # (west, south, east, north)
-
-    # -------------------------------------------------------------------------
-    # Governance Geography
-    # -------------------------------------------------------------------------
-
-    climate_zone: str |None = None
-
-    watershed: str |None = None
-
-    ecosystem: str |None = None
-
-    land_use: str |None = None
-
-    # -------------------------------------------------------------------------
-    # Metadata
-    # -------------------------------------------------------------------------
-
-    metadata: Mapping[str, Any] = field(
-        default_factory=dict
-    )
-
-    # -------------------------------------------------------------------------
-    # Convenience
-    # -------------------------------------------------------------------------
-
-    def get(
-        self,
-        key: str,
-        default: Any = None,
-    ) -> Any:
-        """
-        Return metadata value.
-        """
+    def get(self, key: str, default: Any = None) -> Any:
         return self.metadata.get(key, default)
 
-    def contains(
-        self,
-        key: str,
-    ) -> bool:
-        """
-        Return True if metadata contains key.
-        """
+    def contains(self, key: str) -> bool:
         return key in self.metadata
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "SpatialContext":
+        data_copy = data.copy()
+        # If metadata is dict, keep as dict (Mapping)
+        if "metadata" in data_copy and isinstance(data_copy["metadata"], dict):
+            pass
+        return cls(**data_copy)

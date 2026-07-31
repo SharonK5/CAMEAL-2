@@ -1,0 +1,632 @@
+# =============================================================================
+# CAMEAL Context Dependency Registry
+# =============================================================================
+# Defines dependency relationships between context dimensions.
+#
+# Used by:
+# - DependencyValidator
+# - Context Enrichment Engine
+# - Reasoning Guardrails
+# - Adaptation Engine
+# - Governance Enforcement Engine
+#
+# Version: 1.0.0
+# =============================================================================
+
+
+version: "1.0.0"
+
+
+dependency_model:
+
+  name: "CAMEAL Context Dependency Model"
+
+  description: >
+    Defines when context dimensions require supporting dimensions,
+    additional evidence, or governance validation.
+
+
+
+# =============================================================================
+# Core Dimension Dependencies
+# =============================================================================
+
+dimension_dependencies:
+
+
+  spatial:
+
+
+    depends_on:
+
+      - none
+
+
+    provides:
+
+      - jurisdictional_scope
+
+      - operational_boundary
+
+      - evidence_location
+
+
+
+  temporal:
+
+
+    depends_on:
+
+      - none
+
+
+    provides:
+
+      - validity_period
+
+      - lifecycle_position
+
+      - evidence_recency
+
+
+
+  jurisdictional:
+
+
+    depends_on:
+
+
+      - spatial
+
+
+    requires:
+
+
+      spatial:
+
+        attributes:
+
+          - location
+
+          - administrative_level
+
+
+    rationale: >
+      Governance authority cannot be evaluated without geographic scope.
+
+
+
+  institutional:
+
+
+    depends_on:
+
+
+      - jurisdictional
+
+
+    requires:
+
+
+      jurisdictional:
+
+        attributes:
+
+          - authority
+
+
+    rationale: >
+      Institutions require a defined mandate and governing authority.
+
+
+
+  operational:
+
+
+    depends_on:
+
+
+      - institutional
+
+      - temporal
+
+
+    requires:
+
+
+      institutional:
+
+        attributes:
+
+          - organization
+
+
+      temporal:
+
+        attributes:
+
+          - timestamp
+
+
+    rationale: >
+      Activities require ownership and time validity.
+
+
+
+  environmental:
+
+
+    depends_on:
+
+
+      - spatial
+
+      - temporal
+
+
+    requires:
+
+
+      spatial:
+
+        attributes:
+
+          - location
+
+
+      temporal:
+
+        attributes:
+
+          - timestamp
+
+
+    rationale: >
+      Environmental conditions are location and time dependent.
+
+
+
+# =============================================================================
+# Domain Activated Dependencies
+# =============================================================================
+
+domain_dependencies:
+
+
+  agriculture:
+
+
+    activated_dimensions:
+
+      required:
+
+        - spatial
+
+        - temporal
+
+        - environmental
+
+        - operational
+
+
+      recommended:
+
+        - institutional
+
+
+    additional_requirements:
+
+
+      climate_risk:
+
+        requires:
+
+          - rainfall_data
+
+          - soil_conditions
+
+          - vegetation_status
+
+
+
+  climate:
+
+
+    activated_dimensions:
+
+
+      required:
+
+        - spatial
+
+        - temporal
+
+        - environmental
+
+        - jurisdictional
+
+
+      recommended:
+
+        - institutional
+
+
+    additional_requirements:
+
+
+      projection_analysis:
+
+        requires:
+
+          - baseline_climate
+
+          - scenario_data
+
+
+
+  health:
+
+
+    activated_dimensions:
+
+
+      required:
+
+        - spatial
+
+        - temporal
+
+        - institutional
+
+        - operational
+
+
+      recommended:
+
+        - environmental
+
+
+    additional_requirements:
+
+
+      intervention_tracking:
+
+        requires:
+
+          - population_context
+
+          - service_delivery_context
+
+
+
+  governance:
+
+
+    activated_dimensions:
+
+
+      required:
+
+        - jurisdictional
+
+        - institutional
+
+        - operational
+
+
+      recommended:
+
+        - spatial
+
+        - temporal
+
+
+
+# =============================================================================
+# Evidence Dependencies
+# =============================================================================
+
+evidence_dependencies:
+
+
+  evidence_object:
+
+
+    requires:
+
+
+      context:
+
+        - spatial
+
+        - temporal
+
+        - provenance
+
+
+
+  high_confidence_evidence:
+
+
+    requires:
+
+
+      minimum_context_score:
+
+        0.85
+
+
+      dimensions:
+
+
+        - spatial
+
+        - temporal
+
+        - jurisdictional
+
+
+
+  decision_support:
+
+
+    requires:
+
+
+      evidence:
+
+        - validated
+
+
+      context:
+
+
+        - spatial
+
+        - temporal
+
+        - operational
+
+
+
+# =============================================================================
+# Reasoning Dependencies
+# =============================================================================
+
+reasoning_dependencies:
+
+
+  inference:
+
+
+    requires:
+
+
+      minimum_dimensions:
+
+
+        - spatial
+
+        - temporal
+
+
+      confidence_threshold:
+
+        0.85
+
+
+
+  causal_reasoning:
+
+
+    requires:
+
+
+      temporal:
+
+        longitudinal_data: true
+
+
+      operational:
+
+        intervention_history: true
+
+
+
+  prediction:
+
+
+    requires:
+
+
+      historical_context: true
+
+
+      temporal_depth:
+
+        minimum_periods: 2
+
+
+
+# =============================================================================
+# Adaptation Loop Dependencies
+# =============================================================================
+
+adaptation_dependencies:
+
+
+  monitoring:
+
+
+    requires:
+
+
+      operational:
+
+        indicators: true
+
+
+
+  evaluation:
+
+
+    depends_on:
+
+
+      - monitoring
+
+
+    requires:
+
+
+      metrics: true
+
+
+
+  accountability:
+
+
+    depends_on:
+
+
+      - institutional
+
+
+      - operational
+
+
+    requires:
+
+
+      accountable_actor: true
+
+
+
+  learning:
+
+
+    depends_on:
+
+
+      - evaluation
+
+
+      - accountability
+
+
+    requires:
+
+
+      feedback_loop: true
+
+
+
+  adaptation:
+
+
+    depends_on:
+
+
+      - learning
+
+
+      - evaluation
+
+
+    requires:
+
+
+      recommendations: true
+
+
+
+# =============================================================================
+# Missing Dependency Handling
+# =============================================================================
+
+missing_dependency_policy:
+
+
+  severity:
+
+
+    critical:
+
+
+      - security_context
+
+      - jurisdictional_authority
+
+
+    error:
+
+
+      - institutional_owner
+
+      - temporal_validity
+
+
+    warning:
+
+
+      - environmental_context
+
+
+
+  actions:
+
+
+    critical:
+
+      - reject_context
+
+
+    error:
+
+      - quarantine
+
+      - request_review
+
+
+    warning:
+
+      - accept_with_flag
+
+
+
+# =============================================================================
+# Dependency Resolution Strategy
+# =============================================================================
+
+resolution:
+
+
+  automatic_resolution_allowed:
+
+    true
+
+
+  strategies:
+
+
+    - context_enrichment
+
+    - registry_lookup
+
+    - external_data_lookup
+
+    - human_review
+
+
+
+  human_escalation:
+
+
+    required_when:
+
+
+      - conflicting_dependencies
+
+      - missing_authority
+
+      - low_confidence

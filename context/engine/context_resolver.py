@@ -12,7 +12,7 @@ The resolver never creates or modifies contexts – only retrieves them.
 
 from __future__ import annotations
 
-from .context import GovernanceContext
+from .governance import GovernanceContext
 from .context_registry import ReadOnlyContextRegistry, ContextRegistry
 
 

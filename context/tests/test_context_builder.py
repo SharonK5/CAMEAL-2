@@ -1,17 +1,17 @@
 # kernel/context/tests/test_context_builder.py
 import pytest
-from kernel.context import ContextBuilder, RequestContext, SecurityContext, WorkflowContext, TraceContext, ProvenanceContext
-from kernel.context.exceptions import ContextBuilderError
+from context import ExecutionContextBuilder, RequestContext, SecurityContext, WorkflowContext, TraceContext, ProvenanceContext
+from context.exceptions import ContextBuilderError
 
 
 class TestContextBuilder:
     def test_builder_requires_request(self):
-        builder = ContextBuilder()
+        builder = ExecutionContextBuilder()
         with pytest.raises(ContextBuilderError, match="Request context is required"):
             builder.build()
 
     def test_builder_defaults(self):
-        builder = ContextBuilder()
+        builder = ExecutionContextBuilder()
         ctx = builder.with_request(identity="alice", resource="/doc", operation="read").build()
         assert ctx.request.identity == "alice"
         assert isinstance(ctx.security, SecurityContext)
@@ -20,7 +20,7 @@ class TestContextBuilder:
         assert isinstance(ctx.provenance, ProvenanceContext)
 
     def test_builder_chain(self):
-        builder = ContextBuilder()
+        builder = ExecutionContextBuilder()
         ctx = (
             builder
             .with_request(identity="alice", resource="/doc", operation="read")

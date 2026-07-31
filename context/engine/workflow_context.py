@@ -6,7 +6,7 @@ Workflow context – current workflow state.
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional
 
-from .exceptions import ContextValidationError
+from ..exceptions.exceptions import ContextValidationError
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,293 @@
+# ============================================================
+# CAMEAL Institutional Context Registry
+# ============================================================
+# Purpose:
+#   Defines recognized institutions, organizations, agencies,
+#   and actors that participate in evidence, decisions,
+#   governance, implementation, and accountability.
+#
+# Version:
+#   Semantic versioning
+#
+# ============================================================
+
+version: "1.0.0"
+
+registry:
+
+  # ==========================================================
+  # Government Institutions
+  # ==========================================================
+
+  Government of Kenya:
+
+    type: national_government
+
+    description: >
+      National government authority responsible for national
+      policy, legislation, and public administration in Kenya.
+
+    aliases:
+      - GoK
+      - Kenya National Government
+
+    jurisdiction:
+      level: national
+      country: Kenya
+
+    authority:
+      level: sovereign
+      decision_role:
+        - policy
+        - regulation
+        - implementation
+
+    sectors:
+      - governance
+      - public_administration
+      - development
+
+    identifiers:
+      country_code: KE
+
+    parent: null
+
+    active: true
+
+    metadata:
+      source:
+        - Constitution of Kenya 2010
+      created_by: CAMEAL
+      created_date: "2026-01-01"
+
+
+  Ministry of Agriculture and Livestock Development:
+
+    type: government_ministry
+
+    description: >
+      National institution responsible for agricultural policy,
+      food security, livestock development, and agricultural
+      transformation programs.
+
+    aliases:
+      - Ministry of Agriculture
+      - MoALD
+      - Agriculture Ministry Kenya
+
+    jurisdiction:
+      level: national
+      country: Kenya
+
+    authority:
+      level: executive
+      decision_role:
+        - policy
+        - regulation
+        - coordination
+
+    sectors:
+      - agriculture
+      - food_security
+      - livestock
+
+    identifiers:
+      country: Kenya
+
+    parent:
+      - Government of Kenya
+
+    active: true
+
+    metadata:
+      source:
+        - Government institutional records
+
+
+  County Government of Kakamega:
+
+    type: county_government
+
+    description: >
+      County-level government authority responsible for
+      devolved functions within Kakamega County.
+
+    aliases:
+      - Kakamega County Government
+      - CGK
+      - County Government Kakamega
+
+    jurisdiction:
+
+      level: county
+
+      country: Kenya
+
+      administrative_unit:
+        name: Kakamega County
+        code: KE-37
+
+    authority:
+
+      level: devolved
+
+      decision_role:
+        - implementation
+        - service_delivery
+        - monitoring
+
+    sectors:
+
+      - agriculture
+      - health
+      - infrastructure
+      - environment
+
+    identifiers:
+
+      county_code: KE-37
+
+    parent:
+
+      - Government of Kenya
+
+    active: true
+
+
+  # ==========================================================
+  # Research Institutions
+  # ==========================================================
+
+
+  Kenya Medical Research Institute:
+
+    type: research_institution
+
+    description: >
+      National medical research institution conducting
+      biomedical and public health research.
+
+    aliases:
+
+      - KEMRI
+
+    jurisdiction:
+
+      level: national
+
+      country: Kenya
+
+    authority:
+
+      level: research
+
+      decision_role:
+
+        - evidence_generation
+        - scientific_validation
+
+    sectors:
+
+      - health
+      - research
+
+    identifiers:
+
+      acronym: KEMRI
+
+    parent:
+
+      - Government of Kenya
+
+    active: true
+
+
+
+  # ==========================================================
+  # International Organizations
+  # ==========================================================
+
+
+  World Bank:
+
+    type: international_development_organization
+
+    description: >
+      International financial institution providing development
+      financing, research, and technical assistance.
+
+    aliases:
+
+      - International Bank for Reconstruction and Development
+
+    jurisdiction:
+
+      level: international
+
+    authority:
+
+      level: financing
+
+      decision_role:
+
+        - funding
+        - technical_assistance
+        - knowledge_generation
+
+    sectors:
+
+      - development
+      - climate
+      - agriculture
+      - governance
+
+    identifiers:
+
+      organization_type: multilateral
+
+    parent: null
+
+    active: true
+
+
+
+  United Nations Development Programme:
+
+    type: international_organization
+
+    description: >
+      UN agency supporting sustainable development,
+      governance, and resilience programs.
+
+    aliases:
+
+      - UNDP
+
+    jurisdiction:
+
+      level: international
+
+    authority:
+
+      level: multilateral
+
+      decision_role:
+
+        - coordination
+        - technical_assistance
+
+    sectors:
+
+      - governance
+      - development
+      - climate
+
+    identifiers:
+
+      acronym: UNDP
+
+    parent:
+
+      - United Nations
+
+    active: true

@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from uuid import UUID
 
-from kernel.context import ExecutionContext, RequestContext
+from context import ExecutionContext, RequestContext
 
 
 class TestExecutionContext:
