@@ -1,0 +1,318 @@
+# =============================================================================
+# CAMEAL Quality Parameter Registry
+# =============================================================================
+# Defines quality dimensions, scoring ranges, acceptance thresholds,
+# and operational actions used by quality assessment engines.
+#
+# Consumed by:
+# - Context Quality Validator
+# - Evidence Quality Engine
+# - Knowledge Quality Monitor
+# - Retrieval Evaluation
+# - Governance Audits
+#
+# Version controlled under CAMEAL governance.
+# =============================================================================
+
+version: "1.0.0"
+
+metadata:
+  name: "CAMEAL Quality Parameters"
+  owner: "CAMEAL Governance Layer"
+  description: >
+    Defines quality dimensions and thresholds for evaluating
+    reliability, completeness, usability, and fitness-for-purpose.
+
+
+# =============================================================================
+# Global Quality Scale
+# =============================================================================
+
+quality_scale:
+
+  minimum: 0.0
+  maximum: 1.0
+
+  levels:
+
+    excellent:
+      minimum: 0.90
+
+    acceptable:
+      minimum: 0.75
+
+    needs_improvement:
+      minimum: 0.50
+
+    poor:
+      minimum: 0.00
+
+
+# =============================================================================
+# Context Quality
+# =============================================================================
+
+context:
+
+  dimensions:
+
+    completeness:
+      weight: 0.25
+      minimum_score: 0.80
+
+    accuracy:
+      weight: 0.25
+      minimum_score: 0.80
+
+    consistency:
+      weight: 0.20
+      minimum_score: 0.75
+
+    provenance:
+      weight: 0.20
+      minimum_score: 0.85
+
+    freshness:
+      weight: 0.10
+      minimum_score: 0.70
+
+
+  acceptance:
+
+    minimum_quality_score: 0.80
+
+    actions:
+
+      pass:
+        minimum: 0.80
+        action: "approve"
+
+      review:
+        minimum: 0.60
+        action: "human_review"
+
+      fail:
+        minimum: 0.00
+        action: "reject"
+
+
+# =============================================================================
+# Evidence Quality
+# =============================================================================
+
+evidence:
+
+  dimensions:
+
+    source_reliability:
+      weight: 0.30
+      minimum_score: 0.80
+
+    methodological_strength:
+      weight: 0.20
+      minimum_score: 0.75
+
+    reproducibility:
+      weight: 0.15
+      minimum_score: 0.70
+
+    provenance_completeness:
+      weight: 0.20
+      minimum_score: 0.85
+
+    validation_status:
+      weight: 0.15
+      minimum_score: 0.80
+
+
+  classification:
+
+    verified:
+      minimum_score: 0.90
+
+    validated:
+      minimum_score: 0.75
+
+    provisional:
+      minimum_score: 0.50
+
+    rejected:
+      minimum_score: 0.00
+
+
+# =============================================================================
+# Knowledge Quality
+# =============================================================================
+
+knowledge:
+
+  dimensions:
+
+    semantic_accuracy:
+      weight: 0.25
+
+    relationship_integrity:
+      weight: 0.20
+
+    ontology_alignment:
+      weight: 0.20
+
+    version_integrity:
+      weight: 0.15
+
+    conflict_rate:
+      weight: 0.20
+      maximum_allowed: 0.10
+
+
+  acceptance:
+
+    minimum_quality_score: 0.85
+
+
+# =============================================================================
+# Retrieval Quality (RAG)
+# =============================================================================
+
+retrieval:
+
+  dimensions:
+
+    relevance:
+      weight: 0.35
+      minimum_score: 0.80
+
+    precision:
+      weight: 0.25
+      minimum_score: 0.75
+
+    recall:
+      weight: 0.20
+      minimum_score: 0.70
+
+    citation_accuracy:
+      weight: 0.20
+      minimum_score: 0.90
+
+
+  thresholds:
+
+    acceptable_similarity:
+      minimum: 0.75
+
+    preferred_similarity:
+      minimum: 0.85
+
+
+# =============================================================================
+# AI Output Quality
+# =============================================================================
+
+ai_output:
+
+  dimensions:
+
+    factual_accuracy:
+      weight: 0.30
+
+    groundedness:
+      weight: 0.25
+
+    completeness:
+      weight: 0.20
+
+    explainability:
+      weight: 0.15
+
+    safety:
+      weight: 0.10
+
+
+  minimum_generation_quality:
+    value: 0.80
+
+
+  failure_conditions:
+
+    hallucination_risk:
+      maximum: 0.20
+
+    unsupported_claim_ratio:
+      maximum: 0.10
+
+
+# =============================================================================
+# Data Quality
+# =============================================================================
+
+data:
+
+  dimensions:
+
+    completeness:
+      weight: 0.20
+
+    validity:
+      weight: 0.25
+
+    uniqueness:
+      weight: 0.15
+
+    consistency:
+      weight: 0.20
+
+    timeliness:
+      weight: 0.20
+
+
+  thresholds:
+
+    duplicate_rate:
+      maximum: 0.05
+
+    missing_value_rate:
+      maximum: 0.10
+
+
+# =============================================================================
+# Operational Quality
+# =============================================================================
+
+operations:
+
+  service:
+
+    availability:
+      minimum: 0.99
+
+    response_success_rate:
+      minimum: 0.95
+
+
+  pipeline:
+
+    ingestion_success_rate:
+      minimum: 0.95
+
+    validation_success_rate:
+      minimum: 0.90
+
+
+# =============================================================================
+# Continuous Improvement
+# =============================================================================
+
+learning:
+
+  feedback_quality:
+
+    minimum_score: 0.75
+
+
+  improvement_trigger:
+
+    quality_drop:
+      threshold: 0.10
+
+    repeated_failure_count:
+      threshold: 3

@@ -1,0 +1,456 @@
+# ==========================================================
+# CAMEAL Human Authority Delegation Rules
+# ==========================================================
+#
+# Defines temporary transfer of decision authority.
+#
+# Delegation must be:
+# - Explicit
+# - Time-bound
+# - Scope-limited
+# - Traceable
+# - Revocable
+#
+# Version controlled.
+# ==========================================================
+
+
+version: "1.0.0"
+
+
+metadata:
+
+  name:
+    "CAMEAL Delegation Rules"
+
+  purpose:
+    "Controls temporary authority transfer in HITL governance"
+
+
+# ----------------------------------------------------------
+# Delegation Principles
+# ----------------------------------------------------------
+
+principles:
+
+  accountability_retention:
+
+    enabled: true
+
+    description:
+      "Original authority holder remains accountable"
+
+
+  least_authority:
+
+    enabled: true
+
+    description:
+      "Delegated authority cannot exceed original authority"
+
+
+  temporal_limit:
+
+    enabled: true
+
+    description:
+      "All delegations require an expiry date"
+
+
+  audit_required:
+
+    enabled: true
+
+
+
+# ----------------------------------------------------------
+# Delegation Types
+# ----------------------------------------------------------
+
+delegation_types:
+
+
+  operational:
+
+    description:
+      "Routine operational authority transfer"
+
+
+    examples:
+
+      - program_management
+      - field_validation
+
+
+
+  emergency:
+
+    description:
+      "Urgent authority transfer during incidents"
+
+
+    requires:
+
+      - justification
+      - incident_reference
+
+
+
+  technical:
+
+    description:
+      "Temporary technical review authority"
+
+
+    examples:
+
+      - evidence_validation
+      - model_review
+
+
+
+  institutional:
+
+    description:
+      "Institutional decision authority transfer"
+
+
+    requires:
+
+      - formal_approval
+
+
+
+# ----------------------------------------------------------
+# Delegation Object Schema
+# ----------------------------------------------------------
+
+delegation_schema:
+
+
+  required_fields:
+
+
+    - delegation_id
+
+    - delegator
+
+    - delegate
+
+    - authority_scope
+
+    - start_date
+
+    - expiry_date
+
+    - approval_reference
+
+    - reason
+
+
+
+# ----------------------------------------------------------
+# Delegation Constraints
+# ----------------------------------------------------------
+
+constraints:
+
+
+  authority_boundary:
+
+
+    rule:
+
+      "Delegate cannot receive higher authority than delegator"
+
+
+
+  competency_requirement:
+
+
+    enabled: true
+
+
+    rule:
+
+      "Delegate must satisfy required competencies"
+
+
+
+  conflict_check:
+
+
+    enabled: true
+
+
+    rule:
+
+      "Delegate must pass conflict-of-interest validation"
+
+
+
+  jurisdiction_check:
+
+
+    enabled: true
+
+
+    rule:
+
+      "Delegate must operate within permitted jurisdiction"
+
+
+
+# ----------------------------------------------------------
+# Role Delegation Rules
+# ----------------------------------------------------------
+
+role_delegation:
+
+
+  county_director:
+
+
+    can_delegate:
+
+
+      - program_manager
+
+      - deputy_director
+
+
+    cannot_delegate:
+
+
+      - constitutional_exceptions
+
+      - national_policy_changes
+
+
+
+  technical_specialist:
+
+
+    can_delegate:
+
+
+      - evidence_review
+
+      - technical_assessment
+
+
+    cannot_delegate:
+
+
+      - final_policy_approval
+
+
+
+  governance_committee:
+
+
+    can_delegate:
+
+
+      - review_tasks
+
+
+    cannot_delegate:
+
+
+      - governance_override_authority
+
+
+
+# ----------------------------------------------------------
+# Decision-Level Delegation
+# ----------------------------------------------------------
+
+decision_delegation:
+
+
+  evidence_validation:
+
+
+    delegation_allowed:
+
+      true
+
+
+    maximum_delegate_level:
+
+      technical_approver
+
+
+
+  risk_assessment:
+
+
+    delegation_allowed:
+
+      true
+
+
+    maximum_delegate_level:
+
+      technical_approver
+
+
+
+  intervention_approval:
+
+
+    delegation_allowed:
+
+      true
+
+
+    maximum_delegate_level:
+
+      institutional_approver
+
+
+
+  policy_change:
+
+
+    delegation_allowed:
+
+      false
+
+
+
+  constitutional_exception:
+
+
+    delegation_allowed:
+
+      false
+
+
+
+# ----------------------------------------------------------
+# Time Controls
+# ----------------------------------------------------------
+
+time_rules:
+
+
+  maximum_duration:
+
+
+    operational:
+
+      days: 90
+
+
+    emergency:
+
+      days: 30
+
+
+    technical:
+
+      days: 60
+
+
+    institutional:
+
+      days: 90
+
+
+
+  auto_expiry:
+
+    enabled: true
+
+
+
+# ----------------------------------------------------------
+# Approval Requirements
+# ----------------------------------------------------------
+
+approval_rules:
+
+
+  operational:
+
+
+    requires:
+
+      - delegator_confirmation
+
+
+
+  institutional:
+
+
+    requires:
+
+      - delegator_confirmation
+
+      - governance_notification
+
+
+
+  emergency:
+
+
+    requires:
+
+      - incident_record
+
+      - retrospective_review
+
+
+
+# ----------------------------------------------------------
+# Revocation
+# ----------------------------------------------------------
+
+revocation:
+
+
+  allowed:
+
+    true
+
+
+  triggers:
+
+
+    - conflict_detected
+
+    - competency_expired
+
+    - security_violation
+
+    - delegation_expired
+
+    - authority_changed
+
+
+
+# ----------------------------------------------------------
+# Audit Requirements
+# ----------------------------------------------------------
+
+audit:
+
+
+  record:
+
+
+    - delegator_identity
+
+    - delegate_identity
+
+    - authority_transferred
+
+    - reason
+
+    - approval_chain
+
+    - effective_period
+
+    - revocation_history

@@ -1,0 +1,253 @@
+version: "1.0"
+
+workflow:
+
+  id: validate_context
+
+  name: "Governance Context Validation Workflow"
+
+  description: >
+    Validates a GovernanceContext before approval,
+    reasoning, governance decisions, or publication.
+
+  trigger:
+    operation: validate_context
+
+
+  input:
+
+    type: GovernanceContext
+
+    required:
+
+      - context_id
+      - metadata
+      - dimensions
+      - evidence
+      - provenance
+
+
+  execution:
+
+    mode: sequential
+
+    transaction:
+      enabled: true
+
+    audit:
+      enabled: true
+
+
+  stages:
+
+
+    # --------------------------------------------------
+    # 1. Schema validation
+    # --------------------------------------------------
+
+    - id: schema_validation
+
+      component: validation.schema
+
+      required: true
+
+      description: >
+        Validates object structure against
+        GovernanceContext schema.
+
+
+      failure_policy:
+
+        action: stop
+
+
+
+    # --------------------------------------------------
+    # 2. Completeness validation
+    # --------------------------------------------------
+
+    - id: completeness_validation
+
+      component: validation.completeness
+
+      required: true
+
+      description: >
+        Checks required context dimensions,
+        evidence coverage, and metadata completeness.
+
+
+      checks:
+
+        required_dimensions:
+
+          - spatial
+          - temporal
+          - jurisdictional
+          - institutional
+          - operational
+
+
+        required_artifacts:
+
+          - evidence
+          - provenance
+          - confidence
+
+
+
+    # --------------------------------------------------
+    # 3. Consistency validation
+    # --------------------------------------------------
+
+    - id: consistency_validation
+
+      component: validation.consistency
+
+      required: true
+
+      description: >
+        Detects contradictions across context dimensions.
+
+
+      rules:
+
+        spatial_temporal_consistency: true
+
+        institutional_jurisdiction_alignment: true
+
+        evidence_context_alignment: true
+
+
+
+    # --------------------------------------------------
+    # 4. Provenance validation
+    # --------------------------------------------------
+
+    - id: provenance_validation
+
+      component: validation.provenance
+
+      required: true
+
+      description: >
+        Ensures all claims can be traced
+        to their originating evidence.
+
+
+      requirements:
+
+        source_required: true
+
+        lineage_required: true
+
+        timestamp_required: true
+
+
+
+    # --------------------------------------------------
+    # 5. Confidence validation
+    # --------------------------------------------------
+
+    - id: confidence_validation
+
+      component: validation.confidence
+
+      required: false
+
+      condition:
+
+        confidence_exists: true
+
+
+      thresholds:
+
+        minimum_context_confidence: 0.70
+
+
+
+    # --------------------------------------------------
+    # 6. Governance readiness check
+    # --------------------------------------------------
+
+    - id: governance_readiness
+
+      component: governance.readiness
+
+      required: false
+
+
+      condition:
+
+        workflow:
+          in:
+
+            - govern_context
+            - publish_context
+
+
+
+  validation_policy:
+
+
+    on_failure:
+
+      critical:
+
+        action: reject
+
+
+      warning:
+
+        action: flag
+
+
+
+  output:
+
+
+    type: ValidationResult
+
+
+    schema:
+
+      fields:
+
+        valid:
+          type: boolean
+
+        errors:
+          type: list
+
+        warnings:
+          type: list
+
+        confidence:
+          type: float
+
+        validated_at:
+          type: timestamp
+
+
+
+  events:
+
+
+    emit:
+
+      - ValidationStarted
+
+      - ValidationCompleted
+
+      - ValidationFailed
+
+
+
+  metadata:
+
+
+    owner: "CAMEAL Context Engine"
+
+    version: "1.0"
+
+    governance_level: "controlled"

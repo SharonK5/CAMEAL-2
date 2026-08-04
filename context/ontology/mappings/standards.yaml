@@ -1,0 +1,51 @@
+version: 1.0.0
+
+standards:
+
+
+  spatial:
+
+    county:
+
+      cameal_concept:
+        location.administrative_unit.county
+
+      mappings:
+
+        ISO:
+          - ISO 3166-2
+
+        Kenya:
+          - KNBS Administrative Units
+
+
+  climate:
+
+    adaptation:
+
+      cameal_concept:
+        climate.adaptation_measure
+
+      mappings:
+
+        UNFCCC:
+          - Adaptation Actions
+
+        IPCC:
+          - Adaptation Options
+
+
+  monitoring:
+
+    indicator:
+
+      cameal_concept:
+        monitoring.indicator
+
+      mappings:
+
+        SDG:
+          - SDG Indicator Framework
+
+        OECD:
+          - DAC Evaluation Criteria

@@ -1,0 +1,34 @@
+concept: Event
+
+description: >
+  A time-bound occurrence that affects actors,
+  processes, resources, or environments.
+
+subtypes:
+
+  - natural_event
+  - policy_event
+  - operational_event
+  - risk_event
+  - intervention_event
+
+attributes:
+
+  required:
+    - id
+    - timestamp
+    - event_type
+
+  optional:
+
+    - severity
+    - source
+    - impact
+    - confidence
+
+relationships:
+
+  - occurs_at
+  - triggered_by
+  - affects
+  - precedes

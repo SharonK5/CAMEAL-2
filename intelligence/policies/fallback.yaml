@@ -1,0 +1,46 @@
+version: "1.0"
+
+fallback:
+
+  unknown_intent:
+
+    strategy:
+      - expand_query
+      - retrieve_context
+      - infer_possible_intents
+
+
+    maximum_attempts: 3
+
+
+  failed_extraction:
+
+    entity_failure:
+      action: continue_with_partial_context
+
+
+    domain_failure:
+      action: use_general_domain
+
+
+  failed_routing:
+
+    action:
+      - use_default_workflow
+      - escalate_review
+
+
+  unavailable_components:
+
+    embedding_service:
+
+      fallback:
+        - bm25
+        - keyword_search
+
+
+    llm_service:
+
+      fallback:
+        - symbolic_reasoning
+        - template_response

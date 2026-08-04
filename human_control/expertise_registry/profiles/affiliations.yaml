@@ -1,0 +1,117 @@
+version: "1.0.0"
+
+affiliations:
+
+  - affiliation_id: AFF-000001
+
+    expert_id: EXP-CLM-001
+
+    organization_id: ORG-ENV-001
+
+
+    relationship:
+
+      type: employment
+
+      role_id:
+        climate_risk_officer
+
+
+    status:
+
+      value:
+        active
+
+
+    period:
+
+      start_date:
+        "2024-01-01"
+
+      end_date:
+        null
+
+
+    institutional_context:
+
+      department:
+        climate_change_directorate
+
+      unit:
+        climate_adaptation_division
+
+
+    authority:
+
+      granted_roles:
+
+        - technical_review
+
+        - evidence_validation
+
+
+      decision_scope:
+
+        domains:
+
+          - climate
+
+          - agriculture
+
+
+        jurisdictions:
+
+          - Kakamega County
+
+
+      granted_by:
+
+        institution:
+          ORG-ENV-001
+
+
+      validity:
+
+        review_date:
+          "2027-01-01"
+
+
+    affiliation_strength:
+
+      level:
+        primary
+
+      influence:
+        high
+
+
+    verification:
+
+      verified:
+        true
+
+      verified_by:
+        registry_administrator
+
+      verification_date:
+        "2026-07-01"
+
+
+    provenance:
+
+      source:
+        institutional_hr_registry
+
+      evidence_reference:
+        HR-REG-2026-001
+
+
+    conflicts:
+
+      declared: []
+
+      risk_level:
+        low
+
+      last_checked:
+        "2026-07-01"

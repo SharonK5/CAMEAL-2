@@ -1,0 +1,273 @@
+# =============================================================================
+# CAMEAL Threshold Registry
+# =============================================================================
+# Central configuration for operational thresholds used across:
+# - Context validation
+# - Evidence evaluation
+# - Confidence governance
+# - Risk detection
+# - HITL escalation
+# - Quality assessment
+#
+# Version controlled and governed through the CAMEAL constitution.
+# =============================================================================
+
+version: "1.0.0"
+
+metadata:
+  name: "CAMEAL Operational Thresholds"
+  owner: "CAMEAL Governance Layer"
+  description: >
+    Defines configurable thresholds controlling validation,
+    escalation, acceptance, and monitoring decisions.
+
+
+# =============================================================================
+# Context Confidence Thresholds
+# =============================================================================
+
+confidence:
+
+  score_range:
+    minimum: 0.0
+    maximum: 1.0
+
+  levels:
+
+    critical:
+      minimum: 0.95
+      meaning: "Highly reliable context"
+      action: "auto_accept"
+
+    high:
+      minimum: 0.85
+      meaning: "Reliable context"
+      action: "accept_with_monitoring"
+
+    medium:
+      minimum: 0.70
+      meaning: "Usable but requires monitoring"
+      action: "conditional_accept"
+
+    low:
+      minimum: 0.50
+      meaning: "Weak confidence"
+      action: "human_review"
+
+    very_low:
+      minimum: 0.00
+      meaning: "Insufficient confidence"
+      action: "reject_or_quarantine"
+
+
+# =============================================================================
+# Context Completeness Thresholds
+# =============================================================================
+
+context:
+
+  required_dimensions:
+    - spatial
+    - temporal
+    - jurisdictional
+    - institutional
+    - operational
+
+  completeness:
+
+    minimum_score: 0.80
+
+    actions:
+
+      acceptable:
+        minimum: 0.80
+        action: "continue"
+
+      incomplete:
+        minimum: 0.50
+        action: "request_enrichment"
+
+      insufficient:
+        minimum: 0.00
+        action: "reject"
+
+
+# =============================================================================
+# Evidence Quality Thresholds
+# =============================================================================
+
+evidence:
+
+  quality_score:
+
+    minimum: 0.0
+    maximum: 1.0
+
+    levels:
+
+      verified:
+        minimum: 0.90
+        action: "publish"
+
+      acceptable:
+        minimum: 0.75
+        action: "store"
+
+      questionable:
+        minimum: 0.50
+        action: "review"
+
+      unreliable:
+        minimum: 0.00
+        action: "quarantine"
+
+
+# =============================================================================
+# Provenance Thresholds
+# =============================================================================
+
+provenance:
+
+  required_fields:
+
+    - source
+    - timestamp
+    - collector
+    - lineage
+
+  trust:
+
+    trusted:
+      minimum: 0.90
+
+    moderate:
+      minimum: 0.70
+
+    low:
+      minimum: 0.50
+
+
+# =============================================================================
+# Conflict Resolution Thresholds
+# =============================================================================
+
+conflict:
+
+  detection:
+
+    similarity_threshold:
+      minimum: 0.85
+
+    contradiction_threshold:
+      minimum: 0.70
+
+
+  resolution:
+
+    auto_resolve:
+      minimum_confidence: 0.90
+
+    human_review:
+      minimum_confidence: 0.70
+
+
+# =============================================================================
+# HITL Escalation Thresholds
+# =============================================================================
+
+escalation:
+
+  automatic_review:
+
+    confidence_below:
+      value: 0.85
+
+    risk_above:
+      value: 0.70
+
+
+  critical_review:
+
+    confidence_below:
+      value: 0.50
+
+    unresolved_conflict:
+      enabled: true
+
+
+# =============================================================================
+# Model / AI Output Thresholds
+# =============================================================================
+
+ai:
+
+  generation:
+
+    minimum_answer_confidence:
+      value: 0.80
+
+    hallucination_risk_limit:
+      maximum: 0.20
+
+
+  retrieval:
+
+    minimum_similarity:
+      value: 0.75
+
+    preferred_similarity:
+      value: 0.85
+
+
+# =============================================================================
+# Monitoring Thresholds
+# =============================================================================
+
+monitoring:
+
+  drift:
+
+    warning:
+      value: 0.15
+
+    critical:
+      value: 0.30
+
+
+  anomaly:
+
+    warning:
+      value: 2.0
+
+    critical:
+      value: 3.0
+
+
+# =============================================================================
+# Adaptation Thresholds
+# =============================================================================
+
+adaptation:
+
+  trigger:
+
+    minimum_signal_strength:
+      value: 0.80
+
+    minimum_evidence_count:
+      value: 3
+
+
+# =============================================================================
+# Governance Overrides
+# =============================================================================
+
+governance:
+
+  override:
+
+    requires_authority: true
+
+    requires_reason: true
+
+    requires_audit_record: true

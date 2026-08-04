@@ -1,0 +1,39 @@
+concept: Actor
+
+description: >
+  An entity that can perform actions, make decisions,
+  hold responsibility, or participate in governance.
+
+type: entity
+
+subtypes:
+  - individual
+  - organization
+  - institution
+  - community
+  - government_entity
+  - automated_agent
+
+attributes:
+  required:
+    - id
+    - name
+    - type
+
+  optional:
+    - role
+    - authority_level
+    - affiliation
+    - jurisdiction
+    - contact
+    - accountability_scope
+
+relationships:
+  - operates_in
+  - responsible_for
+  - governed_by
+  - collaborates_with
+  - reports_to
+
+constraints:
+  - actor_must_have_identity

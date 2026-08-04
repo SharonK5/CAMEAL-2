@@ -1,0 +1,99 @@
+version: 1.0.0
+
+expected_context:
+
+  asset-001:
+
+    context:
+
+      spatial:
+
+        scope:
+          global
+
+
+      temporal:
+
+        start:
+          1940-01-01
+
+        end:
+          2025-12-31
+
+
+      institutional:
+
+        owner:
+          Copernicus Climate Data Store
+
+
+        type:
+          international
+
+
+
+      operational:
+
+        asset_type:
+          dataset
+
+
+        access:
+          api
+
+
+        lifecycle:
+          active
+
+
+
+      environmental:
+
+        domain:
+          climate
+
+
+
+  asset-002:
+
+    context:
+
+      spatial:
+
+        country:
+          Kenya
+
+        county:
+          Kakamega
+
+
+
+      temporal:
+
+        year:
+          2025
+
+
+
+      institutional:
+
+        owner:
+          County Government of Kakamega
+
+
+
+      operational:
+
+        asset_type:
+          document
+
+
+        lifecycle:
+          approved
+
+
+
+      domain:
+
+        primary:
+          agriculture

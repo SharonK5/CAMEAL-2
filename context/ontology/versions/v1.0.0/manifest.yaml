@@ -1,0 +1,194 @@
+# =============================================================================
+# CAMEAL Context Ontology Manifest
+# =============================================================================
+
+manifest:
+  id: "cameal-context-ontology-v1.0.0"
+
+  name: "CAMEAL Context Ontology"
+
+  version: "1.0.0"
+
+  status: "stable"
+
+  description: >
+    Initial stable release of the CAMEAL Context Ontology.
+    Defines the canonical context dimensions, concepts,
+    relationships, constraints, vocabularies, and mappings.
+
+  release_date: "2026-07-29"
+
+  ontology_version: "1.0.0"
+
+  schema_version: "1.0"
+
+  semantic_versioning: true
+
+# =============================================================================
+# Ownership
+# =============================================================================
+
+owner:
+  organization: "Trajectory Strategy & Management Consultants"
+  project: "CAMEAL"
+  maintainer: "CAMEAL Governance Board"
+
+# =============================================================================
+# Compatibility
+# =============================================================================
+
+compatibility:
+
+  kernel:
+    minimum: "1.0.0"
+    maximum: "1.x"
+
+  context_engine:
+    minimum: "1.0.0"
+
+  repository:
+    minimum: "1.0.0"
+
+  governance:
+    minimum: "1.0.0"
+
+# =============================================================================
+# Ontology Components
+# =============================================================================
+
+components:
+
+  dimensions:
+    - spatial.yaml
+    - temporal.yaml
+    - jurisdictional.yaml
+    - institutional.yaml
+    - operational.yaml
+    - environmental.yaml
+
+  concepts:
+    - location.yaml
+    - organization.yaml
+    - actor.yaml
+    - event.yaml
+    - process.yaml
+    - policy.yaml
+    - resource.yaml
+    - environment.yaml
+
+  relationships:
+    - contains.yaml
+    - governs.yaml
+    - reports_to.yaml
+    - operates_in.yaml
+    - depends_on.yaml
+    - overlaps.yaml
+    - inherited_from.yaml
+
+  constraints:
+    - mandatory_dimensions.yaml
+    - validation_rules.yaml
+    - inference_rules.yaml
+    - conflict_resolution.yaml
+
+  mappings:
+    - aliases.yaml
+    - synonyms.yaml
+    - standards.yaml
+    - external_ontologies.yaml
+
+  vocabularies:
+    - controlled_terms.yaml
+    - abbreviations.yaml
+    - classifications.yaml
+
+# =============================================================================
+# Statistics
+# =============================================================================
+
+statistics:
+
+  dimensions: 6
+
+  concepts: 8
+
+  relationships: 7
+
+  constraints: 4
+
+  vocabularies: 3
+
+  mappings: 4
+
+# =============================================================================
+# Dependencies
+# =============================================================================
+
+dependencies:
+
+  registry:
+    - context/registry
+
+  validators:
+    - context/validators
+
+  provenance:
+    - context/provenance
+
+# =============================================================================
+# Integrity
+# =============================================================================
+
+integrity:
+
+  checksum_algorithm: "SHA256"
+
+  checksum: ""
+
+  signed: false
+
+  signature: ""
+
+# =============================================================================
+# Governance
+# =============================================================================
+
+governance:
+
+  approved: true
+
+  approved_by: "CAMEAL Governance Board"
+
+  approval_date: "2026-07-29"
+
+  review_cycle: "annual"
+
+  next_review: "2027-07-29"
+
+# =============================================================================
+# Lifecycle
+# =============================================================================
+
+lifecycle:
+
+  deprecated: false
+
+  successor: null
+
+  supported_until: "2028-07-29"
+
+# =============================================================================
+# Metadata
+# =============================================================================
+
+metadata:
+
+  license: "Proprietary"
+
+  language: "en"
+
+  encoding: "UTF-8"
+
+  created: "2026-07-29"
+
+  updated: "2026-07-29"

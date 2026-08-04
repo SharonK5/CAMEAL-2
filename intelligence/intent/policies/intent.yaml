@@ -1,0 +1,202 @@
+version: "1.0"
+
+metadata:
+
+  name: "CAMEAL Intent Registry"
+
+  description: >
+    Declarative intent definitions used by
+    the intent detection and workflow planning layer.
+
+  owner: "CAMEAL Intelligence Layer"
+
+
+# Intent categories
+intents:
+
+
+  information_retrieval:
+
+    description: >
+      Retrieve existing evidence, documents,
+      records, or knowledge objects.
+
+    domains:
+
+      - general
+      - governance
+      - agriculture
+      - climate
+      - health
+      - biodiversity
+
+    workflow:
+
+      - intent_detection
+      - query_analysis
+      - evidence_retrieval
+      - response_generation
+
+
+
+  evidence_analysis:
+
+    description: >
+      Analyse available evidence to identify
+      patterns, relationships, or findings.
+
+    domains:
+
+      - research
+      - policy
+      - monitoring
+      - evaluation
+
+    workflow:
+
+      - evidence_retrieval
+      - context_construction
+      - inference
+      - confidence_assessment
+      - explanation
+
+
+
+  comparison:
+
+    description: >
+      Compare two or more entities,
+      policies, datasets, or scenarios.
+
+    domains:
+
+      - governance
+      - climate
+      - agriculture
+
+    workflow:
+
+      - retrieve_sources
+      - normalize_entities
+      - compare
+      - explain
+
+
+
+  risk_assessment:
+
+    description: >
+      Evaluate potential threats,
+      vulnerabilities, or impacts.
+
+    domains:
+
+      - climate
+      - agriculture
+      - health
+      - governance
+
+    required_context:
+
+      - spatial
+      - temporal
+      - institutional
+
+    workflow:
+
+      - evidence_retrieval
+      - context_construction
+      - inference
+      - confidence_assessment
+      - risk_engine
+      - governance
+
+
+
+  policy_analysis:
+
+    description: >
+      Analyse policies, regulations,
+      frameworks, and alignment.
+
+    domains:
+
+      - governance
+      - compliance
+
+    workflow:
+
+      - policy_retrieval
+      - ontology_mapping
+      - gap_analysis
+      - explanation
+
+
+
+  forecasting:
+
+    description: >
+      Predict future states using
+      historical and empirical data.
+
+    domains:
+
+      - climate
+      - agriculture
+      - economics
+
+    required_context:
+
+      - temporal
+      - spatial
+
+    workflow:
+
+      - data_retrieval
+      - model_execution
+      - uncertainty_analysis
+      - confidence_assessment
+
+
+
+  governance_decision:
+
+    description: >
+      Request requiring formal governance
+      evaluation or approval.
+
+    domains:
+
+      - governance
+      - compliance
+      - AI governance
+
+    workflow:
+
+      - context_validation
+      - confidence_evaluation
+      - policy_evaluation
+      - risk_assessment
+      - governance_decision
+
+
+
+# Default routing behaviour
+
+defaults:
+
+  unknown_intent:
+
+    action: "request_clarification"
+
+    confidence_threshold: 0.60
+
+
+  low_confidence:
+
+    threshold: 0.75
+
+    action:
+
+      - retrieve_more_context
+      - escalate_review

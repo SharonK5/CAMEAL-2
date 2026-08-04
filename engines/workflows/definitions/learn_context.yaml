@@ -1,0 +1,395 @@
+version: "1.0"
+
+
+workflow:
+
+  id: learn_context
+
+  name: "Context Learning and Adaptation Workflow"
+
+
+  description: >
+    Learns from execution feedback, assessments,
+    human reviews, and system performance to improve
+    context construction, inference, and governance workflows.
+
+
+  trigger:
+
+    operation: learn_context
+
+
+
+  input:
+
+
+    accepted_types:
+
+
+      - ExecutionResult
+
+      - AssessmentResult
+
+      - GovernanceDecision
+
+      - ReviewOutcome
+
+
+    required:
+
+
+      - provenance
+
+      - metadata
+
+
+
+  execution:
+
+
+    mode: sequential
+
+
+    audit:
+
+      enabled: true
+
+
+    approval_required:
+
+      enabled: true
+
+      reason: >
+        Learning outputs may affect future behaviour
+        and require governance review.
+
+
+
+  stages:
+
+
+
+    # --------------------------------------------------
+    # 1. Feedback Collection
+    # --------------------------------------------------
+
+    - id: feedback_collection
+
+      component: learning.feedback
+
+
+      required: true
+
+
+      description: >
+        Collects feedback from humans,
+        systems, and downstream outcomes.
+
+
+      sources:
+
+
+        - hitl_reviews
+
+        - validation_results
+
+        - governance_decisions
+
+        - user_feedback
+
+        - operational_metrics
+
+
+
+    # --------------------------------------------------
+    # 2. Outcome Analysis
+    # --------------------------------------------------
+
+    - id: outcome_analysis
+
+      component: learning.outcome_analysis
+
+
+      required: true
+
+
+      description: >
+        Determines whether previous predictions,
+        assessments, and decisions were effective.
+
+
+      metrics:
+
+
+        - accuracy
+
+        - confidence_alignment
+
+        - decision_quality
+
+        - intervention_frequency
+
+
+
+    # --------------------------------------------------
+    # 3. Confidence Calibration
+    # --------------------------------------------------
+
+    - id: confidence_calibration
+
+      component: learning.confidence_calibration
+
+
+      required: true
+
+
+      description: >
+        Adjusts confidence models based on
+        observed outcomes.
+
+
+      inputs:
+
+
+        - predicted_confidence
+
+        - actual_outcome
+
+        - reviewer_feedback
+
+
+
+    # --------------------------------------------------
+    # 4. Model Performance Learning
+    # --------------------------------------------------
+
+    - id: model_learning
+
+      component: learning.model_analysis
+
+
+      required: false
+
+
+      condition:
+
+
+        ai_models_present: true
+
+
+      evaluates:
+
+
+        - drift
+
+        - accuracy
+
+        - fairness
+
+        - robustness
+
+
+
+    # --------------------------------------------------
+    # 5. Workflow Optimization
+    # --------------------------------------------------
+
+    - id: workflow_adaptation
+
+      component: learning.workflow_adaptation
+
+
+      required: false
+
+
+      condition:
+
+
+        performance_issue_detected: true
+
+
+      proposes:
+
+
+        - stage_reordering
+
+        - threshold_adjustment
+
+        - workflow_changes
+
+
+
+    # --------------------------------------------------
+    # 6. Knowledge Improvement
+    # --------------------------------------------------
+
+    - id: knowledge_recommendation
+
+      component: learning.knowledge_recommendation
+
+
+      required: false
+
+
+      outputs:
+
+
+        - ontology_updates
+
+        - rule_updates
+
+        - mapping_updates
+
+
+
+    # --------------------------------------------------
+    # 7. Governance Approval Gate
+    # --------------------------------------------------
+
+    - id: learning_approval
+
+      component: governance.learning_approval
+
+
+      required: true
+
+
+      description: >
+        Prevents autonomous modification of
+        governed assets.
+
+
+      approval_targets:
+
+
+        - policies
+
+        - ontology
+
+        - workflows
+
+        - thresholds
+
+
+
+
+  learning_policy:
+
+
+    autonomous_actions:
+
+
+      allowed:
+
+
+        - calibration_updates
+
+        - performance_reporting
+
+
+      prohibited:
+
+
+        - constitutional_changes
+
+        - policy_changes
+
+        - governance_rule_changes
+
+
+
+    escalation:
+
+
+      confidence_drop:
+
+        threshold: 0.20
+
+        action:
+
+          - human_review
+
+
+
+      repeated_failure:
+
+        count: 3
+
+        action:
+
+          - workflow_review
+
+
+
+
+  output:
+
+
+    type: LearningResult
+
+
+    schema:
+
+
+      fields:
+
+
+        learning_id:
+
+          type: identifier
+
+
+        observations:
+
+          type: list
+
+
+        recommendations:
+
+          type: list
+
+
+        approved_changes:
+
+          type: list
+
+
+        pending_review:
+
+          type: list
+
+
+        metrics:
+
+          type: object
+
+
+
+  events:
+
+
+    emit:
+
+
+      - LearningStarted
+
+      - FeedbackProcessed
+
+      - LearningRecommendationGenerated
+
+      - LearningApproved
+
+      - LearningRejected
+
+
+
+  metadata:
+
+
+    owner: "CAMEAL Context Engine"
+
+
+    governance_level: "controlled"
+
+
+    version: "1.0"

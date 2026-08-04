@@ -1,0 +1,343 @@
+# =============================================================================
+# CAMEAL Confidence Governance Policy
+# =============================================================================
+# Defines governance decisions based on confidence measurements.
+#
+# Parameters are maintained separately in:
+# knowledge/parameters/thresholds.yaml
+#
+# This policy determines:
+# - acceptance
+# - monitoring
+# - escalation
+# - rejection
+# - human authority requirements
+# =============================================================================
+
+version: "1.0.0"
+
+metadata:
+
+  name: "Confidence Governance Policy"
+
+  description: >
+    Controls how CAMEAL responds to confidence levels
+    associated with context, evidence, AI outputs,
+    and decisions.
+
+  owner:
+    layer: "Governance"
+
+  status: "active"
+
+
+# =============================================================================
+# Policy Scope
+# =============================================================================
+
+scope:
+
+  applies_to:
+
+    - context_objects
+    - evidence_objects
+    - knowledge_objects
+    - ai_generated_outputs
+    - decisions
+
+
+# =============================================================================
+# Core Confidence Rules
+# =============================================================================
+
+rules:
+
+
+  # ---------------------------------------------------------------------------
+  # High Confidence
+  # ---------------------------------------------------------------------------
+
+  - id: CONF-001
+
+    name: "High confidence acceptance"
+
+    condition:
+
+      confidence_level:
+        in:
+          - critical
+          - high
+
+
+    actions:
+
+      - accept
+
+      - record_provenance
+
+      - continue_pipeline
+
+
+    audit:
+
+      required: true
+
+
+
+  # ---------------------------------------------------------------------------
+  # Medium Confidence
+  # ---------------------------------------------------------------------------
+
+  - id: CONF-002
+
+    name: "Conditional acceptance"
+
+    condition:
+
+      confidence_level:
+        equals: medium
+
+
+    actions:
+
+      - accept_with_monitoring
+
+      - attach_warning
+
+      - increase_observability
+
+
+    audit:
+
+      required: true
+
+
+
+  # ---------------------------------------------------------------------------
+  # Low Confidence
+  # ---------------------------------------------------------------------------
+
+  - id: CONF-003
+
+    name: "Human review requirement"
+
+    condition:
+
+      confidence_level:
+        equals: low
+
+
+    actions:
+
+      - pause_processing
+
+      - create_review_task
+
+      - notify_reviewer
+
+
+    human_control:
+
+      required: true
+
+      review_type: "HITL"
+
+
+
+  # ---------------------------------------------------------------------------
+  # Very Low Confidence
+  # ---------------------------------------------------------------------------
+
+  - id: CONF-004
+
+    name: "Confidence failure"
+
+    condition:
+
+      confidence_level:
+        equals: very_low
+
+
+    actions:
+
+      - quarantine
+
+      - prevent_publication
+
+      - request_revalidation
+
+
+    human_control:
+
+      required: true
+
+
+
+# =============================================================================
+# Context-Specific Rules
+# =============================================================================
+
+context_rules:
+
+
+  critical_context:
+
+    description:
+      "Context affecting high-impact decisions"
+
+
+    requirements:
+
+      minimum_confidence_level:
+        high
+
+
+      provenance_required:
+        true
+
+
+      human_review_required:
+        false
+
+
+
+  high_risk_context:
+
+    description:
+      "Context involving significant operational or governance risk"
+
+
+    requirements:
+
+      minimum_confidence_level:
+        high
+
+
+      human_review_required:
+        true
+
+
+
+# =============================================================================
+# AI Output Governance
+# =============================================================================
+
+ai_output:
+
+
+  generated_content:
+
+
+    minimum_confidence_action:
+
+
+      high:
+
+        action:
+          publish
+
+
+
+      medium:
+
+        action:
+          publish_with_disclaimer
+
+
+
+      low:
+
+        action:
+          human_review
+
+
+
+      very_low:
+
+        action:
+          reject
+
+
+
+# =============================================================================
+# Conflict Handling
+# =============================================================================
+
+conflicts:
+
+
+  unresolved_conflict:
+
+
+    action:
+
+      - suspend_decision
+
+      - escalate
+
+
+    requirements:
+
+      human_adjudication:
+        true
+
+
+      audit_record:
+        true
+
+
+
+# =============================================================================
+# Override Policy
+# =============================================================================
+
+overrides:
+
+
+  enabled:
+    true
+
+
+  requirements:
+
+    authority:
+      required: true
+
+
+    justification:
+      required: true
+
+
+    audit_reference:
+      required: true
+
+
+    expiry:
+      required: true
+
+
+
+# =============================================================================
+# Audit Requirements
+# =============================================================================
+
+audit:
+
+
+  every_decision_requires:
+
+    - confidence_score
+
+    - confidence_source
+
+    - applied_policy_rule
+
+    - actor
+
+    - timestamp
+
+
+  retention:
+
+    immutable:
+      true

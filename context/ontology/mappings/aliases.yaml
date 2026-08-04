@@ -1,0 +1,39 @@
+version: 1.0.0
+
+aliases:
+
+  institutions:
+
+    Ministry of Agriculture:
+      canonical_id: institution.ministry_agriculture
+      aliases:
+        - MoA
+        - Ministry of Agriculture and Livestock Development
+        - MALD
+        - Agriculture Ministry
+
+    Government of Kenya:
+      canonical_id: institution.government_kenya
+      aliases:
+        - GoK
+        - Kenya Government
+        - National Government
+
+
+  locations:
+
+    Kakamega County:
+      canonical_id: location.ke.kakamega.county
+      aliases:
+        - Kakamega
+        - Kakamega Cty
+        - County of Kakamega
+
+
+  programs:
+
+    Climate Smart Agriculture:
+      canonical_id: program.climate_smart_agriculture
+      aliases:
+        - CSA
+        - Climate-smart agriculture

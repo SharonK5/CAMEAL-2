@@ -1,0 +1,48 @@
+version: 1.0.0
+
+id: indicator_context_mapping
+
+name: Indicator Context Mapping Rules
+
+asset_type: indicator
+
+description: >
+  Defines context requirements for monitoring and evaluation
+  indicators.
+
+required_context:
+
+  temporal:
+    required: true
+    fields:
+      - reporting_period
+      - measurement_frequency
+
+
+  institutional:
+    required: true
+    fields:
+      - responsible_entity
+
+
+  operational:
+    required: true
+    fields:
+      - measurement_method
+
+
+optional_context:
+
+  spatial:
+    fields:
+      - measurement_location
+
+
+  jurisdictional:
+    fields:
+      - reporting_authority
+
+
+  socioeconomic:
+    fields:
+      - population_group

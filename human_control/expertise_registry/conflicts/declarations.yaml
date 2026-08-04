@@ -1,0 +1,30 @@
+version: 1.0.0
+
+conflict_declarations:
+
+  - expert_id: EXP-CLM-001
+
+    declarations:
+
+      financial:
+        - organization_id: ORG-AGR-009
+          relationship:
+            consultant
+          since:
+            2025-01-01
+
+      institutional:
+        - organization_id: ORG-ENV-003
+          relationship:
+            employee
+
+      project_related:
+        - project_id: ACE-PHASE-II
+          role:
+            technical_advisor
+
+    status:
+      active: true
+
+    verified:
+      true

@@ -1,0 +1,118 @@
+# =============================================================================
+# CAMEAL Security Exception Management
+# Controls temporary deviation from approved security requirements.
+# =============================================================================
+
+version: "1.0.0"
+
+
+exception_management:
+
+
+  principle:
+
+    description: >
+      Security exceptions are temporary, documented, risk-assessed,
+      and require accountable approval.
+
+
+
+exception_types:
+
+
+  operational:
+
+    examples:
+
+      - temporary_service_configuration
+
+
+  technical:
+
+    examples:
+
+      - legacy_dependency
+
+
+  emergency:
+
+    examples:
+
+      - disaster_response_override
+
+
+
+required_information:
+
+
+  - exception_id
+  - requester
+  - affected_asset
+  - reason
+  - risk_assessment
+  - mitigation_plan
+  - expiry_date
+  - approver
+
+
+
+approval:
+
+
+  low_risk:
+
+    approver:
+
+      - service_owner
+
+
+  medium_risk:
+
+    approver:
+
+      - security_architect
+
+
+  high_risk:
+
+    approver:
+
+      - security_governance_council
+
+
+  critical:
+
+    approver:
+
+      - human_reviewer
+      - security_governance_council
+
+
+
+lifecycle:
+
+
+  states:
+
+    - requested
+    - assessed
+    - approved
+    - active
+    - expired
+    - revoked
+
+
+
+rules:
+
+
+  - id: EXC-001
+    rule: "No permanent exceptions"
+
+
+  - id: EXC-002
+    rule: "Expired exceptions automatically trigger review"
+
+
+  - id: EXC-003
+    rule: "Critical exceptions require human approval"

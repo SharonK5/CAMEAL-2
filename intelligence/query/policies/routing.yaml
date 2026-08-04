@@ -1,0 +1,73 @@
+version: "1.0"
+
+query_routing:
+
+  default_route:
+    workflow: general_qa
+    retrieval: hybrid
+
+
+  routes:
+
+    evidence_search:
+
+      intents:
+        - evidence_lookup
+        - information_retrieval
+
+      pipeline:
+        - intent_detection
+        - evidence_retrieval
+        - ranking
+        - response_generation
+
+
+    policy_analysis:
+
+      intents:
+        - policy_analysis
+        - compliance_check
+        - governance_review
+
+      pipeline:
+        - policy_retrieval
+        - ontology_mapping
+        - comparison
+        - confidence_assessment
+        - governance_review
+
+
+    risk_assessment:
+
+      intents:
+        - risk_assessment
+        - vulnerability_analysis
+
+      pipeline:
+        - evidence_retrieval
+        - spatial_analysis
+        - temporal_analysis
+        - inference
+        - confidence_scoring
+
+
+    forecasting:
+
+      intents:
+        - prediction
+        - scenario_analysis
+
+      pipeline:
+        - historical_data_retrieval
+        - model_execution
+        - uncertainty_analysis
+        - explanation
+
+
+  fallback:
+
+    low_confidence_intent:
+
+      action: human_review
+
+      threshold: 0.60

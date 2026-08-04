@@ -1,0 +1,135 @@
+# =============================================================================
+# CAMEAL Certification Verification Provenance History
+# =============================================================================
+#
+# Purpose:
+# - Record all certification verification events
+# - Maintain credential audit trail
+# - Support HITL accountability
+# - Preserve verification lineage
+#
+# Version: 1.0.0
+# =============================================================================
+
+
+schema:
+
+  name:
+    cameal_certificate_verification_history
+
+  version:
+    "1.0.0"
+
+
+
+verification_events:
+
+
+  - verification_id:
+      VER-CERT-000001
+
+
+    certificate_id:
+      CERT-CLM-001
+
+
+    expert_id:
+      EXP-CLM-001
+
+
+    event:
+
+
+      action:
+        initial_verification
+
+
+      timestamp:
+        2026-07-29T09:00:00Z
+
+
+      status:
+        verified
+
+
+
+    verification_context:
+
+
+      validator_chain:
+
+        - schema_validator
+
+        - expiry_validator
+
+        - issuer_validator
+
+        - authenticity_validator
+
+
+
+      verification_method:
+
+        - issuer_confirmation
+
+        - document_hash_check
+
+
+
+    evidence:
+
+
+      certificate_document:
+
+        hash:
+          sha256:a91bc8e73f9...
+
+
+        location:
+          repository/certifications/CERT-CLM-001.pdf
+
+
+
+      issuer_record:
+
+        issuer_id:
+          ISSUER-CLM-001
+
+        issuer_status:
+          approved
+
+
+
+    performed_by:
+
+
+      actor_type:
+        system
+
+
+      actor_id:
+        certification_verification_service
+
+
+
+    outcome:
+
+
+      previous_status:
+        pending
+
+
+      new_status:
+        verified
+
+
+
+    integrity:
+
+
+      event_hash:
+        sha256:72ab91fd...
+
+
+      previous_event_hash:
+        null

@@ -1,0 +1,39 @@
+version: "1.0"
+
+safety:
+
+  input:
+
+    max_query_length: 10000
+
+    detect:
+
+      prompt_injection: true
+
+      malicious_instruction: true
+
+      data_exfiltration_attempt: true
+
+
+  interpretation:
+
+    prohibited:
+
+      - bypass_security_controls
+      - reveal_sensitive_information
+      - execute_unauthorized_actions
+
+
+  routing:
+
+    high_risk_intents:
+
+      action:
+        require_governance_review
+
+
+  external_content:
+
+    treat_as_data_only: true
+
+    ignore_embedded_instructions: true

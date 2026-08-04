@@ -1,0 +1,34 @@
+version: 1.0.0
+
+cache_policy:
+
+  default_ttl:
+    minutes: 60
+
+
+  eviction:
+
+    strategy:
+      - least_recently_used
+
+
+  invalidation:
+
+    triggers:
+
+      - registry_update
+      - context_version_change
+      - provenance_change
+      - governance_change
+
+
+  priority:
+
+    critical_context:
+      ttl_minutes: 240
+
+    standard_context:
+      ttl_minutes: 60
+
+    temporary_context:
+      ttl_minutes: 15

@@ -1,0 +1,45 @@
+version: 1.0.0
+
+vocabulary: abbreviations
+
+abbreviations:
+
+  CAMEAL:
+    expansion: >
+      Context-Aware Monitoring Evaluation Accountability Learning
+
+    type: framework
+
+    domain:
+      - governance
+      - AI
+      - development
+
+
+  AI:
+    expansion: Artificial Intelligence
+
+    type: technology
+
+
+  ML:
+    expansion: Machine Learning
+
+    type: technology
+
+
+  MEAL:
+    expansion: >
+      Monitoring Evaluation Accountability Learning
+
+    type: development_framework
+
+
+  CIDP:
+    expansion: >
+      County Integrated Development Plan
+
+    type: policy_document
+
+    jurisdiction:
+      - Kenya

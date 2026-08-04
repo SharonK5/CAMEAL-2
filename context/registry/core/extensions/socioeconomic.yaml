@@ -1,0 +1,47 @@
+version: 1.0.0
+
+id: socioeconomic
+
+name: Socioeconomic Context
+
+description: >
+  Represents economic conditions, livelihoods, social vulnerability,
+  and development characteristics.
+
+dimension: socioeconomic
+
+applies_to:
+
+  - development
+  - agriculture
+  - health
+  - governance
+
+attributes:
+
+  livelihoods:
+    type: list
+
+
+  economic_status:
+    type: enum
+
+    values:
+      - low_income
+      - middle_income
+      - high_income
+
+
+  vulnerability:
+    type: object
+
+    properties:
+
+      poverty_level:
+        type: string
+
+      food_security:
+        type: string
+
+      access_to_services:
+        type: string

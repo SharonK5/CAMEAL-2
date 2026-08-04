@@ -1,0 +1,190 @@
+# =============================================================================
+# CAMEAL Expertise Registry
+# Organizations Registry
+# =============================================================================
+#
+# Defines institutions connected to human oversight.
+#
+# Used by:
+# - Expert assignment
+# - Authority validation
+# - Conflict detection
+# - Accountability tracking
+# - Institutional provenance
+#
+# =============================================================================
+
+version: "1.0.0"
+
+organizations:
+
+  - organization_id: ORG-GOV-KE-001
+
+    identity:
+
+      name:
+        "County Government"
+
+      type:
+        government
+
+      country:
+        Kenya
+
+      jurisdiction:
+        national
+
+      description:
+        "Public institution responsible for governance and service delivery."
+
+
+    authority:
+
+      authority_level:
+        institutional
+
+      decision_domains:
+
+        - governance
+        - policy
+        - public_services
+
+
+      can_authorize:
+
+        - policy_review
+        - institutional_approval
+
+
+      cannot_authorize:
+
+        - independent_scientific_validation
+
+
+    departments:
+
+      - department_id:
+          ENV-001
+
+        name:
+          Environment Department
+
+        domains:
+
+          - climate
+          - biodiversity
+          - natural_resources
+
+
+      - department_id:
+          AGR-001
+
+        name:
+          Agriculture Department
+
+        domains:
+
+          - agriculture
+          - food_security
+
+
+    governance:
+
+      oversight_roles:
+
+        - director
+        - technical_officer
+        - policy_advisor
+
+
+      accountability_model:
+
+        type:
+          public_institutional
+
+        reporting_line:
+
+          - department_head
+          - executive_authority
+
+
+    verification:
+
+      status:
+        verified
+
+      verified_by:
+        CAMEAL_Governance_Registry
+
+      verification_date:
+        "2026-07-29"
+
+
+    provenance:
+
+      source:
+
+        - official_registry
+
+      last_updated:
+        "2026-07-29"
+
+
+
+  - organization_id: ORG-RESEARCH-001
+
+    identity:
+
+      name:
+        "Research Institution"
+
+      type:
+        research
+
+      jurisdiction:
+        global
+
+
+    authority:
+
+      authority_level:
+        technical
+
+      decision_domains:
+
+        - research
+        - evidence_validation
+        - scientific_analysis
+
+
+      can_authorize:
+
+        - evidence_review
+        - technical_validation
+
+
+      cannot_authorize:
+
+        - government_policy_decisions
+
+
+    governance:
+
+      oversight_roles:
+
+        - principal_investigator
+        - research_lead
+        - scientific_reviewer
+
+
+    verification:
+
+      status:
+        verified
+
+
+    provenance:
+
+      source:
+
+        - institutional_profile

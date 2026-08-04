@@ -1,0 +1,117 @@
+version: 1.0.0
+
+name: institution_type_classification
+
+description: >
+  Defines institution categories for classifying source
+  publishers, custodians, and responsible organizations
+  within CAMEAL.
+
+categories:
+
+  government_ministry:
+    label: Government Ministry
+    description: >
+      National government ministries responsible for policy,
+      regulation, and public administration.
+    examples:
+      - Ministry of Agriculture
+      - Ministry of Health
+      - Ministry of Environment
+
+  government_agency:
+    label: Government Agency
+    description: >
+      Public institutions established to execute specialized
+      government functions.
+    examples:
+      - statistical agencies
+      - environmental authorities
+      - regulatory agencies
+
+  county_or_local_authority:
+    label: County or Local Authority
+    description: >
+      Sub-national government entities responsible for local
+      administration and service delivery.
+    examples:
+      - county governments
+      - municipalities
+      - local authorities
+
+  regulator:
+    label: Regulatory Institution
+    description: >
+      Organizations responsible for oversight, standards,
+      compliance, and enforcement.
+    examples:
+      - financial regulators
+      - health regulators
+      - environmental regulators
+
+  international_body:
+    label: International Organization
+    description: >
+      Multilateral or intergovernmental organizations operating
+      across countries.
+    examples:
+      - UN agencies
+      - development banks
+      - international institutions
+
+  research_institute:
+    label: Research Institute
+    description: >
+      Organizations conducting scientific, technical,
+      or applied research.
+    examples:
+      - research centers
+      - policy institutes
+      - laboratories
+
+  university:
+    label: University or Academic Institution
+    description: >
+      Higher education institutions producing research,
+      knowledge, and academic evidence.
+
+  development_organization:
+    label: Development Organization
+    description: >
+      Organizations implementing development, humanitarian,
+      or social impact programs.
+
+  private_company:
+    label: Private Company
+    description: >
+      Commercial organizations generating operational,
+      market, or proprietary data.
+
+  industry_association:
+    label: Industry Association
+    description: >
+      Sector-based organizations representing businesses
+      or professional communities.
+
+  civil_society:
+    label: Civil Society Organization
+    description: >
+      Non-profit organizations representing community,
+      advocacy, or social interests.
+
+  community_organization:
+    label: Community Organization
+    description: >
+      Local groups generating community-based knowledge
+      and observations.
+
+  indigenous_knowledge_holder:
+    label: Indigenous Knowledge Holder
+    description: >
+      Traditional custodians of local ecological and
+      cultural knowledge.
+
+  open_data_platform:
+    label: Open Data Platform
+    description: >
+      Public platforms distributing openly accessible data.

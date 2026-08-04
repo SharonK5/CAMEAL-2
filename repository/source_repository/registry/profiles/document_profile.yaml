@@ -1,0 +1,35 @@
+version: 1.0.0
+
+name: document_profile
+
+description: >
+  Defines metadata requirements for reports, policies,
+  publications, and textual knowledge sources.
+
+required:
+
+  identity:
+    - source_id
+    - title
+    - description
+
+  document:
+    - document_type
+    - language
+    - publication_date
+    - version
+
+  classification:
+    - ownership
+    - domain
+    - authority
+    - sensitivity
+
+  provenance:
+    - author
+    - publisher
+    - citation
+
+  lifecycle:
+    - status
+    - last_updated

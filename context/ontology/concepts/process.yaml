@@ -1,0 +1,32 @@
+concept: Process
+
+description: >
+  A sequence of activities transforming inputs
+  into outputs.
+
+subtypes:
+
+  - operational_process
+  - governance_process
+  - service_delivery
+  - monitoring_process
+  - decision_process
+
+attributes:
+
+  required:
+    - id
+    - name
+
+  optional:
+    - owner
+    - inputs
+    - outputs
+    - performance_metrics
+
+relationships:
+
+  - performed_by
+  - produces
+  - consumes
+  - monitored_by

@@ -1,0 +1,46 @@
+version: 1.0.0
+
+id: institutional
+
+name: Institutional Context
+
+description: >
+  Defines organizations, stakeholders, ownership,
+  responsibility, and accountability relationships.
+
+dimension: institutional
+
+required: true
+
+attributes:
+
+  owner:
+    type: entity
+    required: true
+
+
+  custodian:
+    type: entity
+    required: false
+
+
+  stakeholders:
+    type: list
+    required: false
+
+
+  roles:
+
+    type: list
+
+    values:
+      - producer
+      - owner
+      - regulator
+      - implementer
+      - beneficiary
+      - reviewer
+
+
+validation:
+  require_responsible_entity: true

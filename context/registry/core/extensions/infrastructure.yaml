@@ -1,0 +1,36 @@
+version: 1.0.0
+
+id: infrastructure
+
+name: Infrastructure Context
+
+description: >
+  Represents physical, digital, and service infrastructure
+  supporting operations.
+
+dimension: infrastructure
+
+attributes:
+
+  physical_assets:
+    type: list
+
+
+  digital_infrastructure:
+    type: list
+
+
+  utilities:
+    type: list
+
+
+  connectivity:
+
+    type: enum
+
+    values:
+
+      - none
+      - limited
+      - available
+      - advanced

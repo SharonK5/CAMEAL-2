@@ -8,56 +8,114 @@ Design principles:
 - Confidence must be traceable.
 - Lifecycle stage determines acceptance threshold.
 - Inferred knowledge must carry provenance.
+- All dimension‑specific logic is delegated to pluggable scorers.
+- Policy values are obtained exclusively from the Governance subsystem.
 """
 
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional, List, Protocol
+from dataclasses import dataclass
+from abc import ABC, abstractmethod
 
 
-class ContextConfidenceAggregator:
+# ============================================================================
+# Policy & Scorer Interfaces (defined in other modules, shown here for clarity)
+# ============================================================================
+
+@dataclass
+class ConfidencePolicy:
+    """Structured confidence policy loaded from governance/policies/confidence.yaml."""
+    dimension_weights: Dict[str, float]
+    stage_thresholds: Dict[str, float]
+    confidence_bands: Dict[str, float]
+    formula_coefficients: Dict[str, float]   # for internal dimension fusion
+    default_confidence: float
+    max_hierarchy_depth: int
+    version: str
+    checksum: str
+    profiles: Optional[Dict[str, Dict[str, float]]] = None  # e.g., agriculture, finance
+
+
+class PolicyEngine(Protocol):
+    """Governance subsystem interface for retrieving policies."""
+    def get_confidence_policy(self, profile: Optional[str] = None) -> ConfidencePolicy:
+        """Return the current confidence policy, optionally using a named profile."""
+        ...
+
+
+class DimensionScorer(ABC):
+    """Base class for all dimension‑specific scorers."""
+    @abstractmethod
+    def score(
+        self,
+        context: Dict[str, Any],
+        inference_trace: List[Dict[str, Any]],
+        policy: ConfidencePolicy,
+        registry: Any = None,
+    ) -> tuple[float, List[Dict[str, Any]]]:
+        """
+        Compute a score (0–1) and a trace (list of factor dicts) for this dimension.
+        The policy and registry are provided to allow the scorer to adapt its behaviour.
+        """
+        ...
+
+
+class ScorerRegistry(Protocol):
+    """Registry that returns a scorer for a given dimension name."""
+    def get_scorer(self, dimension: str) -> Optional[DimensionScorer]:
+        ...
+
+
+# ============================================================================
+# The Aggregator (now a pure orchestrator)
+# ============================================================================
+
+class ConfidenceAggregator:
     """
-    Aggregates dimension-level confidence into a context confidence score.
+    Orchestrates confidence computation by:
+    1. Fetching the current policy (including weights, thresholds, bands) from the PolicyEngine.
+    2. Iterating over dimensions, delegating scoring to the ScorerRegistry.
+    3. Aggregating results with policy‑defined weights.
+    4. Producing a fully traceable, auditable confidence result.
     """
-
-    DEFAULT_WEIGHTS = {
-        "spatial": 0.30,
-        "temporal": 0.20,
-        "jurisdictional": 0.20,
-        "institutional": 0.15,
-        "operational": 0.15,
-    }
-
-    STAGE_THRESHOLDS = {
-        "raw": 0.30,
-        "extracted": 0.60,
-        "enriched": 0.75,
-        "validated": 0.85,
-    }
-
-    # Absolute confidence bands (independent of lifecycle stage)
-    CONFIDENCE_BANDS = {
-        "HIGH": 0.85,
-        "MEDIUM": 0.70,
-        "LOW": 0.0,
-    }
 
     def __init__(
         self,
-        weights: Optional[Dict[str, float]] = None,
+        policy_engine: PolicyEngine,
+        scorer_registry: ScorerRegistry,
+        registry=None,  # optional shared registry for hierarchy, etc.
+        version: str = "1.0.0",   # aggregator version
     ):
-        self.weights = weights or self.DEFAULT_WEIGHTS.copy()
+        self.policy_engine = policy_engine
+        self.scorer_registry = scorer_registry
+        self.registry = registry
+        self.version = version
 
     def compute(
         self,
         context: Dict[str, Any],
         inference_trace: Optional[List[Dict[str, Any]]] = None,
+        profile: Optional[str] = None,   # e.g., "agriculture", "finance"
     ) -> Dict[str, Any]:
         """
-        Calculate overall confidence.
+        Compute overall confidence.
 
-        Missing dimensions are excluded from denominator.
+        Args:
+            context: The full context dictionary.
+            inference_trace: List of inference steps (if any) for provenance.
+            profile: Optional named profile to override dimension weights.
+
+        Returns:
+            Dictionary with overall score, status, thresholds, per‑dimension scores,
+            traces, coverage, and full provenance.
         """
-        stage = context.get("context_stage", "raw")
-        threshold = self.STAGE_THRESHOLDS.get(stage, 0.85)
+        inference_trace = inference_trace or []
+
+        # 1. Get the current policy
+        policy = self.policy_engine.get_confidence_policy(profile)
+
+        # 2. Extract values
+        weights = policy.dimension_weights
+        threshold = policy.stage_thresholds.get(context.get("context_stage", "raw"), 0.85)
 
         dimension_scores = {}
         dimension_status = {}
@@ -67,7 +125,8 @@ class ContextConfidenceAggregator:
         weight_total = 0.0
         assessed = 0
 
-        for dimension, weight in self.weights.items():
+        # 3. Score each dimension
+        for dimension, weight in weights.items():
             value = context.get(dimension)
 
             if not value:
@@ -76,11 +135,19 @@ class ContextConfidenceAggregator:
                 dimension_traces[dimension] = None
                 continue
 
-            score, trace = self._dimension_score(
-                dimension,
-                context,
-                inference_trace or []
-            )
+            scorer = self.scorer_registry.get_scorer(dimension)
+            if scorer is None:
+                # Fallback: use a simple scorer that just reads declared confidence
+                # (this should never happen if the registry is complete)
+                score = context.get(dimension, {}).get("confidence", policy.default_confidence)
+                trace = [{"factor": "fallback_declared_confidence", "score": score}]
+            else:
+                score, trace = scorer.score(
+                    context,
+                    inference_trace,
+                    policy,
+                    self.registry
+                )
 
             dimension_scores[dimension] = score
             dimension_status[dimension] = "assessed"
@@ -90,19 +157,22 @@ class ContextConfidenceAggregator:
             weight_total += weight
             assessed += 1
 
+        # 4. Compute overall
         if weight_total == 0:
             overall = None
             status = "INSUFFICIENT_DATA"
         else:
             overall = round(weighted_sum / weight_total, 3)
-            # Absolute confidence bands
-            if overall >= self.CONFIDENCE_BANDS["HIGH"]:
+            # Use confidence bands from policy
+            bands = policy.confidence_bands
+            if overall >= bands.get("HIGH", 0.85):
                 status = "HIGH"
-            elif overall >= self.CONFIDENCE_BANDS["MEDIUM"]:
+            elif overall >= bands.get("MEDIUM", 0.70):
                 status = "MEDIUM"
             else:
                 status = "LOW"
 
+        # 5. Build result with full provenance
         return {
             "overall": overall,
             "status": status,
@@ -113,91 +183,17 @@ class ContextConfidenceAggregator:
             "dimension_traces": dimension_traces,
             "coverage": {
                 "assessed_dimensions": assessed,
-                "total_dimensions": len(self.weights),
-                "missing_dimensions": len(self.weights) - assessed,
+                "total_dimensions": len(weights),
+                "missing_dimensions": len(weights) - assessed,
             },
             "method": "weighted_dimension_average",
-            "lifecycle_stage": stage,
+            "lifecycle_stage": context.get("context_stage", "raw"),
             "confidence_provenance": {
                 "engine": self.__class__.__name__,
-                "version": "1.0.0"
-            }
+                "engine_version": self.version,
+                "policy_version": policy.version,
+                "policy_checksum": policy.checksum,
+                "profile_used": profile,
+                # optional: registry/ontology versions could be added here if available
+            },
         }
-
-    def _dimension_score(
-        self,
-        dimension: str,
-        context: Dict[str, Any],
-        inference_trace: List[Dict[str, Any]]
-    ):
-        if dimension == "spatial":
-            return self._spatial_confidence(context, inference_trace)
-
-        data = context.get(dimension, {})
-        confidence = data.get("confidence", 0.5)
-        return (
-            max(0.0, min(1.0, confidence)),
-            [
-                {
-                    "dimension": dimension,
-                    "factor": "declared_confidence",
-                    "score": confidence
-                }
-            ]
-        )
-
-    def _spatial_confidence(
-        self,
-        context: Dict[str, Any],
-        inference_trace: List[Dict[str, Any]]
-    ):
-        spatial = context.get("spatial", {})
-        trace = []
-
-        # 1. Registry verification
-        registry_verified = 1.0 if spatial else 0.0
-        trace.append({
-            "factor": "registry_verified",
-            "score": registry_verified,
-            "reason": "spatial entities supplied and resolved"
-        })
-
-        # 2. Hierarchy completeness
-        hierarchy = ["country", "region", "county", "sub_county"]
-        present = [level for level in hierarchy if level in spatial]
-        hierarchy_score = min(len(present) / 4, 1.0)
-        trace.append({
-            "factor": "hierarchy_complete",
-            "score": hierarchy_score,
-            "levels": present
-        })
-
-        # 3. Inference reliability
-        spatial_trace = [item for item in inference_trace if item.get("dimension") == "spatial"]
-        if spatial_trace:
-            inference_score = sum(item.get("confidence", 0.0) for item in spatial_trace) / len(spatial_trace)
-        else:
-            inference_score = 0.5
-        trace.append({
-            "factor": "inference_trace",
-            "score": round(inference_score, 3)
-        })
-
-        # 4. Conflict check
-        conflicts = spatial.get("_conflicts", [])
-        conflict_score = 0.0 if conflicts else 1.0
-        trace.append({
-            "factor": "conflict_free",
-            "score": conflict_score
-        })
-
-        # Weighted sum
-        score = round(
-            registry_verified * 0.35 +
-            hierarchy_score * 0.30 +
-            inference_score * 0.25 +
-            conflict_score * 0.10,
-            3
-        )
-
-        return score, trace

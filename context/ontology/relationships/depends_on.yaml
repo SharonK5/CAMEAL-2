@@ -1,0 +1,32 @@
+relationship:
+  id: depends_on
+
+  description: >
+    Represents functional dependency between
+    contextual entities.
+
+  inverse: enables
+
+  domain:
+    - process
+    - intervention
+    - system
+    - indicator
+
+  range:
+    - resource
+    - condition
+    - process
+    - infrastructure
+
+  cardinality:
+    type: many_to_many
+
+  properties:
+    transitive: true
+    symmetric: false
+
+  inference:
+    - rule: >
+        If A depends_on B and B becomes unavailable,
+        A risk status increases.

@@ -1,0 +1,48 @@
+version: "1.0.0"
+
+
+domain:
+
+  name:
+    agriculture
+
+
+
+required_competencies:
+
+
+  crop_assessment:
+
+    level:
+      advanced
+
+
+  agricultural_extension:
+
+    level:
+      expert
+
+
+
+mandatory_evidence:
+
+
+  - field_observation
+
+  - farmer_feedback
+
+  - production_data
+
+
+
+review_rules:
+
+
+  intervention_recommendation:
+
+
+    requires:
+
+      - agronomist
+
+      - local_extension_officer

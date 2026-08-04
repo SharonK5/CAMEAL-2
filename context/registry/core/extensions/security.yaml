@@ -1,0 +1,44 @@
+version: 1.0.0
+
+id: security
+
+name: Security Context
+
+description: >
+  Represents security classification, threats,
+  risks, and protection requirements.
+
+dimension: security
+
+attributes:
+
+  classification:
+
+    type: enum
+
+    values:
+
+      - public
+      - internal
+      - confidential
+      - restricted
+
+
+  risks:
+    type: list
+
+
+  threats:
+    type: list
+
+
+  protection_level:
+
+    type: enum
+
+    values:
+
+      - low
+      - medium
+      - high
+      - critical

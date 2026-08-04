@@ -1,0 +1,134 @@
+# =============================================================================
+# CAMEAL Security Controls Registry
+# =============================================================================
+
+version: "1.0.0"
+
+controls:
+
+
+  identity:
+
+    - id: IAM-001
+      name: "Identity Verification"
+      description: >
+        Every actor must have a verified identity before accessing CAMEAL services.
+
+      implementation:
+        service:
+          - authentication_service
+          - identity_service
+
+      evidence:
+        - authentication_logs
+        - identity_records
+
+
+
+    - id: IAM-002
+      name: "Role Based Access Control"
+
+      implementation:
+        service:
+          - authorization_service
+
+      evidence:
+        - permission_records
+        - access_decisions
+
+
+
+  data_security:
+
+
+    - id: DATA-001
+      name: "Data Classification"
+
+      description: >
+        All ingested data must receive classification metadata.
+
+      enforcement:
+        component:
+          - ingestion_pipeline
+          - context_registry
+
+      classifications:
+
+        - public
+        - internal
+        - confidential
+        - restricted
+
+
+
+    - id: DATA-002
+      name: "Data Provenance"
+
+      description: >
+        Every evidence object must maintain origin and transformation history.
+
+      enforcement:
+        component:
+          - provenance_engine
+
+
+
+  AI_SECURITY:
+
+
+    - id: AI-001
+      name: "Model Access Control"
+
+      description:
+        Only approved models may execute within CAMEAL.
+
+      enforcement:
+
+        services:
+          - ai_security_service
+
+        evidence:
+          - model_registry
+          - execution_logs
+
+
+
+    - id: AI-002
+      name: "Human Oversight"
+
+      description:
+        High-impact AI decisions require HITL/HOTL review.
+
+      enforcement:
+
+        components:
+          - escalation_engine
+          - human_control_layer
+
+
+
+  operational:
+
+
+    - id: OPS-001
+      name: "Security Monitoring"
+
+      enforcement:
+
+        services:
+          - monitoring_service
+          - audit_service
+
+
+    - id: OPS-002
+      name: "Incident Response"
+
+      enforcement:
+
+        workflow:
+          - detect
+          - classify
+          - contain
+          - recover
+          - learn
+

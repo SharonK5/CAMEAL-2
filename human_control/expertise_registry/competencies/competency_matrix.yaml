@@ -1,0 +1,411 @@
+# =============================================================================
+# CAMEAL Expertise Registry
+# Competency Matrix
+#
+# Defines competency requirements for human adjudication.
+#
+# Version: 1.0.0
+# =============================================================================
+
+version: "1.0.0"
+
+metadata:
+
+  name:
+    CAMEAL Human Competency Matrix
+
+  purpose:
+    >
+    Defines the minimum expertise requirements required
+    to review, validate, and adjudicate decisions.
+
+  governance:
+    owner:
+      human_control
+
+    review_cycle:
+      annual
+
+
+# -----------------------------------------------------------------------------
+# Proficiency Scale
+# -----------------------------------------------------------------------------
+
+proficiency_levels:
+
+  awareness:
+    level: 1
+    description:
+      >
+      Basic understanding of concepts.
+      Cannot independently review evidence.
+
+
+  practitioner:
+    level: 2
+    description:
+      >
+      Can apply established methods under guidance.
+
+
+  specialist:
+    level: 3
+    description:
+      >
+      Can independently analyze evidence
+      and provide technical judgement.
+
+
+  expert:
+    level: 4
+    description:
+      >
+      Recognized authority capable of
+      leading complex adjudication.
+
+
+  authority:
+    level: 5
+    description:
+      >
+      Authorized to approve institutional
+      or policy-level decisions.
+
+
+# -----------------------------------------------------------------------------
+# Domain Competency Requirements
+# -----------------------------------------------------------------------------
+
+competency_domains:
+
+
+  agriculture:
+
+    description:
+      Agricultural systems and food security.
+
+
+    competencies:
+
+
+      crop_risk_assessment:
+
+        required_level:
+          specialist
+
+        evidence_required:
+
+          - academic_training
+          - field_experience
+          - validated_projects
+
+
+      agricultural_extension:
+
+        required_level:
+          practitioner
+
+
+      food_security_analysis:
+
+        required_level:
+          specialist
+
+
+
+  climate:
+
+
+    description:
+      Climate science, risks, and adaptation.
+
+
+    competencies:
+
+
+      climate_risk_assessment:
+
+        required_level:
+          specialist
+
+
+      drought_classification:
+
+        required_level:
+          expert
+
+
+      climate_projection_interpretation:
+
+        required_level:
+          specialist
+
+
+      adaptation_planning:
+
+        required_level:
+          expert
+
+
+
+  health:
+
+
+    description:
+      Public health evidence and interventions.
+
+
+    competencies:
+
+
+      epidemiological_analysis:
+
+        required_level:
+          expert
+
+
+      health_program_evaluation:
+
+        required_level:
+          specialist
+
+
+      surveillance_interpretation:
+
+        required_level:
+          specialist
+
+
+
+  governance:
+
+
+    description:
+      Institutional governance and policy.
+
+
+    competencies:
+
+
+      policy_analysis:
+
+        required_level:
+          specialist
+
+
+      regulatory_interpretation:
+
+        required_level:
+          expert
+
+
+      institutional_assessment:
+
+        required_level:
+          specialist
+
+
+
+  data_ai:
+
+
+    description:
+      AI, data governance, and analytics.
+
+
+    competencies:
+
+
+      ai_risk_assessment:
+
+        required_level:
+          expert
+
+
+      data_quality_assessment:
+
+        required_level:
+          specialist
+
+
+      model_validation:
+
+        required_level:
+          expert
+
+
+
+# -----------------------------------------------------------------------------
+# Decision Competency Mapping
+# -----------------------------------------------------------------------------
+
+decision_requirements:
+
+
+  evidence_validation:
+
+
+    minimum_reviewers:
+      1
+
+
+    required_competencies:
+
+      - evidence_assessment
+
+
+    minimum_level:
+      specialist
+
+
+
+  context_conflict_resolution:
+
+
+    minimum_reviewers:
+      2
+
+
+    required_competencies:
+
+
+      - domain_expertise
+      - conflict_analysis
+
+
+    minimum_level:
+      expert
+
+
+
+  climate_risk_classification:
+
+
+    minimum_reviewers:
+      2
+
+
+    required_competencies:
+
+
+      - climate_risk_assessment
+      - drought_classification
+
+
+    minimum_level:
+      expert
+
+
+
+  policy_recommendation:
+
+
+    minimum_reviewers:
+      3
+
+
+    required_competencies:
+
+
+      - policy_analysis
+      - institutional_assessment
+
+
+    minimum_level:
+      authority
+
+
+
+# -----------------------------------------------------------------------------
+# Cross-Domain Requirements
+# -----------------------------------------------------------------------------
+
+cross_cutting_competencies:
+
+
+  evidence_reasoning:
+
+    description:
+      Ability to evaluate evidence quality,
+      uncertainty, and limitations.
+
+    required_for:
+
+      - all_adjudications
+
+
+    minimum_level:
+      specialist
+
+
+
+  ethical_review:
+
+
+    description:
+      Ability to identify ethical,
+      privacy, and societal risks.
+
+
+    required_for:
+
+
+      - high_risk_decisions
+
+
+    minimum_level:
+      specialist
+
+
+
+  provenance_analysis:
+
+
+    description:
+      Ability to verify source lineage
+      and evidence traceability.
+
+
+    required_for:
+
+
+      - evidence_validation
+
+
+    minimum_level:
+      practitioner
+
+
+
+# -----------------------------------------------------------------------------
+# Assignment Rules
+# -----------------------------------------------------------------------------
+
+assignment_rules:
+
+
+  high_risk_cases:
+
+
+    require:
+
+      - expert_level_reviewer
+      - second_independent_reviewer
+
+
+  critical_cases:
+
+
+    require:
+
+      - authority_level_reviewer
+      - documented_rationale
+      - conflict_check
+
+
+  automated_decision_override:
+
+
+    require:
+
+      - authority_level_reviewer

@@ -1,0 +1,47 @@
+version: "1.0.0"
+
+
+domain:
+
+  name:
+    health
+
+
+
+review_requirements:
+
+
+  mandatory:
+
+
+    clinical_expertise:
+      true
+
+
+    ethical_review:
+      true
+
+
+    privacy_review:
+      true
+
+
+
+decision_types:
+
+
+  public_health_intervention:
+
+
+    reviewers:
+
+
+      - epidemiologist
+
+      - health_authority
+
+
+    approval:
+
+      institutional:
+        required

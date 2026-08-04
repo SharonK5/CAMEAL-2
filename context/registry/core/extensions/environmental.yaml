@@ -1,0 +1,57 @@
+version: 1.0.0
+
+id: environmental
+
+name: Environmental Context
+
+description: >
+  Represents ecological, climatic, and physical environmental
+  conditions affecting assets, decisions, and outcomes.
+
+dimension: environmental
+
+applies_to:
+  - climate
+  - agriculture
+  - biodiversity
+  - disaster_management
+  - natural_resources
+
+attributes:
+
+  climate:
+    type: object
+    properties:
+      temperature:
+        type: number
+
+      rainfall:
+        type: number
+
+      climate_zone:
+        type: string
+
+
+  ecosystem:
+    type: object
+    properties:
+      biome:
+        type: string
+
+      ecosystem_type:
+        type: string
+
+
+  hazards:
+    type: list
+
+    values:
+      - drought
+      - flood
+      - wildfire
+      - landslide
+      - extreme_temperature
+
+
+validation:
+  require_environment_source: false

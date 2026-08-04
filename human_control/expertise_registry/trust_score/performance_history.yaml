@@ -1,0 +1,351 @@
+# =============================================================================
+# CAMEAL Expert Performance History Registry
+# File:
+# human_control/expertise_registry/trust_score/performance_history.yaml
+#
+# Purpose:
+#   Tracks historical adjudication performance of human reviewers.
+#
+# Used by:
+#   - expert_assignment.py
+#   - ranking_engine.py
+#   - learning_loop.py
+#   - governance/audits
+#
+# Principle:
+#   Performance evidence informs assignment.
+#   It does not replace human authority or override governance.
+# =============================================================================
+
+version: "1.0.0"
+
+
+registry:
+
+  metadata:
+
+    name:
+      Expert Performance History
+
+    owner:
+      human_control
+
+    classification:
+      internal
+
+
+performance_records:
+
+
+  # ===========================================================================
+  # Climate Expert History
+  # ===========================================================================
+
+  - expert_id:
+      EXP-CLIMATE-001
+
+
+    evaluation_period:
+
+      start:
+        "2026-01-01"
+
+      end:
+        "2026-06-30"
+
+
+    adjudications:
+
+
+      total_cases_reviewed:
+        42
+
+
+      cases_by_type:
+
+        drought_classification:
+          18
+
+        climate_risk_validation:
+          14
+
+        environmental_context_review:
+          10
+
+
+
+    accuracy_metrics:
+
+
+      decision_alignment:
+
+        score:
+          0.93
+
+        description:
+          "Agreement between adjudication outcome and subsequent validated evidence."
+
+
+      evidence_assessment_quality:
+
+        score:
+          0.91
+
+
+      reasoning_quality:
+
+        score:
+          0.95
+
+
+
+    governance_metrics:
+
+
+      rationale_completeness:
+
+        score:
+          0.96
+
+
+      provenance_compliance:
+
+        score:
+          1.0
+
+
+      policy_alignment:
+
+        score:
+          0.94
+
+
+
+    operational_metrics:
+
+
+      average_response_time_hours:
+        18
+
+
+      missed_deadlines:
+        1
+
+
+      escalation_rate:
+        0.05
+
+
+
+    peer_review:
+
+
+      reviewed_cases:
+        10
+
+
+      reviewer_agreement:
+        0.90
+
+
+
+    trust_update:
+
+
+      previous_score:
+        0.90
+
+
+      current_score:
+        0.92
+
+
+      change_reason:
+
+        - consistent evidence-based decisions
+        - high rationale quality
+
+
+
+    improvement_actions:
+
+
+      required:
+        false
+
+
+
+# =============================================================================
+# Agriculture Expert History
+# =============================================================================
+
+  - expert_id:
+      EXP-AGRI-001
+
+
+    evaluation_period:
+
+      start:
+        "2026-01-01"
+
+      end:
+        "2026-06-30"
+
+
+    adjudications:
+
+
+      total_cases_reviewed:
+        36
+
+
+      cases_by_type:
+
+        crop_risk_validation:
+          20
+
+        farmer_data_validation:
+          16
+
+
+
+    accuracy_metrics:
+
+
+      decision_alignment:
+
+        score:
+          0.87
+
+
+      evidence_assessment_quality:
+
+        score:
+          0.89
+
+
+      reasoning_quality:
+
+        score:
+          0.86
+
+
+
+    governance_metrics:
+
+
+      rationale_completeness:
+
+        score:
+          0.90
+
+
+      provenance_compliance:
+
+        score:
+          0.98
+
+
+
+    operational_metrics:
+
+
+      average_response_time_hours:
+        24
+
+
+      missed_deadlines:
+        2
+
+
+      escalation_rate:
+        0.08
+
+
+
+    trust_update:
+
+
+      previous_score:
+        0.86
+
+
+      current_score:
+        0.88
+
+
+      change_reason:
+
+        - improved evidence documentation
+        - consistent agricultural assessments
+
+
+
+    improvement_actions:
+
+
+      required:
+        true
+
+
+      actions:
+
+        - additional training on uncertainty reporting
+
+
+
+# =============================================================================
+# Scoring Rules
+# =============================================================================
+
+trust_calculation:
+
+
+  components:
+
+
+    decision_alignment:
+      weight:
+        0.30
+
+
+    evidence_quality:
+      weight:
+        0.25
+
+
+    rationale_quality:
+      weight:
+        0.20
+
+
+    governance_compliance:
+      weight:
+        0.15
+
+
+    operational_reliability:
+      weight:
+        0.10
+
+
+
+  thresholds:
+
+
+    trusted:
+
+      minimum_score:
+        0.85
+
+
+    monitored:
+
+      minimum_score:
+        0.70
+
+
+    restricted:
+
+      minimum_score:
+        0.50

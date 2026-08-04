@@ -1,0 +1,49 @@
+version: "1.0"
+
+certificates:
+
+  - certificate_id: CERT-CLM-0001
+
+    expert_id:
+      EXP-CLM-001
+
+    credential:
+
+      title:
+        "Climate Risk Assessment Specialist"
+
+      category:
+        climate
+
+      level:
+        advanced
+
+    issuer:
+      issuer_id:
+        ISSUER-CLM-001
+
+    issued_date:
+      2025-03-15
+
+    expiry_date:
+      2028-03-15
+
+    evidence:
+
+      document_hash:
+        "sha256:9f72a8..."
+
+      document_location:
+        repository/certifications/CERT-CLM-0001.pdf
+
+
+    verification:
+
+      status:
+        verified
+
+      method:
+        issuer_confirmation
+
+      verified_date:
+        2026-07-29

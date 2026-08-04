@@ -1,0 +1,36 @@
+version: 1.0.0
+
+name: dataset_profile
+
+description: >
+  Defines metadata requirements for structured datasets.
+
+required:
+
+  identity:
+    - source_id
+    - name
+    - description
+
+  classification:
+    - ownership
+    - institution_type
+    - source_type
+    - domain
+    - geography
+    - authority
+    - access
+    - sensitivity
+
+  data_structure:
+    - format
+    - schema
+    - variables
+
+  provenance:
+    - publisher
+    - origin
+    - lineage
+
+  quality:
+    - quality_profile

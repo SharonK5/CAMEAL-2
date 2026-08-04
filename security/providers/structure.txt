@@ -1,0 +1,69 @@
+security/
+│
+└── providers/                                  # External security integrations
+    │
+    ├── database/                               # Persistence backends
+    │   ├── __init__.py
+    │   ├── database_provider.py
+    │   ├── adapters/
+    │   │   ├── postgres.py
+    │   │   ├── sqlite.py
+    │   │   └── mongodb.py
+    │   │
+    │   └── repositories/
+    │       ├── identity_repository.py
+    │       ├── audit_repository.py
+    │       └── session_repository.py
+    │
+    │
+    ├── secrets/                                # Secrets management
+    │   ├── secrets_provider.py
+    │   ├── hashicorp_vault.py
+    │   ├── aws_secrets_manager.py
+    │   └── local_secrets.py
+    │
+    │
+    ├── identity/                               # External identity federation
+    │   ├── identity_provider.py
+    │   ├── iam_adapter.py
+    │   ├── keycloak.py
+    │   ├── google_identity.py
+    │   ├── microsoft_identity.py
+    │   ├── ldap_adapter.py
+    │   └── active_directory.py
+    │
+    │
+    ├── cryptography/                           # Key and certificate services
+    │   ├── kms_provider.py
+    │   ├── aws_kms.py
+    │   ├── local_kms.py
+    │   ├── certificate_provider.py
+    │   └── trust_anchor_provider.py
+    │
+    │
+    ├── policy/                                 # External policy engines
+    │   ├── policy_provider.py
+    │   ├── opa_adapter.py
+    │   └── policy_engine_adapter.py
+    │
+    │
+    ├── telemetry/                              # Security observability
+    │   ├── telemetry_provider.py
+    │   ├── prometheus.py
+    │   ├── opentelemetry.py
+    │   ├── elastic.py
+    │   └── siem_adapter.py
+    │
+    │
+    ├── ai_security/                            # AI safety integrations
+    │   ├── model_registry_provider.py
+    │   ├── model_scanner_provider.py
+    │   ├── guardrail_provider.py
+    │   └── evaluation_provider.py
+    │
+    │
+    └── messaging/                              # Security events
+        ├── event_provider.py
+        ├── kafka.py
+        ├── rabbitmq.py
+        └── cloud_events.py

@@ -1,0 +1,33 @@
+concept: Environment
+
+description: >
+  Physical and ecological conditions influencing
+  systems, actors, and processes.
+
+subtypes:
+
+  - climate_zone
+  - ecosystem
+  - watershed
+  - soil_system
+  - habitat
+  - risk_zone
+
+attributes:
+
+  required:
+    - id
+    - environment_type
+
+  optional:
+
+    - indicators
+    - climate_variables
+    - vulnerability_score
+    - baseline_conditions
+
+relationships:
+
+  - affects
+  - located_in
+  - monitored_by

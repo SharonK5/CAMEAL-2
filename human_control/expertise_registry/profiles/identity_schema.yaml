@@ -1,0 +1,33 @@
+required_fields:
+
+
+  - expert_id
+
+  - identity.name
+
+  - organization_id
+
+  - roles
+
+  - jurisdictions
+
+  - competencies
+
+
+validation:
+
+
+  expert_id:
+
+    pattern:
+
+      "^EXP-[A-Z]+-[0-9]+$"
+
+
+  profile_status:
+
+    allowed:
+
+      - active
+      - suspended
+      - retired

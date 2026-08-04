@@ -1,0 +1,31 @@
+catalogs/
+│
+├── README.md                    # Repository overview and quick start
+├── ARCHITECTURE.md              # Architectural overview and component relationships
+├── DESIGN.md                    # Design principles, patterns, and decisions
+├── API.md                       # Public APIs, interfaces, and integration contracts
+├── CHANGELOG.md                 # Version history and release notes
+├── VERSION                      # Current semantic version
+├── LICENSE                      # Licensing information (optional if inherited from root)
+├── CONTRIBUTING.md              # Contribution guidelines (optional)
+├── manifest.yaml                # Machine-readable repository metadata
+├── index.yaml                   # Master catalog registry and discovery index
+│
+├── datasets/                    # Structured datasets
+├── documents/                   # Reports, policies, publications
+├── apis/                        # API catalogs
+├── databases/                   # Database catalogs
+├── imagery/                     # Satellite and geospatial imagery
+├── sensors/                     # Sensor and IoT catalogs
+├── surveys/                     # Survey and field data catalogs
+├── models/                      # AI, statistical, and simulation models
+├── indicators/                  # KPIs, SDGs, indices, metrics
+├── knowledge_artifacts/         # Generated knowledge and evidence assets
+│
+├── governance/                  # Catalog governance rules
+├── schemas/                     # Catalog schemas
+├── templates/                   # Registration templates
+├── validators/                  # Validation rules and validators
+├── examples/                    # Example catalog entries
+├── scripts/                     # Maintenance and automation scripts
+└── tests/                       # Repository tests

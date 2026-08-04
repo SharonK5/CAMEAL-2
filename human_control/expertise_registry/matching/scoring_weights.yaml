@@ -1,0 +1,26 @@
+version: 1.0
+
+weights:
+
+  competency_match:
+    weight: 0.35
+
+
+  authority_alignment:
+    weight: 0.25
+
+
+  jurisdiction_experience:
+    weight: 0.15
+
+
+  past_performance:
+    weight: 0.10
+
+
+  availability:
+    weight: 0.10
+
+
+  independence:
+    weight: 0.05

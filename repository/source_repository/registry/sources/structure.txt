@@ -1,0 +1,46 @@
+source_repository/
+└── registry/
+    └── sources/
+        │
+        ├── README.md
+        ├── manifest.yaml
+        │
+        ├── global/
+        │   ├── un/
+        │   ├── world_bank/
+        │   ├── ipcc/
+        │   ├── imf/
+        │   └── other_international/
+        │
+        ├── national/
+        │   ├── kenya/
+        │   └── other_countries/
+        │
+        ├── regional/
+        │   ├── africa/
+        │   ├── east_africa/
+        │   └── other_regions/
+        │
+        ├── institutional/
+        │   ├── research_institutes/
+        │   ├── universities/
+        │   ├── laboratories/
+        │   └── think_tanks/
+        │
+        ├── commercial/
+        │   ├── private_companies/
+        │   ├── industry_platforms/
+        │   └── market_data/
+        │
+        ├── community/
+        │   ├── farmer_organizations/
+        │   ├── citizen_science/
+        │   └── local_knowledge/
+        │
+        ├── operational/
+        │   ├── cameal_internal/
+        │   ├── partner_systems/
+        │   └── enterprise_systems/
+        │
+        └── custom/
+            └── user_defined/

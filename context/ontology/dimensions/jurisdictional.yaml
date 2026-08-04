@@ -1,0 +1,59 @@
+dimension: jurisdictional
+
+version: "1.0"
+
+description: >
+  Defines legal, regulatory, and administrative authority context.
+
+
+entity_types:
+
+  national_government:
+
+  county_government:
+
+  municipal_authority:
+
+  regulatory_body:
+
+  traditional_authority:
+
+  international_body:
+
+
+attributes:
+
+  required:
+    - id
+    - name
+    - authority_type
+
+
+  optional:
+    - mandate
+    - legal_basis
+    - jurisdiction_scope
+
+
+relationships:
+
+  governs:
+    source:
+      - institution
+
+    target:
+      - spatial_entity
+
+
+  delegated_to:
+    directional: true
+
+
+validation:
+
+  authority_overlap_detection: true
+
+
+inference:
+
+  - rule: inherited_authority_from_parent_jurisdiction

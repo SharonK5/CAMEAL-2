@@ -1,0 +1,21 @@
+rules:
+
+  critical_cases:
+
+    minimum_available_reviewers:
+      2
+
+
+    exclude_if:
+
+      active_cases_above:
+        5
+
+
+  high_risk_decisions:
+
+    require:
+
+      - available_now
+      - capacity_remaining
+      - verified_expertise

@@ -1,0 +1,49 @@
+version: 1.0.0
+
+id: document_context_mapping
+
+name: Document Context Mapping Rules
+
+asset_type: document
+
+description: >
+  Context extraction and enrichment rules for documents.
+
+required_context:
+
+  temporal:
+    required: true
+    fields:
+      - publication_date
+      - effective_period
+
+
+  institutional:
+    required: true
+    fields:
+      - author
+      - publisher
+
+
+  jurisdictional:
+    required: false
+    fields:
+      - applicable_law
+      - governing_authority
+
+
+optional_context:
+
+  spatial:
+    fields:
+      - geographic_scope
+
+
+  legal:
+    fields:
+      - legislation_reference
+
+
+  political:
+    fields:
+      - policy_area

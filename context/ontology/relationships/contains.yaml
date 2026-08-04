@@ -1,0 +1,32 @@
+relationship:
+  id: contains
+
+  description: >
+    Indicates that one contextual entity physically or logically
+    contains another entity.
+
+  inverse: contained_by
+
+  domain:
+    - spatial_entity
+    - institutional_entity
+    - operational_entity
+
+  range:
+    - spatial_entity
+    - operational_unit
+
+  cardinality:
+    type: one_to_many
+
+  properties:
+    transitive: true
+    symmetric: false
+
+  inference:
+    - rule: >
+        If A contains B and B contains C,
+        then A contains C.
+
+  constraints:
+    - parent_cannot_equal_child: true

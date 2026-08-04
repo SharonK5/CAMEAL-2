@@ -1,0 +1,30 @@
+version: 1.0.0
+
+name: sensor_profile
+
+description: >
+  Defines metadata requirements for observational
+  and IoT sources.
+
+required:
+
+  identity:
+    - source_id
+    - sensor_name
+
+  observation:
+    - measurement_type
+    - unit
+    - frequency
+
+  location:
+    - coordinates
+    - spatial_reference
+
+  calibration:
+    - method
+    - last_calibrated
+
+  quality:
+    - accuracy
+    - reliability

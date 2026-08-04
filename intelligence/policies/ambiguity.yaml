@@ -1,0 +1,46 @@
+version: "1.0"
+
+ambiguity:
+
+  detection:
+
+    enabled: true
+
+    threshold: 0.60
+
+
+  ambiguity_types:
+
+    multiple_intents:
+
+      action:
+        - rank_intents
+        - select_highest_probability
+
+
+    missing_context:
+
+      action:
+        - retrieve_previous_context
+        - request_information
+
+
+    conflicting_entities:
+
+      action:
+        - compare_candidates
+        - preserve_uncertainty
+
+
+  resolution:
+
+    maximum_iterations: 2
+
+
+    require_user_confirmation:
+
+      high_impact:
+        enabled: true
+
+      low_impact:
+        enabled: false

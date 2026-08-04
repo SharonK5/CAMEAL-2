@@ -1,0 +1,26 @@
+registry/
+│
+├── sources/                          # Individual registered sources
+│   ├── un/
+│   ├── world_bank/
+│   ├── ipcc/
+│   ├── kenya_gov/
+│   ├── county_gov/
+│   └── custom/
+│
+├── classifications/                   # Source classification taxonomy
+│   ├── ownership.yaml                 # Government, private, NGO, community
+│   ├── institution_type.yaml          # Research, regulator, university, etc.
+│   ├── data_type.yaml                 # Dataset, document, API, imagery
+│   ├── domain.yaml                    # Agriculture, climate, health, etc.
+│   └── geography.yaml                 # Global, national, county, local
+│
+├── profiles/                          # Standard source profiles
+│   ├── dataset_profile.yaml
+│   ├── document_profile.yaml
+│   ├── api_profile.yaml
+│   ├── sensor_profile.yaml
+│   └── model_profile.yaml
+│
+└── templates/
+    └── source_registration.yaml

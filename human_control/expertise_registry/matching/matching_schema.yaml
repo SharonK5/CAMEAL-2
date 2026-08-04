@@ -1,0 +1,37 @@
+version: 1.0
+
+match_request:
+
+  required:
+
+    case_id:
+      type: string
+
+    domain:
+      type: string
+
+    decision_type:
+      type: string
+
+    jurisdiction:
+      type: string
+
+    severity:
+      type: enum
+      values:
+        - low
+        - medium
+        - high
+        - critical
+
+
+  optional:
+
+    required_competencies:
+      type: list
+
+    required_roles:
+      type: list
+
+    minimum_reviewers:
+      type: integer

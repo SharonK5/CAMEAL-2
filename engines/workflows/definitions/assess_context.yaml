@@ -1,0 +1,412 @@
+version: "1.0"
+
+
+workflow:
+
+  id: assess_context
+
+  name: "Governance Context Assessment Workflow"
+
+
+  description: >
+    Evaluates context quality, confidence, uncertainty,
+    evidence strength, risk exposure, and operational readiness.
+
+
+  trigger:
+
+    operation: assess_context
+
+
+
+  input:
+
+
+    type: GovernanceContext
+
+
+    required:
+
+
+      - context_id
+
+      - evidence
+
+      - dimensions
+
+      - provenance
+
+      - metadata
+
+
+
+  execution:
+
+
+    mode: sequential
+
+
+    audit:
+
+      enabled: true
+
+
+    provenance:
+
+      required: true
+
+
+
+  stages:
+
+
+
+    # --------------------------------------------------
+    # 1. Evidence Quality Assessment
+    # --------------------------------------------------
+
+    - id: evidence_quality_assessment
+
+      component: assessment.evidence_quality
+
+
+      required: true
+
+
+      description: >
+        Evaluates evidence reliability, completeness,
+        freshness, and source credibility.
+
+
+      metrics:
+
+
+        - source_quality
+
+        - evidence_completeness
+
+        - evidence_recency
+
+        - evidence_relevance
+
+
+
+    # --------------------------------------------------
+    # 2. Context Completeness Assessment
+    # --------------------------------------------------
+
+    - id: context_completeness
+
+      component: assessment.completeness
+
+
+      required: true
+
+
+      description: >
+        Measures whether required context dimensions
+        are sufficiently represented.
+
+
+      dimensions:
+
+
+        spatial:
+
+          required: true
+
+
+        temporal:
+
+          required: true
+
+
+        jurisdictional:
+
+          required: true
+
+
+        institutional:
+
+          required: true
+
+
+        operational:
+
+          required: true
+
+
+
+    # --------------------------------------------------
+    # 3. Confidence Assessment
+    # --------------------------------------------------
+
+    - id: confidence_assessment
+
+      component: confidence.aggregator
+
+
+      required: true
+
+
+      description: >
+        Calculates explainable confidence score
+        across context dimensions.
+
+
+      factors:
+
+
+        - spatial_confidence
+
+        - temporal_confidence
+
+        - jurisdictional_confidence
+
+        - institutional_confidence
+
+        - operational_confidence
+
+        - inference_confidence
+
+
+
+    # --------------------------------------------------
+    # 4. Uncertainty Assessment
+    # --------------------------------------------------
+
+    - id: uncertainty_analysis
+
+      component: assessment.uncertainty
+
+
+      required: true
+
+
+      description: >
+        Identifies gaps, ambiguity, and missing information.
+
+
+      outputs:
+
+
+        - uncertainty_sources
+
+        - uncertainty_level
+
+        - mitigation_actions
+
+
+
+    # --------------------------------------------------
+    # 5. Risk Assessment
+    # --------------------------------------------------
+
+    - id: risk_assessment
+
+      component: governance.risk
+
+
+      required: false
+
+
+      condition:
+
+
+        risk_evaluation_enabled: true
+
+
+      evaluates:
+
+
+        - exposure
+
+        - severity
+
+        - likelihood
+
+        - impact
+
+
+
+    # --------------------------------------------------
+    # 6. Operational Readiness
+    # --------------------------------------------------
+
+    - id: readiness_assessment
+
+      component: assessment.readiness
+
+
+      required: true
+
+
+      description: >
+        Determines whether the context is ready
+        for inference, governance, or action.
+
+
+      checks:
+
+
+        inference_ready:
+
+          confidence_threshold: 0.70
+
+
+        governance_ready:
+
+          confidence_threshold: 0.85
+
+
+
+    # --------------------------------------------------
+    # 7. Assessment Calibration
+    # --------------------------------------------------
+
+    - id: calibration
+
+      component: learning.confidence_calibration
+
+
+      required: false
+
+
+      condition:
+
+
+        historical_feedback_available: true
+
+
+
+
+  assessment_policy:
+
+
+    thresholds:
+
+
+      confidence:
+
+
+        low: 0.50
+
+        medium: 0.70
+
+        high: 0.85
+
+
+
+      evidence_quality:
+
+
+        minimum: 0.70
+
+
+
+    actions:
+
+
+      low_confidence:
+
+        route:
+
+          - human_review
+
+
+      incomplete_context:
+
+        route:
+
+          - evidence_collection
+
+
+
+  output:
+
+
+    type: AssessmentResult
+
+
+    schema:
+
+
+      fields:
+
+
+        assessment_id:
+
+          type: identifier
+
+
+        context_id:
+
+          type: identifier
+
+
+        confidence:
+
+
+          type: object
+
+
+
+        evidence_quality:
+
+
+          type: object
+
+
+
+        uncertainty:
+
+
+          type: object
+
+
+
+        risk:
+
+
+          type: object
+
+
+
+        readiness:
+
+
+          type: object
+
+
+
+        recommendations:
+
+
+          type: list
+
+
+
+  events:
+
+
+    emit:
+
+
+      - AssessmentStarted
+
+      - AssessmentCompleted
+
+      - AssessmentRequiresReview
+
+
+
+  metadata:
+
+
+    owner: "CAMEAL Context Engine"
+
+
+    governance_level: "controlled"
+
+
+    version: "1.0"

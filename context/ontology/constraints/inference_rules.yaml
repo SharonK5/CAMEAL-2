@@ -1,0 +1,60 @@
+version: "1.0.0"
+
+inference_rules:
+
+
+  - rule_id: INF_SPATIAL_001
+
+    description:
+      Infer county from sub-county.
+
+    when:
+
+      entity:
+        type: sub_county
+
+      relationship:
+        contains:
+          parent: county
+
+    then:
+
+      assign:
+        dimension: spatial
+        attribute: county
+
+
+
+  - rule_id: INF_INST_001
+
+    description:
+      Infer institution from mandate.
+
+    when:
+
+      activity:
+        type: crop_extension
+
+    then:
+
+      suggest:
+        institution:
+          - Department_of_Agriculture
+
+
+
+  - rule_id: INF_JUR_001
+
+    description:
+      Infer jurisdiction from administrative ownership.
+
+    when:
+
+      spatial.level: county
+
+    then:
+
+      assign:
+
+        jurisdiction:
+          level: county_government

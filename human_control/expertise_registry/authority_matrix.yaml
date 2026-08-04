@@ -1,0 +1,404 @@
+# ==========================================================
+# CAMEAL Human Authority Matrix
+# ==========================================================
+#
+# Defines decision authority boundaries for HITL processes.
+#
+# Authority is determined by:
+# - Role
+# - Institution
+# - Jurisdiction
+# - Decision type
+# - Risk level
+#
+# Version controlled.
+# ==========================================================
+
+version: "1.0.0"
+
+metadata:
+
+  name:
+    "CAMEAL Human Authority Matrix"
+
+  purpose:
+    "Defines authorized human decision boundaries"
+
+  owner:
+    "Governance Layer"
+
+
+# ----------------------------------------------------------
+# Authority Levels
+# ----------------------------------------------------------
+
+authority_levels:
+
+  observer:
+
+    description:
+      "Can view information but cannot modify decisions"
+
+
+  reviewer:
+
+    description:
+      "Can evaluate evidence and provide recommendations"
+
+
+  technical_approver:
+
+    description:
+      "Can approve technical interpretations"
+
+
+  institutional_approver:
+
+    description:
+      "Can approve institutional actions"
+
+
+  policy_authority:
+
+    description:
+      "Can approve policy-level decisions"
+
+
+  governance_authority:
+
+    description:
+      "Highest decision authority for exceptions"
+
+
+# ----------------------------------------------------------
+# Role Definitions
+# ----------------------------------------------------------
+
+roles:
+
+
+  researcher:
+
+    authority_level:
+      reviewer
+
+    permissions:
+
+      - review_evidence
+      - provide_analysis
+      - submit_recommendation
+
+
+  technical_specialist:
+
+    authority_level:
+      technical_approver
+
+    permissions:
+
+      - validate_evidence
+      - approve_technical_assessment
+      - resolve_domain_questions
+
+
+  program_manager:
+
+    authority_level:
+      institutional_approver
+
+    permissions:
+
+      - approve_program_actions
+      - authorize_interventions
+
+
+  institutional_leader:
+
+    authority_level:
+      policy_authority
+
+    permissions:
+
+      - approve_policy_changes
+      - approve_resource_allocation
+
+
+  governance_committee:
+
+    authority_level:
+      governance_authority
+
+    permissions:
+
+      - approve_exceptions
+      - override_system_recommendations
+      - approve_high_risk_actions
+
+
+# ----------------------------------------------------------
+# Decision Authority Rules
+# ----------------------------------------------------------
+
+decisions:
+
+
+  evidence_validation:
+
+    domain:
+      all
+
+
+    minimum_authority:
+
+      reviewer
+
+
+    allowed_roles:
+
+      - researcher
+      - technical_specialist
+
+
+
+  climate_risk_classification:
+
+
+    domain:
+
+      climate
+
+
+    minimum_authority:
+
+      technical_approver
+
+
+    allowed_roles:
+
+      - climate_specialist
+      - technical_specialist
+
+
+    required_competencies:
+
+      - climate_risk_assessment
+
+
+
+  drought_declaration:
+
+
+    domain:
+
+      climate
+
+
+    minimum_authority:
+
+      institutional_approver
+
+
+    allowed_roles:
+
+      - county_environment_director
+      - institutional_leader
+
+
+    escalation_required:
+
+      true
+
+
+
+  agricultural_intervention:
+
+
+    domain:
+
+      agriculture
+
+
+    minimum_authority:
+
+      institutional_approver
+
+
+    allowed_roles:
+
+      - agriculture_officer
+      - program_manager
+
+
+
+  policy_change:
+
+
+    domain:
+
+      governance
+
+
+    minimum_authority:
+
+      policy_authority
+
+
+    allowed_roles:
+
+      - institutional_leader
+      - governance_committee
+
+
+    human_approval:
+
+      mandatory: true
+
+
+
+  constitutional_exception:
+
+
+    domain:
+
+      governance
+
+
+    minimum_authority:
+
+      governance_authority
+
+
+    allowed_roles:
+
+      - governance_committee
+
+
+    escalation:
+
+      mandatory: true
+
+
+
+# ----------------------------------------------------------
+# Jurisdiction Rules
+# ----------------------------------------------------------
+
+jurisdiction_rules:
+
+
+  county_level:
+
+
+    allowed_roles:
+
+      - county_officer
+      - program_manager
+
+
+    restriction:
+
+      cannot_modify_national_policy:
+        true
+
+
+
+  national_level:
+
+
+    allowed_roles:
+
+      - national_authority
+      - governance_committee
+
+
+
+# ----------------------------------------------------------
+# Risk-Based Controls
+# ----------------------------------------------------------
+
+risk_controls:
+
+
+  low:
+
+
+    approval:
+
+      single_reviewer
+
+
+
+  medium:
+
+
+    approval:
+
+      technical_reviewer_plus_manager
+
+
+
+  high:
+
+
+    approval:
+
+      multi_expert_panel
+
+
+
+  critical:
+
+
+    approval:
+
+      governance_committee
+
+
+
+# ----------------------------------------------------------
+# Override Rules
+# ----------------------------------------------------------
+
+override_policy:
+
+
+  automated_recommendation_override:
+
+
+    allowed:
+
+      true
+
+
+    required_authority:
+
+      governance_authority
+
+
+    justification:
+
+      mandatory
+
+
+
+# ----------------------------------------------------------
+# Audit Requirements
+# ----------------------------------------------------------
+
+audit_requirements:
+
+
+  every_decision_requires:
+
+
+    - decision_owner
+
+    - authority_check
+
+    - evidence_reference
+
+    - rationale
+
+    - timestamp
+
+    - reviewer_identity

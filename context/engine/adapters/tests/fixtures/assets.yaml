@@ -1,0 +1,50 @@
+version: 1.0.0
+
+assets:
+
+  - id: asset-001
+
+    name: ERA5 Climate Dataset
+
+    type: dataset
+
+    description: >
+      Climate reanalysis dataset containing
+      temperature and precipitation variables.
+
+    domain:
+      - climate
+      - environmental
+
+    repository:
+      type: source_repository
+      location: global/copernicus
+
+    metadata_ref:
+      - metadata-001
+
+    lifecycle_ref:
+      - lifecycle-001
+
+
+  - id: asset-002
+
+    name: Kakamega County Agriculture Report
+
+    type: document
+
+    description: >
+      County agricultural assessment report.
+
+    domain:
+      - agriculture
+
+    repository:
+      type: knowledge_repository
+      location: county/kakamega
+
+    metadata_ref:
+      - metadata-002
+
+    lifecycle_ref:
+      - lifecycle-002

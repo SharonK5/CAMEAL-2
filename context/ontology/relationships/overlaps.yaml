@@ -1,0 +1,27 @@
+relationship:
+  id: overlaps
+
+  description: >
+    Indicates partial shared scope between entities.
+
+  inverse: overlaps
+
+  domain:
+    - spatial_entity
+    - operational_entity
+    - intervention
+
+  range:
+    - spatial_entity
+    - operational_entity
+    - intervention
+
+  cardinality:
+    type: many_to_many
+
+  properties:
+    transitive: false
+    symmetric: true
+
+  constraints:
+    - cannot_replace_contains: true

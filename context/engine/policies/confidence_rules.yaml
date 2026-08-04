@@ -1,0 +1,90 @@
+version: 1.0.0
+
+id: context_confidence_rules
+
+name: Context Confidence Rules
+
+description: >
+  Defines confidence scoring for resolved context.
+
+scoring:
+
+
+  factors:
+
+
+    source_authority:
+
+      weight: 0.30
+
+
+    completeness:
+
+      weight: 0.25
+
+
+    freshness:
+
+      weight: 0.20
+
+
+    consistency:
+
+      weight: 0.15
+
+
+    provenance:
+
+      weight: 0.10
+
+
+
+thresholds:
+
+
+  high_confidence:
+
+    minimum_score: 0.85
+
+    action:
+      - auto_accept
+
+
+  medium_confidence:
+
+    range:
+      min: 0.60
+      max: 0.84
+
+    action:
+      - accept_with_monitoring
+
+
+  low_confidence:
+
+    maximum_score: 0.59
+
+    action:
+
+      - flag
+      - require_review
+
+
+
+dimension_rules:
+
+
+  spatial:
+
+    increase_confidence_if:
+
+      - authoritative_boundary_match
+      - coordinate_validation
+
+
+  temporal:
+
+    increase_confidence_if:
+
+      - timestamp_verified
+      - source_date_available

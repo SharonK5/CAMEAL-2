@@ -1,0 +1,123 @@
+version: 1.0.0
+
+name: access_classification
+
+description: >
+  Defines accessibility, usage restrictions, and handling
+  requirements for registered sources within CAMEAL.
+
+categories:
+
+  public:
+    label: Public Access
+    description: >
+      Sources openly available without authentication
+      or special permission.
+    examples:
+      - open government data
+      - public reports
+      - open datasets
+
+  open_license:
+    label: Open Licensed
+    description: >
+      Sources available under explicit open-use licenses.
+    examples:
+      - Creative Commons
+      - Open Data licenses
+      - Open Government licenses
+
+  registered:
+    label: Registered Access
+    description: >
+      Sources requiring user registration or account-based
+      access.
+    examples:
+      - research portals
+      - data repositories
+
+  institutional:
+    label: Institutional Access
+    description: >
+      Sources available only to members of an approved
+      organization or partner network.
+    examples:
+      - internal institutional datasets
+      - partner platforms
+
+  restricted:
+    label: Restricted Access
+    description: >
+      Sources requiring explicit authorization before use.
+    examples:
+      - operational datasets
+      - controlled research data
+
+  confidential:
+    label: Confidential
+    description: >
+      Sensitive information requiring strict access controls.
+    examples:
+      - private organizational data
+      - protected records
+
+  classified:
+    label: Classified
+    description: >
+      Highly sensitive information requiring formal
+      security clearance.
+    examples:
+      - national security information
+
+
+usage_rights:
+
+  read:
+    label: Read Access
+    description: >
+      User may view or retrieve information.
+
+  analyze:
+    label: Analytical Use
+    description: >
+      User may process information for analysis.
+
+  transform:
+    label: Transformation Allowed
+    description: >
+      User may modify or derive new artifacts.
+
+  redistribute:
+    label: Redistribution Allowed
+    description: >
+      User may share the source or derivatives.
+
+  commercial_use:
+    label: Commercial Use Allowed
+    description: >
+      Source may be used for commercial purposes.
+
+
+restrictions:
+
+  - personal_data
+  - license_required
+  - attribution_required
+  - geographic_restriction
+  - time_restriction
+  - purpose_limitation
+
+
+security_requirements:
+
+  authentication_required:
+    type: boolean
+
+  authorization_required:
+    type: boolean
+
+  encryption_required:
+    type: boolean
+
+  audit_required:
+    type: boolean

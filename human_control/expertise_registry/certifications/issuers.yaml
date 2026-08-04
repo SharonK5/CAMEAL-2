@@ -1,0 +1,32 @@
+version: "1.0"
+
+issuers:
+
+  - issuer_id:
+      ISSUER-CLM-001
+
+    name:
+      "Climate Training Institute"
+
+    category:
+      professional_body
+
+    domains:
+
+      - climate
+      - environmental_risk
+
+
+    trust_level:
+      high
+
+
+    verification_methods:
+
+      - api_confirmation
+      - signed_document
+      - registry_lookup
+
+
+    status:
+      approved

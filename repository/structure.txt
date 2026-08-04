@@ -1,0 +1,179 @@
+repository/
+│
+├── README.md
+├── ARCHITECTURE.md
+├── DESIGN.md
+├── API.md
+├── CHANGELOG.md
+├── VERSION
+├── manifest.yaml
+│
+├── source_repository/                         # External data source registry
+│   │
+│   ├── README.md
+│   ├── manifest.yaml
+│   ├── catalogs/
+│   ├── connectors/
+│   ├── registries/
+│   ├── metadata/
+│   ├── provenance/
+│   ├── licensing/
+│   ├── validation/
+│   ├── lifecycle/
+│   └── tests/
+│
+├── asset_repository/                          # Raw digital assets
+│   │
+│   ├── README.md
+│   ├── manifest.yaml
+│   ├── incoming/
+│   ├── raw/
+│   ├── quarantined/
+│   ├── validated/
+│   ├── processed/
+│   ├── archive/
+│   ├── metadata/
+│   ├── provenance/
+│   ├── indexing/
+│   ├── lifecycle/
+│   └── tests/
+│
+├── evidence_repository/                       # Validated evidence
+│   │
+│   ├── README.md
+│   ├── manifest.yaml
+│   ├── evidence/
+│   ├── confidence/
+│   ├── validation/
+│   ├── relationships/
+│   ├── metadata/
+│   ├── provenance/
+│   ├── indexing/
+│   ├── lifecycle/
+│   └── tests/
+│
+├── knowledge_repository/                      # Structured knowledge
+│   │
+│   ├── README.md
+│   ├── manifest.yaml
+│   ├── ontology/
+│   ├── entities/
+│   ├── relationships/
+│   ├── graph/
+│   ├── facts/
+│   ├── rules/
+│   ├── reasoning/
+│   ├── metadata/
+│   ├── provenance/
+│   ├── indexing/
+│   ├── lifecycle/
+│   └── tests/
+│
+├── semantic_repository/                       # Semantic retrieval layer
+│   │
+│   ├── README.md
+│   ├── manifest.yaml
+│   ├── embeddings/
+│   ├── collections/
+│   ├── indexes/
+│   ├── metadata/
+│   ├── providers/
+│   ├── snapshots/
+│   ├── lifecycle/
+│   └── tests/
+│
+├── context_repository/                        # Persistent context objects
+│   │
+│   ├── README.md
+│   ├── manifest.yaml
+│   ├── contexts/
+│   ├── snapshots/
+│   ├── timelines/
+│   ├── metadata/
+│   ├── provenance/
+│   ├── indexing/
+│   ├── lifecycle/
+│   └── tests/
+│
+├── model_repository/                          # AI/ML assets
+│   │
+│   ├── README.md
+│   ├── manifest.yaml
+│   ├── llm/
+│   ├── embeddings/
+│   ├── classifiers/
+│   ├── prediction/
+│   ├── prompts/
+│   ├── evaluations/
+│   ├── checkpoints/
+│   ├── metadata/
+│   ├── lifecycle/
+│   └── tests/
+│
+├── report_repository/                         # Generated reports
+│   │
+│   ├── README.md
+│   ├── manifest.yaml
+│   ├── reports/
+│   ├── templates/
+│   ├── versions/
+│   ├── metadata/
+│   ├── provenance/
+│   ├── archive/
+│   └── tests/
+│
+├── output_repository/                         # Published outputs
+│   │
+│   ├── README.md
+│   ├── manifest.yaml
+│   ├── documents/
+│   ├── dashboards/
+│   ├── visualizations/
+│   ├── exports/
+│   ├── api/
+│   ├── notifications/
+│   ├── metadata/
+│   ├── archive/
+│   └── tests/
+│
+├── providers/                                 # Storage implementations
+│   ├── filesystem/
+│   ├── sqlite/
+│   ├── postgres/
+│   ├── neo4j/
+│   ├── qdrant/
+│   ├── faiss/
+│   ├── chroma/
+│   ├── redis/
+│   ├── s3/
+│   └── azure_blob/
+│
+├── api/
+│   ├── repository_api.py
+│   ├── search_api.py
+│   ├── retrieval_api.py
+│   ├── indexing_api.py
+│   └── contracts.py
+│
+├── security/
+│   ├── access_control.py
+│   ├── encryption.py
+│   ├── integrity.py
+│   └── audit.py
+│
+├── versioning/
+│   ├── migrations/
+│   ├── snapshots/
+│   ├── versions.yaml
+│   └── changelog.md
+│
+└── tests/
+    ├── test_source_repository.py
+    ├── test_asset_repository.py
+    ├── test_evidence_repository.py
+    ├── test_knowledge_repository.py
+    ├── test_semantic_repository.py
+    ├── test_context_repository.py
+    ├── test_model_repository.py
+    ├── test_report_repository.py
+    └── test_output_repository.py

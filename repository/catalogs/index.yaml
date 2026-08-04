@@ -1,0 +1,122 @@
+version: 1.0.0
+
+id: source_catalog_index
+
+name: Source Repository Catalog Index
+
+description: >
+  Master index of catalog collections maintained by the
+  CAMEAL Source Repository. This index provides discovery,
+  navigation, and governance metadata for all catalog types.
+
+catalogs:
+
+  datasets:
+    name: Datasets
+    path: datasets/
+    description: >
+      Structured datasets available from registered sources.
+    profile: dataset_profile
+    enabled: true
+
+  documents:
+    name: Documents
+    path: documents/
+    description: >
+      Reports, policies, standards, manuals, publications,
+      and other textual information assets.
+    profile: document_profile
+    enabled: true
+
+  apis:
+    name: APIs
+    path: apis/
+    description: >
+      Machine-accessible services providing dynamic access
+      to data and information.
+    profile: api_profile
+    enabled: true
+
+  databases:
+    name: Databases
+    path: databases/
+    description: >
+      Persistent structured data repositories.
+    profile: database_profile
+    enabled: true
+
+  imagery:
+    name: Imagery
+    path: imagery/
+    description: >
+      Satellite imagery, aerial imagery, remote sensing,
+      and geospatial raster assets.
+    profile: imagery_profile
+    enabled: true
+
+  sensors:
+    name: Sensor Streams
+    path: sensors/
+    description: >
+      Real-time and periodic observational data streams.
+    profile: sensor_profile
+    enabled: true
+
+  surveys:
+    name: Surveys
+    path: surveys/
+    description: >
+      Household, agricultural, socioeconomic,
+      and field survey assets.
+    profile: survey_profile
+    enabled: true
+
+  models:
+    name: Models
+    path: models/
+    description: >
+      AI, statistical, simulation, and forecasting models.
+    profile: model_profile
+    enabled: true
+
+  indicators:
+    name: Indicators
+    path: indicators/
+    description: >
+      Performance indicators, SDG indicators,
+      monitoring metrics, and composite indices.
+    profile: indicator_profile
+    enabled: true
+
+  knowledge_artifacts:
+    name: Knowledge Artifacts
+    path: knowledge_artifacts/
+    description: >
+      Evidence objects, inferred knowledge,
+      reasoning outputs, and generated intelligence.
+    profile: knowledge_artifact_profile
+    enabled: true
+
+governance:
+
+  managed_by: source_repository
+
+  versioning: semantic
+
+  validation_required: true
+
+  provenance_required: true
+
+  registration_required: true
+
+defaults:
+
+  profile_validation: true
+
+  provenance_tracking: true
+
+  quality_assessment: true
+
+  security_classification: true
+
+  context_enrichment: true

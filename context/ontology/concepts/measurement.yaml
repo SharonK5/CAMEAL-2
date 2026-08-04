@@ -1,0 +1,180 @@
+concept: Measurement
+
+description: >
+  A quantified or qualified observation used to assess
+  the state, change, performance, condition, impact,
+  or compliance of an entity, process, event, or system.
+
+type: entity
+
+subtypes:
+
+  indicator:
+    description: >
+      A measurable variable used to track progress,
+      performance, or change.
+
+  metric:
+    description: >
+      A calculated measurement used for evaluation
+      or comparison.
+
+  observation:
+    description: >
+      A recorded value collected from a source,
+      sensor, survey, or assessment.
+
+  assessment:
+    description: >
+      A structured evaluation of quality, risk,
+      maturity, or compliance.
+
+  benchmark:
+    description: >
+      A reference value used for comparison.
+
+  target:
+    description: >
+      A desired future measurement state.
+
+  threshold:
+    description: >
+      A boundary value that triggers interpretation
+      or action.
+
+
+attributes:
+
+  required:
+
+    - id
+    - name
+    - measurement_type
+    - value
+    - unit
+    - timestamp
+
+
+  optional:
+
+    - description
+    - methodology
+    - source
+    - confidence_score
+    - quality_score
+    - aggregation_method
+    - baseline_value
+    - target_value
+    - threshold_value
+    - frequency
+    - owner
+    - validation_status
+
+
+relationships:
+
+  measures:
+
+    target:
+      - actor
+      - organization
+      - location
+      - environment
+      - process
+      - resource
+      - event
+      - policy
+
+
+  derived_from:
+
+    target:
+      - observation
+      - dataset
+      - evidence
+
+
+  compared_against:
+
+    target:
+      - benchmark
+      - baseline
+      - target
+
+
+  triggers:
+
+    target:
+      - alert
+      - intervention
+      - workflow
+
+
+  validated_by:
+
+    target:
+      - actor
+      - organization
+
+
+  aggregated_into:
+
+    target:
+      - metric
+      - indicator
+
+
+measurement_scales:
+
+  - nominal
+  - ordinal
+  - interval
+  - ratio
+
+
+data_types:
+
+  - integer
+  - decimal
+  - percentage
+  - categorical
+  - boolean
+  - geospatial
+  - temporal
+  - text
+
+
+quality_dimensions:
+
+  - accuracy
+  - completeness
+  - timeliness
+  - consistency
+  - provenance
+  - uncertainty
+
+
+validation_rules:
+
+  - measurement_requires_source
+
+  - measurement_requires_timestamp
+
+  - numeric_measurements_require_unit
+
+  - derived_measurements_require_lineage
+
+
+provenance:
+
+  required:
+
+    - source_id
+    - collection_method
+    - collector
+    - collection_time
+
+
+version:
+
+  current: "1.0.0"

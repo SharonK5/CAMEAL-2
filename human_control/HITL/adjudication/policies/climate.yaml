@@ -1,0 +1,63 @@
+version: "1.0.0"
+
+domain:
+
+  name:
+    climate
+
+
+  required_competencies:
+
+
+    drought_assessment:
+
+      level:
+        expert
+
+
+    climate_projection:
+
+      level:
+        advanced
+
+
+
+  reviewer_requirements:
+
+
+    minimum_reviewers:
+
+
+      high_risk:
+        2
+
+
+      critical:
+        3
+
+
+
+  mandatory_evidence:
+
+
+    - climate_model_output
+
+    - observational_data
+
+    - uncertainty_assessment
+
+
+
+  escalation:
+
+
+    conditions:
+
+
+      model_disagreement:
+
+        threshold:
+          0.30
+
+        action:
+          climate_panel_review

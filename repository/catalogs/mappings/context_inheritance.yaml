@@ -1,0 +1,48 @@
+version: 1.0.0
+
+id: context_inheritance_rules
+
+name: Context Inheritance Rules
+
+description: >
+  Defines how context propagates between related CAMEAL assets.
+
+inheritance_rules:
+
+  source_to_asset:
+    enabled: true
+    inherit:
+      - institutional
+      - provenance
+      - jurisdictional
+
+
+  dataset_to_indicator:
+    enabled: true
+    inherit:
+      - spatial
+      - temporal
+
+
+  document_to_policy:
+    enabled: true
+    inherit:
+      - jurisdictional
+      - institutional
+
+
+  model_to_output:
+    enabled: true
+    inherit:
+      - provenance
+      - operational
+      - temporal
+
+
+validation:
+
+  prevent_conflicts: true
+
+  require_provenance: true
+
+  require_context_version: true

@@ -1,0 +1,486 @@
+# =============================================================================
+# CAMEAL Human Escalation Parameter Registry
+# =============================================================================
+# Defines thresholds and conditions that require human intervention.
+#
+# Used by:
+# - Escalation Engine
+# - HITL Review Queue
+# - HOTL Monitoring
+# - Governance Controls
+# - Risk Management
+#
+# This file defines WHEN escalation occurs.
+# It does not define HOW escalation is executed.
+#
+# =============================================================================
+
+version: "1.0.0"
+
+
+metadata:
+
+  name: "CAMEAL Escalation Parameters"
+
+  owner: "CAMEAL Human Control Layer"
+
+  description: >
+    Defines human oversight triggers for evidence,
+    AI decisions, risks, conflicts, and governance events.
+
+
+# =============================================================================
+# Escalation Severity Levels
+# =============================================================================
+
+severity:
+
+
+  informational:
+
+    priority: 1
+
+    action:
+      "Log and monitor"
+
+
+
+  warning:
+
+    priority: 2
+
+    action:
+      "Notify supervisor"
+
+
+
+  high:
+
+    priority: 3
+
+    action:
+      "Human review required"
+
+
+
+  critical:
+
+    priority: 4
+
+    action:
+      "Immediate human intervention"
+
+
+
+# =============================================================================
+# Confidence-Based Escalation
+# =============================================================================
+
+confidence:
+
+
+  automatic_review:
+
+
+    enabled: true
+
+
+    triggers:
+
+
+      below_threshold:
+
+        value: 0.85
+
+        severity: high
+
+
+
+      very_low_confidence:
+
+        value: 0.50
+
+        severity: critical
+
+
+
+  exceptions:
+
+
+    trusted_source:
+
+      enabled: true
+
+      requires_audit: true
+
+
+
+# =============================================================================
+# Evidence Escalation
+# =============================================================================
+
+evidence:
+
+
+  quality:
+
+
+    review_required:
+
+      threshold: 0.75
+
+      severity: warning
+
+
+
+    rejection_threshold:
+
+      threshold: 0.50
+
+      severity: high
+
+
+
+  provenance:
+
+
+    missing_source:
+
+      enabled: true
+
+      severity: critical
+
+
+
+    incomplete_lineage:
+
+      enabled: true
+
+      severity: high
+
+
+
+# =============================================================================
+# Context Escalation
+# =============================================================================
+
+context:
+
+
+  completeness:
+
+
+    minimum_required:
+
+      score: 0.80
+
+
+
+    below_threshold:
+
+      action: "request_enrichment"
+
+      severity: warning
+
+
+
+  conflicts:
+
+
+    unresolved:
+
+      enabled: true
+
+      severity: high
+
+
+
+    contradictory_dimensions:
+
+      enabled: true
+
+      severity: critical
+
+
+
+# =============================================================================
+# AI Decision Escalation
+# =============================================================================
+
+ai:
+
+
+  generated_output:
+
+
+    low_grounding:
+
+
+      threshold: 0.80
+
+      severity: high
+
+
+
+    unsupported_claims:
+
+
+      maximum_ratio: 0.10
+
+      severity: critical
+
+
+
+    hallucination_risk:
+
+
+      maximum_allowed: 0.20
+
+      severity: critical
+
+
+
+  autonomous_actions:
+
+
+    restricted_domains:
+
+
+      - health
+
+      - finance
+
+      - governance
+
+      - public_services
+
+
+
+    require_approval:
+
+      enabled: true
+
+
+
+# =============================================================================
+# Risk Escalation
+# =============================================================================
+
+risk:
+
+
+  thresholds:
+
+
+    moderate:
+
+      minimum_score: 0.40
+
+      action:
+        "Monitor"
+
+
+
+    high:
+
+      minimum_score: 0.60
+
+      action:
+        "Human review"
+
+
+
+    critical:
+
+      minimum_score: 0.80
+
+      action:
+        "Immediate escalation"
+
+
+
+# =============================================================================
+# Model Operations Escalation
+# =============================================================================
+
+models:
+
+
+  drift:
+
+
+    warning:
+
+      threshold: 0.15
+
+      severity: warning
+
+
+
+    critical:
+
+      threshold: 0.30
+
+      severity: critical
+
+
+
+  performance:
+
+
+    degradation:
+
+      threshold: 0.20
+
+      severity: high
+
+
+
+  failed_validation:
+
+
+    enabled: true
+
+    severity: critical
+
+
+
+# =============================================================================
+# Security Escalation
+# =============================================================================
+
+security:
+
+
+  events:
+
+
+    unauthorized_access:
+
+      severity: critical
+
+
+
+    integrity_failure:
+
+      severity: critical
+
+
+
+    privacy_violation:
+
+      severity: critical
+
+
+
+    suspicious_activity:
+
+      severity: high
+
+
+
+# =============================================================================
+# Human Routing Rules
+# =============================================================================
+
+routing:
+
+
+  escalation_targets:
+
+
+    technical:
+
+      - system_owner
+      - ai_engineer
+
+
+
+    evidence:
+
+      - domain_expert
+      - evidence_reviewer
+
+
+
+    governance:
+
+      - governance_officer
+      - compliance_reviewer
+
+
+
+    security:
+
+      - security_officer
+
+
+
+    operational:
+
+      - program_manager
+
+
+
+# =============================================================================
+# Escalation Timing
+# =============================================================================
+
+response_time:
+
+
+  informational:
+
+    within: "7_days"
+
+
+
+  warning:
+
+    within: "72_hours"
+
+
+
+  high:
+
+    within: "24_hours"
+
+
+
+  critical:
+
+    within: "1_hour"
+
+
+
+# =============================================================================
+# Escalation Closure Requirements
+# =============================================================================
+
+closure:
+
+
+  mandatory_fields:
+
+
+    - reviewer_identity
+
+    - decision
+
+    - justification
+
+    - timestamp
+
+    - evidence_reference
+
+
+
+  audit_required:
+
+    enabled: true
+
+
+
+  learning_feedback:
+
+    enabled: true

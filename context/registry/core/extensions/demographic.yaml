@@ -1,0 +1,28 @@
+version: 1.0.0
+
+id: demographic
+
+name: Demographic Context
+
+description: >
+  Represents population characteristics relevant
+  to planning, monitoring, and decision-making.
+
+dimension: demographic
+
+attributes:
+
+  population_size:
+    type: integer
+
+
+  age_distribution:
+    type: object
+
+
+  gender_distribution:
+    type: object
+
+
+  population_groups:
+    type: list

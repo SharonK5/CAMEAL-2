@@ -1,0 +1,413 @@
+# =============================================================================
+# CAMEAL Climate Uncertainty Model
+# =============================================================================
+# Defines uncertainty representation, scoring, propagation, and communication
+# rules for climate evidence, projections, risks, and adaptation decisions.
+#
+# This model separates:
+#
+# Evidence Quality  -> How reliable is the information?
+# Confidence        -> How certain is the system about the interpretation?
+# Uncertainty       -> How variable or unknown is the future state?
+#
+# =============================================================================
+
+version: "1.0.0"
+
+metadata:
+
+  domain: climate
+
+  name: "Climate Uncertainty Model"
+
+  description: >
+    Framework for quantifying and managing uncertainty
+    in climate observations, projections, risks,
+    and adaptation decisions.
+
+
+# =============================================================================
+# Uncertainty Scale
+# =============================================================================
+
+uncertainty_scale:
+
+  range:
+
+    minimum: 0.0
+
+    maximum: 1.0
+
+
+  levels:
+
+
+    very_low:
+
+      range:
+        maximum: 0.20
+
+      interpretation:
+        "Strong evidence and low variability"
+
+      action:
+        "Automated decision support permitted"
+
+
+
+    low:
+
+      range:
+        maximum: 0.40
+
+      interpretation:
+        "Acceptable uncertainty"
+
+      action:
+        "Proceed with monitoring"
+
+
+
+    moderate:
+
+      range:
+        maximum: 0.60
+
+      interpretation:
+        "Meaningful uncertainty exists"
+
+      action:
+        "Scenario comparison required"
+
+
+
+    high:
+
+      range:
+        maximum: 0.80
+
+      interpretation:
+        "Significant uncertainty"
+
+      action:
+        "Human review required"
+
+
+
+    very_high:
+
+      range:
+        maximum: 1.00
+
+      interpretation:
+        "Insufficient predictability"
+
+      action:
+        "Do not make deterministic recommendations"
+
+
+# =============================================================================
+# Uncertainty Dimensions
+# =============================================================================
+
+dimensions:
+
+
+  observational_uncertainty:
+
+    weight: 0.20
+
+    sources:
+
+      - sensor_error
+      - measurement_gap
+      - sampling_bias
+      - missing_observations
+
+
+
+  model_uncertainty:
+
+    weight: 0.30
+
+    sources:
+
+      - model_structure
+      - parameter_variation
+      - model_agreement
+      - calibration_error
+
+
+
+  scenario_uncertainty:
+
+    weight: 0.20
+
+    sources:
+
+      - emissions_pathway
+      - socioeconomic_assumptions
+      - policy_changes
+
+
+
+  spatial_uncertainty:
+
+    weight: 0.15
+
+    sources:
+
+      - resolution_difference
+      - downscaling_method
+      - geographic_variability
+
+
+
+  temporal_uncertainty:
+
+    weight: 0.15
+
+    sources:
+
+      - forecast_horizon
+      - climate_variability
+      - trend_uncertainty
+
+
+
+# =============================================================================
+# Climate Projection Uncertainty
+# =============================================================================
+
+projections:
+
+
+  scenarios:
+
+    supported:
+
+      - SSP1-2.6
+      - SSP2-4.5
+      - SSP3-7.0
+      - SSP5-8.5
+
+
+
+  ensemble_analysis:
+
+
+    minimum_models:
+
+      value: 3
+
+
+    preferred_models:
+
+      value: 5
+
+
+
+  agreement_thresholds:
+
+
+    high_agreement:
+
+      minimum_model_agreement: 0.80
+
+
+    moderate_agreement:
+
+      minimum_model_agreement: 0.60
+
+
+    low_agreement:
+
+      maximum_model_agreement: 0.60
+
+
+# =============================================================================
+# Risk Assessment Uncertainty
+# =============================================================================
+
+risk:
+
+
+  uncertainty_components:
+
+
+    hazard:
+
+      weight: 0.40
+
+
+    exposure:
+
+      weight: 0.30
+
+
+    vulnerability:
+
+      weight: 0.30
+
+
+
+  decision_rules:
+
+
+    low_uncertainty:
+
+      maximum_score: 0.40
+
+      recommendation:
+        "Proceed with planned intervention"
+
+
+
+    medium_uncertainty:
+
+      maximum_score: 0.70
+
+      recommendation:
+        "Evaluate multiple adaptation options"
+
+
+
+    high_uncertainty:
+
+      maximum_score: 1.00
+
+      recommendation:
+        "Prioritize flexible and reversible actions"
+
+
+# =============================================================================
+# Uncertainty Propagation
+# =============================================================================
+
+propagation:
+
+
+  enabled: true
+
+
+  methods:
+
+
+    ensemble:
+
+      enabled: true
+
+
+    monte_carlo:
+
+      enabled: true
+
+
+    sensitivity_analysis:
+
+      enabled: true
+
+
+
+  propagation_targets:
+
+
+    - climate_indicators
+
+    - risk_scores
+
+    - adaptation_recommendations
+
+    - early_warning_signals
+
+
+# =============================================================================
+# Decision Intelligence Rules
+# =============================================================================
+
+decision_support:
+
+
+  deterministic_threshold:
+
+    maximum_uncertainty: 0.30
+
+
+
+  adaptive_strategy_threshold:
+
+    minimum_uncertainty: 0.30
+
+    maximum_uncertainty: 0.70
+
+
+
+  no_regret_strategy_threshold:
+
+    minimum_uncertainty: 0.70
+
+
+# =============================================================================
+# Human Oversight Triggers
+# =============================================================================
+
+human_review:
+
+
+  triggers:
+
+
+    uncertainty_above:
+
+      value: 0.70
+
+
+
+    conflicting_models:
+
+      enabled: true
+
+
+
+    insufficient_observations:
+
+      enabled: true
+
+
+
+    major_policy_decision:
+
+      enabled: true
+
+
+# =============================================================================
+# Reporting Requirements
+# =============================================================================
+
+reporting:
+
+
+  mandatory_fields:
+
+
+    - uncertainty_score
+
+    - uncertainty_sources
+
+    - confidence_interval
+
+    - assumptions
+
+    - limitations
+
+
+  visualization:
+
+
+    required:
+
+      - uncertainty_range
+
+      - scenario_comparison
+
+      - confidence_band

@@ -1,0 +1,35 @@
+relationship:
+  id: governs
+
+  description: >
+    Represents formal authority, regulatory mandate,
+    or administrative responsibility.
+
+  inverse: governed_by
+
+  domain:
+    - institution
+    - authority_body
+
+  range:
+    - jurisdiction
+    - policy_area
+    - operational_domain
+
+  cardinality:
+    type: many_to_many
+
+  properties:
+    transitive: false
+    symmetric: false
+
+  constraints:
+    requires:
+      - mandate
+      - authority_level
+
+  inference:
+    - rule: >
+        Institution governing a jurisdiction
+        inherits responsibility for activities
+        within that jurisdiction.

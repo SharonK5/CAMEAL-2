@@ -1,0 +1,73 @@
+dimension: spatial
+
+version: "1.0"
+
+description: >
+  Defines geographic and physical location context.
+  Enables spatial reasoning, aggregation, and localization
+  of evidence.
+
+entity_types:
+
+  country:
+    level: 0
+
+  region:
+    level: 1
+
+  county:
+    level: 2
+
+  sub_county:
+    level: 3
+
+  ward:
+    level: 4
+
+  village:
+    level: 5
+
+  ecosystem:
+    level: environmental
+
+  watershed:
+    level: environmental
+
+
+attributes:
+
+  required:
+    - id
+    - name
+    - type
+
+  optional:
+    - latitude
+    - longitude
+    - geometry
+    - boundary
+    - administrative_code
+
+
+relationships:
+
+  contains:
+    parent_to_child: true
+
+  adjacent_to:
+    symmetric: true
+
+  overlaps:
+    symmetric: true
+
+
+validation:
+
+  hierarchy_required: true
+
+  coordinate_validation: true
+
+
+inference:
+
+  - rule: child_location_inherits_parent

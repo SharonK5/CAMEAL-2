@@ -1,0 +1,45 @@
+version: "1.0.0"
+
+name: "CAMEAL Context Ontology"
+
+status: "stable"
+
+release_date: "2026-07-29"
+
+description: >
+  Initial stable release of the CAMEAL Context Ontology defining the
+  six core context dimensions, canonical concepts, relationships,
+  validation constraints, and semantic mappings.
+
+dimensions:
+  - spatial
+  - temporal
+  - jurisdictional
+  - institutional
+  - operational
+  - environmental
+
+components:
+  concepts: 8
+  relationships: 12
+  vocabularies: 6
+  mappings: 4
+  constraints: 5
+
+compatibility:
+  minimum_engine: "1.0.0"
+  maximum_engine: "1.x"
+
+dependencies:
+  - context/registry
+  - context/validators
+
+checksum: ""
+
+approved_by: "CAMEAL Governance Board"
+
+approval_date: "2026-07-29"
+
+signature: ""
+
+deprecated: false

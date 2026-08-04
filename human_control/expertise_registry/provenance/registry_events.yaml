@@ -1,0 +1,51 @@
+version: 1.0
+
+registry_events:
+
+
+  - event_id:
+      EVT-00001
+
+
+    event_type:
+      EXPERT_REGISTERED
+
+
+    entity:
+
+      type:
+        expert
+
+      id:
+        EXP-CLM-001
+
+
+    change:
+
+      field:
+        status
+
+      previous:
+        null
+
+      new:
+        active
+
+
+    actor:
+
+      id:
+        USER-ADMIN-001
+
+      role:
+        registry_manager
+
+
+    reason:
+
+      "New climate specialist approved"
+
+
+    timestamp:
+
+      2026-07-29T10:15:00Z

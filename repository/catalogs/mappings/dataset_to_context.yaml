@@ -1,0 +1,62 @@
+version: 1.0.0
+
+id: dataset_context_mapping
+
+name: Dataset Context Mapping Rules
+
+asset_type: dataset
+
+description: >
+  Context enrichment rules specific to datasets.
+
+required_context:
+
+  spatial:
+    required: true
+    fields:
+      - coordinate_reference_system
+      - geographic_scope
+
+
+  temporal:
+    required: true
+    fields:
+      - observation_period
+      - update_frequency
+
+
+  jurisdictional:
+    required: false
+    fields:
+      - country
+      - administrative_level
+
+
+  institutional:
+    required: true
+    fields:
+      - publisher
+      - custodian
+
+
+  operational:
+    required: true
+    fields:
+      - format
+      - access_method
+
+
+optional_context:
+
+  environmental:
+    applicable_domains:
+      - climate
+      - agriculture
+      - biodiversity
+
+
+  socioeconomic:
+    applicable_domains:
+      - health
+      - livelihoods
+      - development

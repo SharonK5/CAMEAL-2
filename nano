@@ -1,0 +1,80 @@
+adapters/
+│
+└── tests/
+    │
+    ├── README.md
+    ├── conftest.py
+    │
+    ├── unit/
+    │   │
+    │   ├── asset_adapter/
+    │   │   ├── test_connection.py
+    │   │   ├── test_retrieval.py
+    │   │   ├── test_metadata.py
+    │   │   ├── test_lifecycle.py
+    │   │   ├── test_context_mapping.py
+    │   │   └── test_validation.py
+    │   │
+    │   ├── knowledge_adapter/
+    │   │   ├── test_connection.py
+    │   │   ├── test_retrieval.py
+    │   │   ├── test_entities.py
+    │   │   ├── test_relationships.py
+    │   │   └── test_validation.py
+    │   │
+    │   ├── catalog_adapter/
+    │   │   ├── test_connection.py
+    │   │   ├── test_discovery.py
+    │   │   ├── test_catalog_mapping.py
+    │   │   ├── test_metadata.py
+    │   │   └── test_validation.py
+    │   │
+    │   ├── source_adapter/
+    │   │   ├── test_connection.py
+    │   │   ├── test_source_lookup.py
+    │   │   ├── test_provenance.py
+    │   │   ├── test_classification.py
+    │   │   ├── test_licensing.py
+    │   │   └── test_validation.py
+    │   │
+    │   ├── query_adapter/
+    │   │   ├── test_query_parsing.py
+    │   │   ├── test_intent_mapping.py
+    │   │   ├── test_context_extraction.py
+    │   │   └── test_validation.py
+    │   │
+    │   ├── context_adapter/
+    │   │   ├── test_transformation.py
+    │   │   ├── test_normalization.py
+    │   │   └── test_validation.py
+    │   │
+    │   ├── registry_adapter/
+    │   │   ├── test_registry_loading.py
+    │   │   ├── test_dimension_resolution.py
+    │   │   ├── test_rules.py
+    │   │   └── test_validation.py
+    │   │
+    │   └── ontology_adapter/
+    │       ├── test_entity_resolution.py
+    │       ├── test_concept_mapping.py
+    │       ├── test_relationships.py
+    │       ├── test_taxonomy.py
+    │       └── test_semantic_mapping.py
+    │
+    ├── integration/
+    │   │
+    │   ├── test_adapter_repository_flow.py
+    │   ├── test_context_resolution_pipeline.py
+    │   ├── test_source_to_context.py
+    │   ├── test_query_to_context.py
+    │   └── test_end_to_end.py
+    │
+    └── fixtures/
+        │
+        ├── assets/
+        ├── knowledge/
+        ├── catalogs/
+        ├── sources/
+        ├── ontology/
+        ├── queries/
+        └── contexts/

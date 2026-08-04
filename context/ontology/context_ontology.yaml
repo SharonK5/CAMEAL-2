@@ -1,0 +1,251 @@
+# =============================================================================
+# CAMEAL Context Ontology
+# =============================================================================
+# Purpose:
+# Defines the semantic foundation for contextual intelligence within CAMEAL.
+# Every evidence object, knowledge object, workflow, and decision MUST resolve
+# context through this ontology.
+#
+# Version: 1.0.0
+# =============================================================================
+
+ontology:
+  id: cameal.context.ontology
+  name: CAMEAL Context Ontology
+  version: 1.0.0
+  status: stable
+  description: >
+    Semantic ontology defining contextual dimensions, concepts,
+    relationships, validation constraints, and inference rules used
+    throughout the CAMEAL platform.
+
+  owner: CAMEAL Architecture
+  namespace: cameal.context
+  language: en
+
+# =============================================================================
+# Context Dimensions
+# =============================================================================
+
+dimensions:
+
+  spatial:
+    description: Geographic and spatial context.
+    source: dimensions/spatial.yaml
+    required: true
+
+  temporal:
+    description: Time and chronology.
+    source: dimensions/temporal.yaml
+    required: true
+
+  jurisdictional:
+    description: Legal and administrative authority.
+    source: dimensions/jurisdictional.yaml
+    required: true
+
+  institutional:
+    description: Organizations and governance structures.
+    source: dimensions/institutional.yaml
+    required: true
+
+  operational:
+    description: Operational processes and implementation context.
+    source: dimensions/operational.yaml
+    required: true
+
+  environmental:
+    description: Environmental and ecological context.
+    source: dimensions/environmental.yaml
+    required: false
+
+# =============================================================================
+# Core Concepts
+# =============================================================================
+
+concepts:
+
+  source: concepts/
+
+  entities:
+
+    - Actor
+    - Organization
+    - Institution
+    - Location
+    - Jurisdiction
+    - Event
+    - Process
+    - Activity
+    - Resource
+    - Policy
+    - Asset
+    - Environment
+
+# =============================================================================
+# Relationship Definitions
+# =============================================================================
+
+relationships:
+
+  source: relationships/
+
+  supported:
+
+    - contains
+    - governed_by
+    - governs
+    - operates_in
+    - located_in
+    - reports_to
+    - responsible_for
+    - depends_on
+    - influences
+    - overlaps
+    - derived_from
+    - inherited_from
+    - associated_with
+
+# =============================================================================
+# Validation Rules
+# =============================================================================
+
+validation:
+
+  mandatory_dimensions:
+
+    - spatial
+    - temporal
+    - jurisdictional
+    - institutional
+    - operational
+
+  optional_dimensions:
+
+    - environmental
+
+  allow_unknown_values: false
+
+  require_dimension_validation: true
+
+  enforce_controlled_vocabularies: true
+
+  enforce_relationship_validation: true
+
+# =============================================================================
+# Inference
+# =============================================================================
+
+inference:
+
+  enabled: true
+
+  infer_parent_locations: true
+
+  infer_jurisdiction: true
+
+  infer_institutions: true
+
+  infer_operational_context: true
+
+  infer_environmental_context: true
+
+# =============================================================================
+# Conflict Resolution
+# =============================================================================
+
+conflict_resolution:
+
+  enabled: true
+
+  precedence:
+
+    - authoritative_source
+    - official_registry
+    - validated_evidence
+    - inferred_context
+    - user_supplied
+
+# =============================================================================
+# Controlled Vocabulary
+# =============================================================================
+
+vocabulary:
+
+  source: vocabularies/
+
+  enforce: true
+
+# =============================================================================
+# External Mappings
+# =============================================================================
+
+mappings:
+
+  source: mappings/
+
+  supported:
+
+    - ISO_3166
+    - ISO_8601
+    - WGS84
+    - INSPIRE
+    - SDMX
+    - Dublin_Core
+    - Schema.org
+
+# =============================================================================
+# Constraints
+# =============================================================================
+
+constraints:
+
+  source: constraints/
+
+  validation_rules: validation_rules.yaml
+
+  inference_rules: inference_rules.yaml
+
+  conflict_rules: conflict_resolution.yaml
+
+# =============================================================================
+# Provenance
+# =============================================================================
+
+provenance:
+
+  track_changes: true
+
+  version_control: true
+
+  record_source: true
+
+  record_timestamp: true
+
+# =============================================================================
+# Version History
+# =============================================================================
+
+versions:
+
+  current: 1.0.0
+
+  location: versions/
+
+# =============================================================================
+# Future Extensions
+# =============================================================================
+
+extensions:
+
+  enabled: true
+
+  allow_custom_dimensions: false
+
+  allow_custom_relationships: true
+
+  allow_domain_extensions: true
+
+# =============================================================================
+# End of Ontology
+# =============================================================================

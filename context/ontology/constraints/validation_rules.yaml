@@ -1,0 +1,67 @@
+version: "1.0.0"
+
+validation_rules:
+
+
+  spatial:
+
+    - rule_id: SPATIAL_001
+
+      description:
+        Location must exist in spatial ontology.
+
+      condition:
+        entity_exists: true
+
+      failure:
+        severity: HIGH
+        action: REJECT
+
+
+    - rule_id: SPATIAL_002
+
+      description:
+        Administrative hierarchy must be valid.
+
+      condition:
+        hierarchy:
+          country:
+            contains:
+              - county
+              - region
+
+      failure:
+        severity: MEDIUM
+        action: FLAG
+
+
+
+  temporal:
+
+    - rule_id: TEMPORAL_001
+
+      description:
+        Event date cannot occur in the future.
+
+      condition:
+        date <= current_date
+
+      failure:
+        severity: HIGH
+        action: REJECT
+
+
+
+  institutional:
+
+    - rule_id: INST_001
+
+      description:
+        Institution must have recognized authority.
+
+      condition:
+        institution.authority != null
+
+      failure:
+        severity: HIGH
+        action: REVIEW

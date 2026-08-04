@@ -1,0 +1,59 @@
+version: "1.0.0"
+
+
+emergency_policy:
+
+
+  activation:
+
+
+    conditions:
+
+
+      - disaster_declared
+
+      - public_health_emergency
+
+      - critical_system_failure
+
+
+
+  expedited_review:
+
+
+    enabled:
+      true
+
+
+
+    minimum_reviewers:
+
+
+      critical:
+        1
+
+
+
+  mandatory_controls:
+
+
+    evidence_logging:
+      true
+
+
+    rationale_capture:
+      true
+
+
+    post_event_review:
+      mandatory
+
+
+
+  retrospective_audit:
+
+
+    deadline:
+
+      days:
+        30

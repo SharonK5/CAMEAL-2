@@ -1,0 +1,167 @@
+# =============================================================================
+# CAMEAL Security Ownership Model
+# Defines accountability, stewardship, and decision authority.
+# =============================================================================
+
+version: "1.0.0"
+
+metadata:
+  name: "CAMEAL Security Ownership Registry"
+  domain: "security"
+
+
+ownership_model:
+
+  principle:
+    description: >
+      Every security asset, service, decision, and control must have
+      an accountable owner.
+
+
+roles:
+
+
+  security_governance_council:
+
+    type: governance
+
+    responsibilities:
+
+      - approve_security_strategy
+      - approve_security_architecture
+      - review_security_risk
+      - approve_exceptions
+      - oversee_security_compliance
+
+
+
+  chief_security_owner:
+
+    type: executive
+
+    responsibilities:
+
+      - security_direction
+      - risk_acceptance
+      - security_budget
+      - incident_authorization
+
+
+
+  security_architect:
+
+    type: technical
+
+    responsibilities:
+
+      - security_design
+      - threat_modeling
+      - architecture_review
+      - control_alignment
+
+
+
+  security_operations:
+
+    type: operational
+
+    responsibilities:
+
+      - monitoring
+      - incident_response
+      - vulnerability_management
+      - security_configuration
+
+
+
+  service_owner:
+
+    type: accountable_owner
+
+    responsibilities:
+
+      - maintain_security_services
+      - approve_changes
+      - ensure availability
+
+
+
+  data_owner:
+
+    type: accountable_owner
+
+    responsibilities:
+
+      - data_classification
+      - access_approval
+      - retention_decisions
+
+
+
+  ai_system_owner:
+
+    type: accountable_owner
+
+    responsibilities:
+
+      - model_approval
+      - model_monitoring
+      - AI risk management
+
+
+
+  human_reviewer:
+
+    type: oversight
+
+    responsibilities:
+
+      - review_high_risk_decisions
+      - approve_exceptions
+      - adjudicate_escalations
+
+
+
+asset_ownership:
+
+
+  identity_system:
+
+    owner: security_operations
+    steward: identity_service
+
+
+  authentication_service:
+
+    owner: service_owner
+    steward: authentication_service
+
+
+  authorization_service:
+
+    owner: service_owner
+    steward: authorization_service
+
+
+  audit_system:
+
+    owner: security_operations
+    steward: audit_service
+
+
+  AI_models:
+
+    owner: ai_system_owner
+    steward: ai_security_service
+
+
+accountability_rules:
+
+  - id: OWN-001
+    rule: "No unmanaged security asset may exist"
+
+  - id: OWN-002
+    rule: "Every security decision must have an accountable actor"
+
+  - id: OWN-003
+    rule: "Critical actions require human accountability"

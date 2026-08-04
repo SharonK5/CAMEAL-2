@@ -1,0 +1,538 @@
+# =============================================================================
+# CAMEAL Risk Parameter Registry
+# =============================================================================
+# Defines risk scoring, classification, tolerance levels, and response
+# thresholds used across CAMEAL domains.
+#
+# Consumed by:
+# - Risk Engine
+# - Decision Intelligence Layer
+# - Early Warning Systems
+# - Adaptation Engine
+# - Governance Layer
+#
+# Risk is calculated separately from confidence and quality.
+#
+# =============================================================================
+
+version: "1.0.0"
+
+
+metadata:
+
+  name: "CAMEAL Risk Parameters"
+
+  owner: "CAMEAL Governance Layer"
+
+  description: >
+    Defines standardized risk assessment parameters for
+    evidence-based decision support.
+
+
+# =============================================================================
+# Risk Score Model
+# =============================================================================
+
+risk_score:
+
+
+  range:
+
+    minimum: 0.0
+
+    maximum: 1.0
+
+
+
+  calculation:
+
+    formula: >
+      Risk = Probability × Impact × Exposure
+
+
+
+  dimensions:
+
+
+    probability:
+
+      weight: 0.35
+
+      description:
+        "Likelihood of an adverse event occurring"
+
+
+
+    impact:
+
+      weight: 0.35
+
+      description:
+        "Magnitude of consequences"
+
+
+
+    exposure:
+
+      weight: 0.30
+
+      description:
+        "Assets, populations, systems, or ecosystems affected"
+
+
+
+# =============================================================================
+# Risk Severity Classification
+# =============================================================================
+
+severity:
+
+
+  very_low:
+
+    minimum: 0.00
+
+    maximum: 0.20
+
+    action:
+      "Monitor"
+
+
+
+  low:
+
+    minimum: 0.20
+
+    maximum: 0.40
+
+    action:
+      "Routine management"
+
+
+
+  moderate:
+
+    minimum: 0.40
+
+    maximum: 0.60
+
+    action:
+      "Prepare mitigation measures"
+
+
+
+  high:
+
+    minimum: 0.60
+
+    maximum: 0.80
+
+    action:
+      "Prioritized intervention"
+
+
+
+  critical:
+
+    minimum: 0.80
+
+    maximum: 1.00
+
+    action:
+      "Immediate escalation"
+
+
+
+# =============================================================================
+# Risk Appetite
+# =============================================================================
+
+risk_appetite:
+
+
+  default:
+
+    acceptable_risk:
+
+      maximum_score: 0.40
+
+
+
+    review_required:
+
+      minimum_score: 0.40
+
+
+
+    unacceptable:
+
+      minimum_score: 0.80
+
+
+
+# =============================================================================
+# Risk Categories
+# =============================================================================
+
+categories:
+
+
+  operational:
+
+    dimensions:
+
+      - process_failure
+      - resource_constraint
+      - implementation_delay
+
+
+
+  technical:
+
+    dimensions:
+
+      - system_failure
+      - model_failure
+      - cybersecurity_event
+
+
+
+  data:
+
+    dimensions:
+
+      - data_quality
+      - data_loss
+      - privacy_breach
+
+
+
+  governance:
+
+    dimensions:
+
+      - compliance_failure
+      - accountability_gap
+      - policy_conflict
+
+
+
+  environmental:
+
+    dimensions:
+
+      - climate_hazard
+      - ecosystem_change
+      - resource_depletion
+
+
+
+  social:
+
+    dimensions:
+
+      - inequality
+      - exclusion
+      - community_impact
+
+
+
+# =============================================================================
+# Climate Risk Parameters
+# =============================================================================
+
+climate:
+
+
+  hazard:
+
+
+    weight: 0.40
+
+
+    factors:
+
+      - drought
+      - flood
+      - heatwave
+      - rainfall_variability
+      - ecosystem_stress
+
+
+
+  exposure:
+
+
+    weight: 0.30
+
+
+    factors:
+
+      - population
+      - infrastructure
+      - agriculture
+      - biodiversity
+
+
+
+  vulnerability:
+
+
+    weight: 0.30
+
+
+    factors:
+
+      - adaptive_capacity
+      - socioeconomic_conditions
+      - institutional_capacity
+
+
+
+  thresholds:
+
+
+    watch:
+
+      minimum_score: 0.40
+
+
+
+    warning:
+
+      minimum_score: 0.60
+
+
+
+    emergency:
+
+      minimum_score: 0.80
+
+
+
+# =============================================================================
+# AI System Risk
+# =============================================================================
+
+ai:
+
+
+  model_risk:
+
+
+    factors:
+
+
+      hallucination:
+
+        maximum_allowed: 0.10
+
+
+
+      drift:
+
+        maximum_allowed: 0.20
+
+
+
+      bias:
+
+        maximum_allowed: 0.15
+
+
+
+      explainability_gap:
+
+        maximum_allowed: 0.20
+
+
+
+  deployment:
+
+
+    high_risk_domains:
+
+      - health
+      - finance
+      - governance
+      - public_services
+
+
+
+    mandatory_review:
+
+      enabled: true
+
+
+
+# =============================================================================
+# Evidence Risk
+# =============================================================================
+
+evidence:
+
+
+  uncertainty:
+
+
+    acceptable:
+
+      maximum: 0.40
+
+
+
+    review_required:
+
+      minimum: 0.40
+
+
+
+    reject_threshold:
+
+      minimum: 0.80
+
+
+
+  conflict:
+
+
+    low:
+
+      maximum_conflict_score: 0.30
+
+
+
+    moderate:
+
+      maximum_conflict_score: 0.60
+
+
+
+    high:
+
+      minimum_conflict_score: 0.60
+
+
+
+# =============================================================================
+# Risk Response
+# =============================================================================
+
+response:
+
+
+  strategies:
+
+
+    accept:
+
+      maximum_risk: 0.40
+
+
+
+    mitigate:
+
+      minimum_risk: 0.40
+
+      maximum_risk: 0.70
+
+
+
+    transfer:
+
+      minimum_risk: 0.60
+
+
+
+    avoid:
+
+      minimum_risk: 0.80
+
+
+
+# =============================================================================
+# Escalation Triggers
+# =============================================================================
+
+escalation:
+
+
+  automatic:
+
+
+    risk_score:
+
+      threshold: 0.80
+
+
+
+    cascading_failure:
+
+      enabled: true
+
+
+
+    critical_domain:
+
+      enabled: true
+
+
+
+  human_review:
+
+
+    risk_score:
+
+      threshold: 0.60
+
+
+
+    conflicting_assessments:
+
+      enabled: true
+
+
+
+# =============================================================================
+# Monitoring
+# =============================================================================
+
+monitoring:
+
+
+  reassessment:
+
+
+    low_risk:
+
+      interval: "90_days"
+
+
+
+    moderate_risk:
+
+      interval: "30_days"
+
+
+
+    high_risk:
+
+      interval: "7_days"
+
+
+
+    critical_risk:
+
+      interval: "continuous"
+
+
+
+  trend_detection:
+
+
+    enabled: true
+
+
+    deterioration_threshold:
+
+      value: 0.15

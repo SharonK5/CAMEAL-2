@@ -1,0 +1,51 @@
+version: 1.0.0
+
+conflict_rules:
+
+
+  financial_interest:
+
+    description:
+      "Expert has financial relationship with affected entity"
+
+    severity:
+      critical
+
+    action:
+      block_assignment
+
+
+  employment_relationship:
+
+    description:
+      "Expert works for an interested institution"
+
+    severity:
+      high
+
+    action:
+      require_independent_reviewer
+
+
+  previous_involvement:
+
+    description:
+      "Expert participated in creating the evidence being reviewed"
+
+    severity:
+      medium
+
+    action:
+      disclose_and_review
+
+
+  authority_conflict:
+
+    description:
+      "Expert lacks authority for the decision"
+
+    severity:
+      critical
+
+    action:
+      reject_assignment

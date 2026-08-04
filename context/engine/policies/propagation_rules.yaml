@@ -1,0 +1,433 @@
+# =============================================================================
+# CAMEAL Context Propagation Rules
+# =============================================================================
+#
+# Defines controlled semantic propagation of context between related objects.
+#
+# Principles:
+# - Context is inherited only through approved relationships.
+# - Every propagated value requires provenance.
+# - High-impact context changes require validation or HITL review.
+# - Propagation never overwrites authoritative context without approval.
+#
+# =============================================================================
+
+version: 1.0.0
+
+metadata:
+
+  id: context_propagation_rules
+
+  name: CAMEAL Context Propagation Rules
+
+  description: >
+    Defines rules governing how context information propagates across
+    assets, knowledge objects, evidence objects, queries, and intelligence
+    artifacts.
+
+  owner: CAMEAL Context Governance
+
+  status: active
+
+
+# =============================================================================
+# Global Propagation Policy
+# =============================================================================
+
+policy:
+
+  enabled: true
+
+  default_mode: controlled
+
+  require_provenance: true
+
+  require_confidence_score: true
+
+  preserve_source_context: true
+
+
+  overwrite_policy:
+
+    allow_overwrite:
+      - missing_value
+      - lower_confidence_value
+
+    prohibit_overwrite:
+
+      - authoritative_registry
+      - verified_government_source
+      - approved_human_review
+
+
+# =============================================================================
+# Propagation Confidence Thresholds
+# =============================================================================
+
+confidence:
+
+  automatic:
+
+    threshold: 0.85
+
+
+  review_required:
+
+    minimum: 0.50
+    maximum: 0.84
+
+
+  rejected:
+
+    below: 0.50
+
+
+
+# =============================================================================
+# Relationship Rules
+# =============================================================================
+
+relationships:
+
+
+  derived_from:
+
+    description: >
+      Object created from another object.
+
+    allowed_dimensions:
+
+      - spatial
+      - temporal
+      - institutional
+      - operational
+
+    propagation_mode:
+      inheritance
+
+
+  generated_from:
+
+    description: >
+      Artifact generated from a source artifact.
+
+    allowed_dimensions:
+
+      - spatial
+      - temporal
+      - jurisdictional
+      - institutional
+
+    propagation_mode:
+      inheritance
+
+
+  belongs_to:
+
+    description: >
+      Object belongs to a larger entity or classification.
+
+    allowed_dimensions:
+
+      - spatial
+      - institutional
+      - jurisdictional
+
+
+    propagation_mode:
+      inheritance
+
+
+
+  governed_by:
+
+    description: >
+      Object operates under a governing authority.
+
+    allowed_dimensions:
+
+      - jurisdictional
+      - legal
+      - institutional
+
+
+    propagation_mode:
+      inheritance
+
+    validation_required: true
+
+
+
+  references:
+
+    description: >
+      Object references another object.
+
+    allowed_dimensions:
+
+      - temporal
+      - spatial
+      - domain
+
+
+    propagation_mode:
+
+      limited
+
+
+
+  version_of:
+
+    description: >
+      Object is a newer version of another object.
+
+    allowed_dimensions:
+
+      - temporal
+      - operational
+
+
+    propagation_mode:
+
+      synchronize
+
+
+
+# =============================================================================
+# Dimension-Specific Rules
+# =============================================================================
+
+dimensions:
+
+
+  spatial:
+
+    propagation:
+
+      enabled: true
+
+      default_action: inherit
+
+
+      validation:
+
+        require_geographic_match: true
+
+
+      confidence_required: 0.85
+
+
+
+  temporal:
+
+    propagation:
+
+      enabled: true
+
+      default_action: inherit
+
+
+      validation:
+
+        prevent_future_conflict: true
+
+
+
+  jurisdictional:
+
+    propagation:
+
+      enabled: true
+
+
+      restrictions:
+
+        - cannot_change_authority
+        - requires_validation
+
+
+      human_review:
+
+        required: true
+
+
+
+  institutional:
+
+    propagation:
+
+      enabled: true
+
+
+      validation:
+
+        require_entity_resolution: true
+
+
+
+  operational:
+
+    propagation:
+
+      enabled: true
+
+
+      restrictions:
+
+        - preserve_workflow_state
+        - preserve_access_rules
+
+
+
+# =============================================================================
+# Extension Dimension Rules
+# =============================================================================
+
+extensions:
+
+
+  environmental:
+
+    enabled: true
+
+    propagation_allowed:
+
+      relationships:
+
+        - derived_from
+        - generated_from
+
+
+    confidence_required: 0.80
+
+
+
+  socioeconomic:
+
+    enabled: true
+
+    propagation_allowed:
+
+      relationships:
+
+        - derived_from
+
+
+    human_review:
+
+      required: true
+
+
+
+  technological:
+
+    enabled: true
+
+    propagation_allowed:
+
+      relationships:
+
+        - generated_from
+        - version_of
+
+
+
+  security:
+
+    enabled: true
+
+    propagation_allowed:
+
+      relationships:
+
+        - governed_by
+
+
+    restrictions:
+
+      - never_reduce_classification
+      - preserve_security_labels
+
+
+    human_review:
+
+      required: true
+
+
+
+# =============================================================================
+# Conflict Handling
+# =============================================================================
+
+conflict_resolution:
+
+
+  strategy:
+
+    priority_order:
+
+      - authoritative_registry
+      - validated_source
+      - institutional_source
+      - derived_context
+      - inferred_context
+
+
+  actions:
+
+    equal_confidence:
+
+      action: escalate
+
+
+    lower_confidence:
+
+      action: preserve_existing
+
+
+
+# =============================================================================
+# HITL / HOTL Controls
+# =============================================================================
+
+human_control:
+
+
+  HITL:
+
+    required_for:
+
+      - jurisdictional_changes
+      - security_context_changes
+      - institutional_owner_changes
+      - conflicting_context
+
+
+  HOTL:
+
+    required_for:
+
+      - automatic propagation_monitoring
+      - confidence_threshold_review
+      - rule_updates
+
+
+
+# =============================================================================
+# Audit Requirements
+# =============================================================================
+
+audit:
+
+
+  record:
+
+    - source_object
+    - target_object
+    - propagated_dimension
+    - previous_value
+    - new_value
+    - rule_applied
+    - confidence_score
+    - reviewer
+    - timestamp

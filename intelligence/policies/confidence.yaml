@@ -1,0 +1,55 @@
+version: "1.0"
+
+confidence:
+
+  thresholds:
+
+    intent_detection:
+      minimum: 0.75
+      high_confidence: 0.90
+
+    entity_extraction:
+      minimum: 0.80
+
+    domain_detection:
+      minimum: 0.75
+
+    query_routing:
+      minimum: 0.85
+
+    execution_planning:
+      minimum: 0.90
+
+
+  actions:
+
+    high_confidence:
+      action: proceed
+
+    medium_confidence:
+      action: enrich_context
+
+    low_confidence:
+      action: request_clarification
+
+
+  aggregation:
+
+    method: weighted_average
+
+    factors:
+
+      intent:
+        weight: 0.30
+
+      entities:
+        weight: 0.20
+
+      domain:
+        weight: 0.20
+
+      context:
+        weight: 0.20
+
+      history:
+        weight: 0.10

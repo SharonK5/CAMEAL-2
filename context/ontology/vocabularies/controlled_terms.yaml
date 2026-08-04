@@ -1,0 +1,53 @@
+version: 1.0.0
+
+vocabulary: controlled_terms
+
+description: >
+  Canonical terms approved for CAMEAL context interpretation.
+
+terms:
+
+  county:
+    canonical: County
+    category: jurisdiction
+    definition: >
+      A second-level administrative unit within a national governance structure.
+
+    allowed_variants:
+      - county
+      - counties
+      - administrative county
+
+    prohibited_variants:
+      - district
+
+    attributes:
+      - name
+      - code
+      - country
+
+
+  smallholder_farmer:
+    canonical: Smallholder Farmer
+    category: actor
+
+    allowed_variants:
+      - small scale farmer
+      - small-scale farmer
+      - SHF
+
+    definition: >
+      Individual or household engaged in agricultural production
+      on limited land holdings.
+
+
+  climate_risk:
+    canonical: Climate Risk
+
+    allowed_variants:
+      - climate hazard risk
+      - climate vulnerability
+
+    category:
+      - environmental
+      - risk

@@ -1,0 +1,64 @@
+version: 1.0.0
+
+id: context_precedence_rules
+
+name: Context Source Precedence Rules
+
+description: >
+  Defines authority hierarchy when resolving
+  competing context values.
+
+default_precedence:
+
+  - constitutional_registry
+  - official_government_source
+  - international_authoritative_source
+  - institutional_source
+  - validated_dataset
+  - community_source
+  - user_input
+  - inferred_context
+
+
+dimension_precedence:
+
+
+  spatial:
+
+    sources:
+
+      - official_boundary_registry
+      - government_database
+      - institutional_dataset
+      - inferred_location
+
+
+  jurisdictional:
+
+    sources:
+
+      - legislation
+      - regulation
+      - government_authority
+      - institutional_policy
+
+
+  temporal:
+
+    sources:
+
+      - timestamp_metadata
+      - dataset_metadata
+      - document_content
+      - inference
+
+
+conflict_action:
+
+  equal_priority:
+
+    action: escalate
+
+    require:
+      - human_review
+      - provenance_check

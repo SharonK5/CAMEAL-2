@@ -1,0 +1,30 @@
+relationship:
+  id: operates_in
+
+  description: >
+    Indicates where an actor, organization, system,
+    or intervention performs activities.
+
+  inverse: has_operator
+
+  domain:
+    - organization
+    - actor
+    - project
+    - system
+
+  range:
+    - spatial_entity
+    - jurisdiction
+
+  cardinality:
+    type: many_to_many
+
+  properties:
+    transitive: false
+    symmetric: false
+
+  inference:
+    - rule: >
+        If organization operates_in county,
+        its activities inherit county context.

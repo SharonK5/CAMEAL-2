@@ -1,0 +1,42 @@
+version: "1.0"
+
+workflow:
+
+  id: infer_context
+
+  trigger:
+    operation: infer_context
+
+
+  input:
+    type: GovernanceContext
+
+
+  execution:
+    mode: parallel
+
+
+  stages:
+
+    - id: symbolic_reasoning
+      component: inference.symbolic
+
+
+    - id: graph_reasoning
+      component: inference.graph
+
+
+    - id: ml_reasoning
+      component: inference.ml
+
+
+    - id: llm_reasoning
+      component: inference.llm
+
+
+    - id: confidence
+      component: confidence.aggregator
+
+
+  output:
+    type: Assessment

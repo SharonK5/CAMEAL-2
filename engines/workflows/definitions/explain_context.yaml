@@ -1,0 +1,361 @@
+version: "1.0"
+
+
+workflow:
+
+  id: explain_context
+
+  name: "Governance Context Explanation Workflow"
+
+
+  description: >
+    Generates transparent explanations from context,
+    evidence, reasoning traces, confidence assessments,
+    and governance decisions.
+
+
+  trigger:
+
+    operation: explain_context
+
+
+
+  input:
+
+
+    accepted_types:
+
+      - GovernanceContext
+
+      - Assessment
+
+      - GovernanceDecision
+
+
+    required:
+
+      - metadata
+
+      - provenance
+
+
+
+  execution:
+
+
+    mode: sequential
+
+
+    audit:
+
+      enabled: true
+
+
+    provenance:
+
+      required: true
+
+
+
+  stages:
+
+
+    # --------------------------------------------------
+    # 1. Context Trace Reconstruction
+    # --------------------------------------------------
+
+    - id: context_trace
+
+      component: explanation.context_trace
+
+      required: true
+
+
+      description: >
+        Reconstructs the lifecycle of the context object.
+
+
+      outputs:
+
+        - context_history
+
+        - lifecycle_events
+
+
+
+    # --------------------------------------------------
+    # 2. Evidence Explanation
+    # --------------------------------------------------
+
+    - id: evidence_trace
+
+      component: explanation.evidence_trace
+
+      required: true
+
+
+      description: >
+        Links claims and conclusions back to evidence sources.
+
+
+      requirements:
+
+
+        source_lineage:
+
+          required: true
+
+
+        evidence_quality:
+
+          required: true
+
+
+
+    # --------------------------------------------------
+    # 3. Reasoning Trace
+    # --------------------------------------------------
+
+    - id: reasoning_trace
+
+      component: explanation.reasoning_trace
+
+
+      required: false
+
+
+      condition:
+
+
+        inference_exists: true
+
+
+      captures:
+
+
+        - inference_method
+
+        - rules_applied
+
+        - model_used
+
+        - reasoning_path
+
+
+
+    # --------------------------------------------------
+    # 4. Confidence Explanation
+    # --------------------------------------------------
+
+    - id: confidence_explanation
+
+      component: explanation.confidence
+
+
+      required: false
+
+
+      condition:
+
+
+        confidence_exists: true
+
+
+      outputs:
+
+
+        - confidence_score
+
+        - confidence_factors
+
+        - uncertainty_sources
+
+
+
+    # --------------------------------------------------
+    # 5. Governance Decision Explanation
+    # --------------------------------------------------
+
+    - id: decision_explanation
+
+      component: explanation.decision
+
+
+      required: false
+
+
+      condition:
+
+
+        decision_exists: true
+
+
+      captures:
+
+
+        - policies_applied
+
+        - constraints_checked
+
+        - approvals
+
+        - human_reviews
+
+        - overrides
+
+
+
+    # --------------------------------------------------
+    # 6. Human-readable Summary
+    # --------------------------------------------------
+
+    - id: explanation_generation
+
+      component: explanation.generator
+
+
+      required: true
+
+
+      modes:
+
+
+        technical:
+
+          audience:
+
+            - engineers
+
+            - auditors
+
+
+        operational:
+
+          audience:
+
+            - managers
+
+            - practitioners
+
+
+        executive:
+
+          audience:
+
+            - decision_makers
+
+
+
+  explanation_policy:
+
+
+    transparency_level:
+
+      default: high
+
+
+    include:
+
+
+      evidence:
+
+        enabled: true
+
+
+      provenance:
+
+        enabled: true
+
+
+      confidence:
+
+        enabled: true
+
+
+      uncertainty:
+
+        enabled: true
+
+
+
+    exclude:
+
+
+      internal_secrets:
+
+        enabled: true
+
+
+
+  output:
+
+
+    type: ExplanationArtifact
+
+
+    schema:
+
+
+      fields:
+
+
+        explanation_id:
+
+          type: identifier
+
+
+        summary:
+
+          type: text
+
+
+        evidence_chain:
+
+          type: list
+
+
+        reasoning_chain:
+
+          type: list
+
+
+        confidence:
+
+          type: object
+
+
+        decision_rationale:
+
+          type: object
+
+
+        provenance:
+
+          type: object
+
+
+
+  events:
+
+
+    emit:
+
+
+      - ExplanationStarted
+
+      - ExplanationGenerated
+
+      - ExplanationFailed
+
+
+
+  metadata:
+
+
+    owner: "CAMEAL Context Engine"
+
+
+    governance_level: "controlled"
+
+
+    version: "1.0"

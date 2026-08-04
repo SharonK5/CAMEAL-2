@@ -1,0 +1,31 @@
+version: 1.0.0
+
+mappings:
+
+  SDG:
+    external:
+      - UN Sustainable Development Goals
+
+    mappings:
+
+      SDG_2:
+        cameal_term: food_security
+
+
+  IPCC:
+
+    mappings:
+
+      RISK:
+        cameal_term: climate_risk
+
+      HAZARD:
+        cameal_term: climate_hazard
+
+
+  ISO:
+
+    mappings:
+
+      ISO_31000:
+        cameal_term: risk_management

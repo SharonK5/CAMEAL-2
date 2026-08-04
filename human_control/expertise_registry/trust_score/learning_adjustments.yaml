@@ -1,0 +1,335 @@
+# =============================================================================
+# CAMEAL Expert Learning Adjustment Registry
+#
+# File:
+# human_control/expertise_registry/trust_score/learning_adjustments.yaml
+#
+# Purpose:
+#   Records adaptive improvements derived from expert performance evidence.
+#
+# Used by:
+#   - expert_assignment.py
+#   - learning_loop.py
+#   - training_manager.py
+#   - governance_review
+#
+# Principle:
+#   Learning adjusts support mechanisms.
+#   Authority changes require governance approval.
+# =============================================================================
+
+version: "1.0.0"
+
+
+registry:
+
+  metadata:
+
+    name:
+      Expert Learning Adjustments
+
+    owner:
+      human_control
+
+    classification:
+      internal
+
+
+
+adjustments:
+
+
+
+  # ===========================================================================
+  # Climate Expert Adjustment
+  # ===========================================================================
+
+  - adjustment_id:
+      LA-CLIMATE-001
+
+
+    expert_id:
+      EXP-CLIMATE-001
+
+
+    trigger:
+
+
+      source:
+        performance_history
+
+
+      observed_pattern:
+
+        - strong evidence evaluation
+        - delayed response in complex cases
+
+
+      evidence_reference:
+
+        - PERF-CLIMATE-2026-H1
+
+
+
+    learning_category:
+
+
+      type:
+        operational_improvement
+
+
+      priority:
+        medium
+
+
+
+    adjustment:
+
+
+      action:
+
+        - increase_case_complexity_threshold
+        - provide_advanced_case_simulations
+
+
+      rationale:
+
+        >
+        Expert demonstrates high technical accuracy but requires
+        additional support for high-complexity adjudication workflows.
+
+
+
+    impact:
+
+
+      expected:
+
+        improved_response_time:
+          true
+
+        improved_complex_case_handling:
+          true
+
+
+
+    approval:
+
+
+      status:
+        approved
+
+
+      approved_by:
+        CAMEAL Governance Authority
+
+
+      approval_date:
+        "2026-07-01"
+
+
+
+    monitoring:
+
+
+      review_period_days:
+        90
+
+
+      success_metrics:
+
+        - response_time_reduction
+        - rationale_quality_score
+        - adjudication_consistency
+
+
+
+# =============================================================================
+# Agriculture Expert Adjustment
+# =============================================================================
+
+  - adjustment_id:
+      LA-AGRI-001
+
+
+    expert_id:
+      EXP-AGRI-001
+
+
+    trigger:
+
+
+      source:
+        performance_history
+
+
+      observed_pattern:
+
+        - good evidence assessment
+        - inconsistent uncertainty documentation
+
+
+    learning_category:
+
+
+      type:
+        competency_development
+
+
+      priority:
+        high
+
+
+
+    adjustment:
+
+
+      action:
+
+        - recommend_uncertainty_training
+        - require_enhanced_rationale_template
+
+
+      rationale:
+
+        >
+        Reviewer produces technically sound decisions but requires
+        improved documentation of uncertainty and assumptions.
+
+
+
+    training:
+
+
+      recommended_modules:
+
+        - evidence_confidence_scoring
+        - uncertainty_reporting
+        - provenance_documentation
+
+
+
+    approval:
+
+
+      status:
+        approved
+
+
+
+    monitoring:
+
+
+      success_metrics:
+
+        - uncertainty_reporting_score
+        - rationale_completeness
+        - provenance_compliance
+
+
+
+# =============================================================================
+# System-Level Learning Rules
+# =============================================================================
+
+learning_rules:
+
+
+  patterns:
+
+
+    repeated_low_rationale_quality:
+
+
+      action:
+
+        - recommend_training
+
+
+      does_not_trigger:
+
+        - automatic_suspension
+
+
+
+    repeated_domain_errors:
+
+
+      action:
+
+        - reduce_assignment_priority
+
+
+      requires:
+
+        - governance_review
+
+
+
+    consistent_high_quality:
+
+
+      action:
+
+        - increase_assignment_priority
+
+
+      does_not_trigger:
+
+        - authority_expansion
+
+
+
+# =============================================================================
+# Adjustment Lifecycle
+# =============================================================================
+
+lifecycle:
+
+
+  states:
+
+
+    - proposed
+
+    - reviewed
+
+    - approved
+
+    - implemented
+
+    - evaluated
+
+    - retired
+
+
+
+# =============================================================================
+# Learning Feedback Loop
+# =============================================================================
+
+feedback_loop:
+
+
+  input:
+
+    - performance_history
+    - peer_review
+    - adjudication_outcomes
+    - training_results
+
+
+  process:
+
+    - identify_pattern
+    - generate_adjustment
+    - governance_review
+    - implement_change
+    - measure_effect
+
+
+  output:
+
+    - improved_assignment
+    - targeted_training
+    - updated_support_controls

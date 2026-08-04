@@ -1,0 +1,62 @@
+dimension: institutional
+
+version: "1.0"
+
+description: >
+  Represents organizations, stakeholders, and institutional actors.
+
+
+entity_types:
+
+  government:
+
+  NGO:
+
+  private_sector:
+
+  research_institution:
+
+  community_group:
+
+  donor:
+
+  cooperative:
+
+
+attributes:
+
+  required:
+    - id
+    - name
+    - type
+
+
+optional:
+
+    - mandate
+    - sector
+    - capacity
+    - funding_source
+
+
+relationships:
+
+  collaborates_with:
+
+  funds:
+
+  implements:
+
+  reports_to:
+
+  accountable_to:
+
+
+validation:
+
+  organization_identity_required: true
+
+
+inference:
+
+  - rule: implementing_actor_inherits_program_context

@@ -1,0 +1,28 @@
+version: 1.0.0
+
+id: legal
+
+name: Legal Context
+
+description: >
+  Represents laws, regulations, standards, compliance
+  requirements, and legal constraints.
+
+dimension: legal
+
+attributes:
+
+  legislation:
+    type: list
+
+
+  regulations:
+    type: list
+
+
+  standards:
+    type: list
+
+
+  compliance_requirements:
+    type: list

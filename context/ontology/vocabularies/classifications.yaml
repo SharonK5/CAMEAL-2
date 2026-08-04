@@ -1,0 +1,77 @@
+version: 1.0.0
+
+vocabulary: classifications
+
+
+classifications:
+
+
+  institution_type:
+
+    hierarchy:
+
+      government:
+        children:
+
+          - national_government
+          - county_government
+          - regulatory_authority
+
+
+      development:
+        children:
+
+          - NGO
+          - INGO
+          - donor
+          - foundation
+
+
+      private_sector:
+        children:
+
+          - company
+          - cooperative
+          - financial_institution
+
+
+
+  evidence_type:
+
+    hierarchy:
+
+      primary:
+        children:
+
+          - survey
+          - observation
+          - sensor_data
+          - administrative_record
+
+
+      secondary:
+        children:
+
+          - report
+          - publication
+          - policy_document
+
+
+
+  risk_category:
+
+    hierarchy:
+
+      climate:
+        children:
+
+          - drought
+          - flood
+          - heat_stress
+
+
+      operational:
+        children:
+
+          - capacity_gap
+          - infrastructure_failure

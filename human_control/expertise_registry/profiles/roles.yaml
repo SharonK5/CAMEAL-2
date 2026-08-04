@@ -1,0 +1,319 @@
+# =============================================================================
+# CAMEAL Human Expertise Registry
+# File: human_control/expertise_registry/profiles/roles.yaml
+#
+# Purpose:
+# Defines recognized human roles participating in HITL governance,
+# adjudication, review, approval, and oversight.
+#
+# Version:
+# 1.0.0
+# =============================================================================
+
+version: "1.0.0"
+
+roles:
+
+
+  # ---------------------------------------------------------------------------
+  # Technical Review Roles
+  # ---------------------------------------------------------------------------
+
+  technical_reviewer:
+
+    description:
+      "Domain specialist responsible for technical validation of evidence,
+       assumptions, methods, and analytical outputs."
+
+    category:
+      "expert"
+
+    responsibilities:
+
+      - validate_evidence
+      - review_model_outputs
+      - assess_methodology
+      - provide_technical_rationale
+
+    authority_level:
+      "review"
+
+    can:
+
+      - approve_technical_assessment
+      - request_additional_evidence
+      - flag_conflicts
+
+    cannot:
+
+      - approve_policy_changes
+      - override_constitutional_rules
+
+    required_competencies:
+
+      minimum:
+
+        - domain_expertise
+        - evidence_assessment
+        - analytical_reasoning
+
+
+
+  domain_expert:
+
+    description:
+      "Recognized specialist with deep expertise in a specific CAMEAL domain."
+
+    category:
+      "expert"
+
+    responsibilities:
+
+      - interpret_domain_evidence
+      - validate_domain_context
+      - advise_decision_process
+
+    authority_level:
+      "specialist"
+
+    required_competencies:
+
+      minimum:
+
+        - advanced_domain_knowledge
+        - professional_experience
+
+
+
+  # ---------------------------------------------------------------------------
+  # Institutional Authority Roles
+  # ---------------------------------------------------------------------------
+
+
+  institutional_authority:
+
+    description:
+      "Authorized representative responsible for institutional decisions
+       within an assigned mandate."
+
+    category:
+      "decision_authority"
+
+    responsibilities:
+
+      - approve_institutional_actions
+      - accept_risk
+      - authorize_interventions
+
+    authority_level:
+      "approval"
+
+    can:
+
+      - approve_recommendations
+      - authorize_actions
+      - accept_residual_risk
+
+    cannot:
+
+      - modify_evidence
+      - alter_audit_records
+
+    required_competencies:
+
+      minimum:
+
+        - governance
+        - policy_application
+
+
+
+  policy_authority:
+
+    description:
+      "Senior authority responsible for policy-level decisions."
+
+    category:
+      "decision_authority"
+
+    authority_level:
+      "strategic"
+
+    responsibilities:
+
+      - approve_policy_changes
+      - authorize_program_direction
+      - resolve_institutional_conflicts
+
+    required_competencies:
+
+      minimum:
+
+        - policy_analysis
+        - governance
+        - institutional_management
+
+
+
+  # ---------------------------------------------------------------------------
+  # Oversight Roles
+  # ---------------------------------------------------------------------------
+
+
+  auditor:
+
+    description:
+      "Independent reviewer responsible for accountability and compliance."
+
+    category:
+      "oversight"
+
+    responsibilities:
+
+      - inspect_decisions
+      - verify_process_integrity
+      - review_audit_trails
+
+    authority_level:
+      "oversight"
+
+    can:
+
+      - request_explanations
+      - initiate_review
+
+    cannot:
+
+      - approve_original_decision
+
+    required_competencies:
+
+      minimum:
+
+        - audit
+        - compliance
+        - risk_management
+
+
+
+  ethics_reviewer:
+
+    description:
+      "Reviewer responsible for ethical, social, and responsible AI assessment."
+
+    category:
+      "oversight"
+
+    responsibilities:
+
+      - assess_bias_risks
+      - review_human_impact
+      - evaluate_fairness
+
+    authority_level:
+      "oversight"
+
+    required_competencies:
+
+      minimum:
+
+        - AI_ethics
+        - responsible_AI
+        - impact_assessment
+
+
+
+  # ---------------------------------------------------------------------------
+  # Operational Roles
+  # ---------------------------------------------------------------------------
+
+
+  case_manager:
+
+    description:
+      "Coordinates HITL cases from escalation to closure."
+
+    category:
+      "operations"
+
+    responsibilities:
+
+      - assign_reviewers
+      - monitor_case_progress
+      - maintain_case_records
+
+    authority_level:
+      "coordination"
+
+    cannot:
+
+      - make_final_decisions
+
+    required_competencies:
+
+      minimum:
+
+        - workflow_management
+        - documentation
+
+
+
+  system_operator:
+
+    description:
+      "Operational administrator responsible for system execution."
+
+    category:
+      "operations"
+
+    responsibilities:
+
+      - maintain_configuration
+      - monitor_services
+      - manage_access
+
+    authority_level:
+      "administrative"
+
+    cannot:
+
+      - adjudicate_domain_decisions
+
+    required_competencies:
+
+      minimum:
+
+        - system_operations
+        - security_management
+
+
+
+  # ---------------------------------------------------------------------------
+  # Emergency / Escalation Roles
+  # ---------------------------------------------------------------------------
+
+
+  escalation_authority:
+
+    description:
+      "Senior authority responsible for unresolved high-risk cases."
+
+    category:
+      "governance"
+
+    authority_level:
+      "exception"
+
+    responsibilities:
+
+      - resolve_deadlocks
+      - authorize_exception_handling
+      - trigger_governance_review
+
+    required_competencies:
+
+      minimum:
+
+        - institutional_authority
+        - risk_management
+        - governance

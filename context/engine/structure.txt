@@ -1,0 +1,20 @@
+context/
+│
+├── engine/                           # Context Processing and Intelligence Engine
+│   │
+│   ├── README.md
+│   ├── manifest.yaml
+│   │
+│   ├── resolver.py                   # Resolve complete context for an object
+│   ├── enrichment.py                 # Add missing context from available signals
+│   ├── inference.py                  # Infer implicit context relationships
+│   ├── normalization.py              # Standardize context values and formats
+│   ├── conflict_resolution.py        # Detect and resolve conflicting contexts
+│   ├── propagation.py                # Propagate context across related objects
+│   ├── validation.py                 # Validate resolved context completeness
+│   ├── scoring.py                    # Score context confidence and quality
+│   ├── matching.py                   # Match assets to applicable context rules
+│   ├── extraction.py                 # Extract context from metadata/content
+│   ├── aggregation.py                # Combine context from multiple sources
+│   ├── versioning.py                 # Manage context evolution over time
+│   └── cache.py                      # Cache frequently used context resolutions

@@ -1,0 +1,284 @@
+# =============================================================================
+# CAMEAL Certificate Schema
+# =============================================================================
+# Defines the mandatory structure for expert certifications.
+#
+# Purpose:
+# - Credential consistency
+# - Automated validation
+# - Auditability
+# - HITL eligibility checks
+#
+# Version: 1.0.0
+# =============================================================================
+
+schema:
+
+  name:
+    cameal_certificate_schema
+
+  version:
+    "1.0.0"
+
+
+certificate:
+
+  required_fields:
+
+    - certificate_id
+    - expert_id
+    - credential
+    - issuer
+    - issued_date
+    - verification
+
+
+  properties:
+
+
+    certificate_id:
+
+      type:
+        string
+
+      pattern:
+        "^CERT-[A-Z0-9-]+$"
+
+      description:
+        "Unique certificate identifier."
+
+
+    expert_id:
+
+      type:
+        string
+
+      pattern:
+        "^EXP-[A-Z0-9-]+$"
+
+      description:
+        "Registered expert associated with certificate."
+
+
+    credential:
+
+      type:
+        object
+
+
+      required:
+
+        - title
+        - category
+        - level
+
+
+      properties:
+
+
+        title:
+
+          type:
+            string
+
+          min_length:
+            3
+
+
+        category:
+
+          type:
+            enum
+
+          allowed_values:
+
+            - climate
+            - agriculture
+            - health
+            - governance
+            - finance
+            - technology
+            - research
+
+
+        level:
+
+          type:
+            enum
+
+          allowed_values:
+
+            - foundation
+            - intermediate
+            - advanced
+            - expert
+
+
+
+    issuer:
+
+      type:
+        object
+
+
+      required:
+
+        - issuer_id
+
+
+      properties:
+
+
+        issuer_id:
+
+          type:
+            string
+
+          pattern:
+            "^ISSUER-[A-Z0-9-]+$"
+
+
+
+    issued_date:
+
+      type:
+        date
+
+
+    expiry_date:
+
+      type:
+        date
+
+      required:
+        false
+
+
+    evidence:
+
+      type:
+        object
+
+
+      properties:
+
+
+        document_hash:
+
+          type:
+            string
+
+          description:
+            "Cryptographic hash of certificate evidence."
+
+
+        document_location:
+
+          type:
+            string
+
+
+
+    verification:
+
+      type:
+        object
+
+
+      required:
+
+        - status
+        - method
+
+
+      properties:
+
+
+        status:
+
+          type:
+            enum
+
+
+          allowed_values:
+
+            - pending
+            - verified
+            - rejected
+            - expired
+            - revoked
+
+
+
+        method:
+
+          type:
+            enum
+
+
+          allowed_values:
+
+            - issuer_confirmation
+            - registry_lookup
+            - digital_signature
+            - manual_review
+
+
+
+        verified_date:
+
+          type:
+            date
+
+
+
+        verifier_id:
+
+          type:
+            string
+
+
+
+validation_rules:
+
+
+  - rule:
+      certificate_expiry_check
+
+    description:
+      "Expired certificates cannot qualify an expert."
+
+
+  - rule:
+      issuer_trust_check
+
+    description:
+      "Issuer must exist in approved issuer registry."
+
+
+  - rule:
+      expert_identity_match
+
+    description:
+      "Certificate holder must match registered expert."
+
+
+  - rule:
+      revoked_certificate_block
+
+    description:
+      "Revoked credentials cannot support assignment."
+
+
+  - rule:
+      evidence_required_for_high_risk
+
+    condition:
+
+      decision_risk:
+        high
+
+    requirement:
+
+      document_hash:
+        required: true

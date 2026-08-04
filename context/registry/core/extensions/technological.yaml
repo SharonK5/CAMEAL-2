@@ -1,0 +1,52 @@
+version: 1.0.0
+
+id: technological
+
+name: Technological Context
+
+description: >
+  Represents digital systems, technology capabilities,
+  infrastructure maturity, and interoperability.
+
+dimension: technological
+
+attributes:
+
+  systems:
+    type: list
+
+
+  digital_maturity:
+    type: enum
+
+    values:
+
+      - none
+      - basic
+      - intermediate
+      - advanced
+
+
+  interoperability:
+
+    type: object
+
+    properties:
+
+      api_available:
+        type: boolean
+
+      standards_supported:
+        type: list
+
+
+  ai_readiness:
+
+    type: enum
+
+    values:
+
+      - not_ready
+      - emerging
+      - ready
+      - advanced

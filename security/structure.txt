@@ -1,0 +1,127 @@
+CAMEAL/
+│
+└── security/
+    │
+    ├── README.md
+    ├── ARCHITECTURE.md
+    ├── DESIGN.md
+    ├── manifest.yaml
+    ├── version.py
+    │
+    ├── core/
+    │   ├── exceptions.py
+    │   ├── security_context.py
+    │   ├── security_events.py
+    │   └── constants.py
+    │
+    │
+    ├── services/                     # Runtime security capabilities
+    │   │
+    │   ├── authentication/
+    │   │   ├── authentication_service.py
+    │   │   ├── default_authentication_service.py
+    │   │   ├── authenticator.py
+    │   │   ├── identity_provider.py
+    │   │   ├── session_provider.py
+    │   │   ├── audit_logger.py
+    │   │   ├── models.py
+    │   │   └── tests/
+    │   │
+    │   ├── authorization/
+    │   │   ├── authorization_service.py
+    │   │   ├── default_authorization_service.py
+    │   │   ├── authorizer.py
+    │   │   ├── role_provider.py
+    │   │   ├── permission_provider.py
+    │   │   ├── constraint_provider.py
+    │   │   └── tests/
+    │   │
+    │   ├── access_control/
+    │   │
+    │   ├── privacy/
+    │   │
+    │   ├── integrity/
+    │   │
+    │   ├── cryptography/
+    │   │
+    │   ├── trust/
+    │   │
+    │   ├── risk/
+    │   │
+    │   ├── audit/
+    │   │
+    │   ├── monitoring/
+    │   │
+    │   └── ai_security/
+    │
+    │
+    ├── stores/                       # Security state persistence
+    │   │
+    │   ├── identity_store/
+    │   │   ├── repository.py
+    │   │   └── models.py
+    │   │
+    │   ├── credential_store/
+    │   │
+    │   ├── session_store/
+    │   │
+    │   ├── key_store/
+    │   │
+    │   ├── policy_store/
+    │   │
+    │   ├── trust_store/
+    │   │
+    │   └── audit_store/
+    │
+    │
+    ├── policies/                     # Security decisions
+    │   │
+    │   ├── authentication/
+    │   │   ├── password_policy.yaml
+    │   │   ├── session_policy.yaml
+    │   │   └── mfa_policy.yaml
+    │   │
+    │   ├── authorization/
+    │   │   ├── rbac.yaml
+    │   │   ├── abac.yaml
+    │   │   └── permission_rules.yaml
+    │   │
+    │   ├── privacy/
+    │   │
+    │   ├── ai/
+    │   │   ├── model_access.yaml
+    │   │   ├── prompt_security.yaml
+    │   │   └── ai_risk.yaml
+    │   │
+    │   └── compliance/
+    │
+    │
+    ├── contracts/                    # Interfaces
+    │   ├── authentication.py
+    │   ├── authorization.py
+    │   ├── identity.py
+    │   ├── audit.py
+    │   └── trust.py
+    │
+    │
+    ├── providers/                    # External integrations
+    │   │
+    │   ├── database/
+    │   ├── vault/
+    │   ├── oauth/
+    │   ├── ldap/
+    │   ├── kms/
+    │   └── telemetry/
+    │
+    │
+    ├── governance/
+    │   ├── security_governance.yaml
+    │   ├── controls.yaml
+    │   └── compliance_mapping.yaml
+    │
+    │
+    ├── orchestration/
+    │   ├── security_orchestrator.py
+    │   └── security_pipeline.py
+    │
+    └── tests/

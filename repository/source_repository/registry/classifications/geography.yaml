@@ -1,0 +1,134 @@
+version: 1.0.0
+
+name: geography_classification
+
+description: >
+  Defines geographic coverage and spatial scope classifications
+  for registered sources within CAMEAL.
+
+categories:
+
+  global:
+    label: Global
+    description: >
+      Sources covering worldwide systems, trends, or observations.
+    examples:
+      - global climate datasets
+      - international indicators
+
+  continental:
+    label: Continental
+    description: >
+      Sources covering multiple countries within a continent.
+    examples:
+      - Africa regional datasets
+      - continental assessments
+
+  regional:
+    label: Regional
+    description: >
+      Sources covering multiple administrative areas or regions.
+    examples:
+      - East Africa
+      - Great Lakes Region
+
+  national:
+    label: National
+    description: >
+      Sources covering a single country.
+    examples:
+      - national statistics
+      - national policies
+      - country reports
+
+  sub_national:
+    label: Sub-National
+    description: >
+      Sources covering administrative areas below national level.
+    examples:
+      - counties
+      - provinces
+      - states
+      - districts
+
+  county:
+    label: County
+    description: >
+      Sources specific to county-level administration.
+    examples:
+      - County Integrated Development Plans
+      - county budgets
+
+  sub_county:
+    label: Sub-County
+    description: >
+      Sources covering local administrative units.
+    examples:
+      - sub-county assessments
+      - local service data
+
+  community:
+    label: Community
+    description: >
+      Sources generated or applied at community level.
+    examples:
+      - community surveys
+      - citizen observations
+      - local knowledge
+
+  site_specific:
+    label: Site Specific
+    description: >
+      Sources associated with a specific physical location.
+    examples:
+      - farms
+      - facilities
+      - monitoring stations
+
+  watershed_or_ecosystem:
+    label: Ecosystem or Natural Boundary
+    description: >
+      Sources organized around ecological or physical systems
+      rather than administrative boundaries.
+    examples:
+      - river basins
+      - forests
+      - protected areas
+
+  marine:
+    label: Marine
+    description: >
+      Sources covering oceans, coastal areas, or marine systems.
+
+  virtual:
+    label: Virtual / Digital
+    description: >
+      Sources without a fixed geographic location.
+    examples:
+      - online communities
+      - digital platforms
+
+
+attributes:
+
+  spatial_reference:
+    description: >
+      Coordinate systems or geographic identifiers.
+    examples:
+      - latitude_longitude
+      - administrative_codes
+      - geohash
+
+  coverage_type:
+    values:
+      - point
+      - polygon
+      - raster
+      - network
+      - administrative_boundary
+
+  precision:
+    values:
+      - exact
+      - approximate
+      - estimated

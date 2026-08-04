@@ -11,7 +11,7 @@ from .governance_builder import GovernanceBuilder
 from .stages import ContextStage, InvalidContextTransition, can_transition, validate_transition, is_terminal
 
 # Re-export confidence aggregator for convenience
-from ..confidence import ContextConfidenceAggregator
+from ..confidence import ConfidenceAggregator
 
 # Keep ExecutionContextBuilder for backward compatibility (deprecated)
 from .context_builder import ContextBuilder as ExecutionContextBuilder
@@ -33,5 +33,5 @@ __all__ = [
     "can_transition",
     "validate_transition",
     "is_terminal",
-    "ContextConfidenceAggregator",
+    "ConfidenceAggregator",
 ]

@@ -1,0 +1,138 @@
+version: 1.0.0
+
+name: update_frequency_classification
+
+description: >
+  Defines source refresh cycles, temporal availability,
+  and update characteristics for registered sources
+  within CAMEAL.
+
+categories:
+
+  real_time:
+    label: Real-Time
+    description: >
+      Information updated continuously or with minimal delay.
+    examples:
+      - IoT sensors
+      - emergency alerts
+      - operational telemetry
+
+  near_real_time:
+    label: Near Real-Time
+    description: >
+      Information updated within minutes, hours, or short intervals.
+    examples:
+      - weather observations
+      - satellite feeds
+      - market information
+
+  hourly:
+    label: Hourly
+    description: >
+      Sources refreshed every hour or similar interval.
+    examples:
+      - weather stations
+      - system monitoring
+
+  daily:
+    label: Daily
+    description: >
+      Sources refreshed once per day.
+    examples:
+      - climate datasets
+      - operational reports
+
+  weekly:
+    label: Weekly
+    description: >
+      Sources refreshed on a weekly cycle.
+    examples:
+      - program monitoring reports
+      - field updates
+
+  monthly:
+    label: Monthly
+    description: >
+      Sources refreshed monthly.
+    examples:
+      - administrative reports
+      - financial summaries
+
+  quarterly:
+    label: Quarterly
+    description: >
+      Sources updated every three months.
+    examples:
+      - performance reports
+      - institutional reviews
+
+  annual:
+    label: Annual
+    description: >
+      Sources updated once per year.
+    examples:
+      - annual reports
+      - development plans
+      - budgets
+
+  periodic:
+    label: Periodic
+    description: >
+      Sources updated according to a planned cycle
+      that is not continuous.
+    examples:
+      - population surveys
+      - assessments
+
+  event_driven:
+    label: Event Driven
+    description: >
+      Sources update when a specific event occurs.
+    examples:
+      - disaster reports
+      - policy amendments
+      - incident records
+
+  seasonal:
+    label: Seasonal
+    description: >
+      Sources follow environmental, agricultural,
+      or cyclical patterns.
+    examples:
+      - rainfall observations
+      - crop calendars
+
+  static:
+    label: Static
+    description: >
+      Sources do not frequently change but may have
+      controlled versions.
+    examples:
+      - historical documents
+      - standards
+      - frameworks
+
+
+attributes:
+
+  expected_refresh:
+    description: >
+      Expected interval between updates.
+
+  last_updated:
+    description: >
+      Date of most recent source update.
+
+  update_mechanism:
+    values:
+      - manual
+      - automated
+      - scheduled
+      - event_triggered
+
+  temporal_reliability:
+    values:
+      - high
+      - medium
+      - low

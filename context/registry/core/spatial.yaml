@@ -1,0 +1,63 @@
+version: 1.0.0
+
+id: spatial
+
+name: Spatial Context
+
+description: >
+  Defines geographic, physical, and location-based context
+  associated with assets, evidence, decisions, and events.
+
+dimension: spatial
+
+required: true
+
+attributes:
+
+  location:
+    type: object
+    required: true
+    properties:
+      country:
+        type: string
+
+      region:
+        type: string
+
+      county:
+        type: string
+
+      sub_county:
+        type: string
+
+      locality:
+        type: string
+
+
+  coordinates:
+    type: object
+    required: false
+
+    properties:
+      latitude:
+        type: number
+
+      longitude:
+        type: number
+
+
+  geography_level:
+    type: enum
+    values:
+      - global
+      - continental
+      - national
+      - regional
+      - county
+      - sub_county
+      - community
+      - site
+
+
+validation:
+  require_geographic_reference: true

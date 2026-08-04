@@ -1,0 +1,353 @@
+# =============================================================================
+# CAMEAL Expertise Registry
+# File: human_control/expertise_registry/profiles/experts.yaml
+#
+# Purpose:
+#   Registry of approved human reviewers for HITL adjudication.
+#
+# Used by:
+#   - expert_assignment.py
+#   - authority_validator.py
+#   - conflict_checker.py
+#   - adjudication_engine.py
+#
+# Principle:
+#   Expertise does not equal authority.
+#   Assignment requires competency + authority + availability + trust.
+# =============================================================================
+
+version: "1.0.0"
+
+registry:
+
+  metadata:
+
+    name:
+      CAMEAL Human Expertise Registry
+
+    owner:
+      human_control
+
+    classification:
+      internal
+
+    last_updated:
+      "2026-07-29"
+
+
+experts:
+
+
+  # ===========================================================================
+  # Climate Domain Expert
+  # ===========================================================================
+
+  - expert_id:
+      EXP-CLIMATE-001
+
+    profile:
+
+      display_name:
+        Climate Domain Specialist
+
+      status:
+        active
+
+      verification:
+        verified: true
+
+        verified_by:
+          CAMEAL Governance Authority
+
+        verification_date:
+          "2026-01-15"
+
+
+    affiliation:
+
+      institution_type:
+        government
+
+      organization_id:
+        ORG-ENV-001
+
+
+    expertise:
+
+      domains:
+
+        - climate
+        - environmental_risk
+
+      competencies:
+
+        - drought_assessment
+        - climate_risk_analysis
+        - climate_projection_interpretation
+
+
+      proficiency:
+
+        drought_assessment:
+          expert
+
+        climate_risk_analysis:
+          advanced
+
+        climate_projection_interpretation:
+          advanced
+
+
+    jurisdictions:
+
+      - Kenya
+      - Kakamega County
+
+
+    authority:
+
+      approved_decisions:
+
+        - climate_risk_validation
+        - drought_classification_review
+
+      restricted_decisions:
+
+        - national_policy_approval
+
+
+    certifications:
+
+      required:
+        true
+
+      references:
+
+        - CERT-CLIMATE-001
+
+
+    availability:
+
+      status:
+        available
+
+      workload:
+
+        maximum_active_cases:
+          5
+
+
+    trust:
+
+      score:
+        0.92
+
+      basis:
+
+        - verified_credentials
+        - previous_adjudications
+        - peer_review
+
+
+
+  # ===========================================================================
+  # Agriculture Domain Expert
+  # ===========================================================================
+
+  - expert_id:
+      EXP-AGRI-001
+
+
+    profile:
+
+      display_name:
+        Agriculture Technical Reviewer
+
+      status:
+        active
+
+      verification:
+
+        verified:
+          true
+
+        verified_by:
+          CAMEAL Governance Authority
+
+
+    affiliation:
+
+      institution_type:
+        public_sector
+
+      organization_id:
+        ORG-AGRI-001
+
+
+    expertise:
+
+      domains:
+
+        - agriculture
+        - food_security
+
+
+      competencies:
+
+        - crop_risk_assessment
+        - farmer_data_validation
+        - production_analysis
+
+
+      proficiency:
+
+        crop_risk_assessment:
+          expert
+
+        farmer_data_validation:
+          advanced
+
+        production_analysis:
+          advanced
+
+
+    jurisdictions:
+
+      - Kenya
+
+
+    authority:
+
+      approved_decisions:
+
+        - agricultural_evidence_review
+        - crop_risk_validation
+
+
+      restricted_decisions:
+
+        - agricultural_policy_change
+
+
+    certifications:
+
+      required:
+        true
+
+      references:
+
+        - CERT-AGRI-001
+
+
+    availability:
+
+      status:
+        available
+
+      workload:
+
+        maximum_active_cases:
+          8
+
+
+    trust:
+
+      score:
+        0.88
+
+      basis:
+
+        - domain_experience
+        - validation_accuracy
+
+
+
+  # ===========================================================================
+  # Governance Expert
+  # ===========================================================================
+
+  - expert_id:
+      EXP-GOV-001
+
+
+    profile:
+
+      display_name:
+        Governance Reviewer
+
+      status:
+        active
+
+
+      verification:
+
+        verified:
+          true
+
+
+    affiliation:
+
+      institution_type:
+        governance
+
+      organization_id:
+        ORG-GOV-001
+
+
+    expertise:
+
+      domains:
+
+        - governance
+        - compliance
+
+
+      competencies:
+
+        - policy_alignment
+        - regulatory_review
+        - accountability_assessment
+
+
+      proficiency:
+
+        policy_alignment:
+          expert
+
+        regulatory_review:
+          expert
+
+
+    jurisdictions:
+
+      - Kenya
+
+
+    authority:
+
+      approved_decisions:
+
+        - governance_compliance_review
+        - escalation_resolution
+
+
+      restricted_decisions:
+
+        - technical_domain_validation
+
+
+    availability:
+
+      status:
+        available
+
+
+    trust:
+
+      score:
+        0.95
+
+      basis:
+
+        - governance_experience
+        - institutional_authority

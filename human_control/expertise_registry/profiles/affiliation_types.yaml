@@ -1,0 +1,330 @@
+# ============================================================
+# CAMEAL Expertise Registry
+# Affiliation Type Registry
+# ============================================================
+
+version: "1.0.0"
+
+metadata:
+
+  name:
+    "Institutional Affiliation Types"
+
+  description:
+    "Controlled vocabulary defining relationships between experts and institutions."
+
+  owner:
+    "CAMEAL Human Control Governance"
+
+  last_updated:
+    "2026-07-29"
+
+
+affiliation_types:
+
+
+  employment:
+
+    description:
+      "Formal employment relationship between an expert and an institution."
+
+    examples:
+
+      - permanent_employee
+      - contract_employee
+      - government_officer
+
+
+    authority_weight:
+      high
+
+
+    conflict_risk:
+      high
+
+
+    verification_required:
+
+      - employment_record
+      - institutional_confirmation
+
+
+    validity_period_required:
+      true
+
+
+
+  consultancy:
+
+    description:
+      "Professional advisory or contracted service relationship."
+
+    examples:
+
+      - technical_consultant
+      - subject_matter_expert
+      - short_term_advisor
+
+
+    authority_weight:
+      medium
+
+
+    conflict_risk:
+      high
+
+
+    verification_required:
+
+      - contract_reference
+      - organization_confirmation
+
+
+
+  board_membership:
+
+    description:
+      "Governance or oversight role within an institution."
+
+    examples:
+
+      - board_director
+      - trustee
+      - committee_member
+
+
+    authority_weight:
+      high
+
+
+    conflict_risk:
+      very_high
+
+
+    verification_required:
+
+      - appointment_letter
+      - public_registry_check
+
+
+
+  research_collaboration:
+
+    description:
+      "Scientific or technical collaboration with an institution."
+
+    examples:
+
+      - research_partner
+      - project_collaborator
+      - investigator
+
+
+    authority_weight:
+      medium
+
+
+    conflict_risk:
+      medium
+
+
+    verification_required:
+
+      - research_agreement
+      - publication_reference
+
+
+
+  academic_affiliation:
+
+    description:
+
+      "Association with an academic or research institution."
+
+
+    examples:
+
+      - professor
+      - researcher
+      - visiting_scientist
+
+
+    authority_weight:
+      medium
+
+
+    conflict_risk:
+      low_to_medium
+
+
+    verification_required:
+
+      - institutional_profile
+      - appointment_record
+
+
+
+  professional_membership:
+
+    description:
+
+      "Membership in a recognized professional body."
+
+
+    examples:
+
+      - registered_engineer
+      - certified_climatologist
+      - professional_association_member
+
+
+    authority_weight:
+      low
+
+
+    conflict_risk:
+      low
+
+
+    verification_required:
+
+      - membership_certificate
+
+
+
+  government_appointment:
+
+    description:
+
+      "Official appointment by a government authority."
+
+
+    examples:
+
+      - regulator
+      - county_official
+      - ministry_representative
+
+
+    authority_weight:
+      very_high
+
+
+    conflict_risk:
+      high
+
+
+    verification_required:
+
+      - appointment_document
+      - government_registry
+
+
+
+  funding_relationship:
+
+    description:
+
+      "Financial relationship between expert and institution."
+
+
+    examples:
+
+      - grant_recipient
+      - funded_researcher
+      - sponsored_expert
+
+
+    authority_weight:
+      low
+
+
+    conflict_risk:
+      very_high
+
+
+    verification_required:
+
+      - funding_disclosure
+      - grant_documentation
+
+
+
+  advisory_role:
+
+    description:
+
+      "Non-executive advisory relationship."
+
+
+    examples:
+
+      - advisory_panel_member
+      - technical_advisor
+
+
+    authority_weight:
+      medium
+
+
+    conflict_risk:
+      medium
+
+
+    verification_required:
+
+      - appointment_confirmation
+
+
+
+  previous_employment:
+
+    description:
+
+      "Historical employment relationship."
+
+
+    examples:
+
+      - former_employee
+      - former_director
+
+
+    authority_weight:
+      low
+
+
+    conflict_risk:
+      depends_on_case
+
+
+    verification_required:
+
+      - employment_history_record
+
+
+
+  volunteer_affiliation:
+
+    description:
+
+      "Non-paid participation in an organization or initiative."
+
+
+    examples:
+
+      - community_representative
+      - volunteer_reviewer
+
+
+    authority_weight:
+      low
+
+
+    conflict_risk:
+      low_to_medium
+
+
+    verification_required:
+
+      - organization_confirmation

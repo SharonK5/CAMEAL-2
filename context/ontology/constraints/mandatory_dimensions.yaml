@@ -1,0 +1,46 @@
+version: "1.0.0"
+
+constraint_type: mandatory_context
+
+description: >
+  Defines the minimum contextual dimensions required for all
+  CAMEAL evidence and intelligence objects.
+
+required_dimensions:
+
+  evidence_object:
+    mandatory:
+      - spatial
+      - temporal
+      - jurisdictional
+      - institutional
+      - operational
+
+    optional:
+      - environmental
+
+
+  decision_object:
+    mandatory:
+      - spatial
+      - temporal
+      - jurisdictional
+      - institutional
+      - operational
+      - environmental
+
+
+  monitoring_signal:
+    mandatory:
+      - spatial
+      - temporal
+      - operational
+
+
+validation:
+  completeness_threshold: 1.0
+
+failure_action:
+  missing_context:
+    status: "INCOMPLETE"
+    action: "SEND_TO_CONTEXT_ENRICHMENT"

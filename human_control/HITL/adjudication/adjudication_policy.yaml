@@ -1,0 +1,410 @@
+# =============================================================================
+# CAMEAL HITL Adjudication Policy
+# =============================================================================
+#
+# Defines governance requirements for human review,
+# approval thresholds, reviewer requirements,
+# escalation rules, and decision authority.
+#
+# Version: 1.0.0
+# =============================================================================
+
+
+version: "1.0.0"
+
+
+metadata:
+
+  name:
+    "CAMEAL Human Adjudication Governance Policy"
+
+  owner:
+    "CAMEAL Governance Authority"
+
+  review_cycle:
+    annual
+
+
+# =============================================================================
+# HUMAN REVIEW TRIGGERS
+# =============================================================================
+
+review_triggers:
+
+
+  confidence_threshold:
+
+    description:
+      "Require human review when AI confidence is below threshold"
+
+    enabled:
+      true
+
+    threshold:
+      0.85
+
+
+
+  evidence_conflict:
+
+    description:
+      "Conflicting evidence sources require adjudication"
+
+    enabled:
+      true
+
+
+
+  constitutional_conflict:
+
+    description:
+      "Policy or constitutional violations require mandatory review"
+
+    enabled:
+      true
+
+
+
+  high_risk_decision:
+
+    description:
+      "High impact decisions require human authority"
+
+    enabled:
+      true
+
+
+
+  model_uncertainty:
+
+    description:
+      "Model disagreement triggers review"
+
+    enabled:
+      true
+
+    disagreement_threshold:
+      0.25
+
+
+
+# =============================================================================
+# RISK LEVEL REQUIREMENTS
+# =============================================================================
+
+risk_levels:
+
+
+  low:
+
+    human_review:
+      optional
+
+    reviewers_required:
+      1
+
+    minimum_authority:
+      technical_reviewer
+
+
+
+  medium:
+
+    human_review:
+      required
+
+    reviewers_required:
+      1
+
+    minimum_authority:
+      domain_expert
+
+
+
+  high:
+
+    human_review:
+      required
+
+    reviewers_required:
+      2
+
+    require_independent_reviewers:
+      true
+
+    minimum_authority:
+      senior_domain_expert
+
+
+
+  critical:
+
+    human_review:
+      mandatory
+
+    reviewers_required:
+      3
+
+    require_independent_reviewers:
+      true
+
+    require_institutional_authority:
+      true
+
+    minimum_authority:
+      decision_authority
+
+
+
+# =============================================================================
+# REVIEWER REQUIREMENTS
+# =============================================================================
+
+reviewer_requirements:
+
+
+  competency:
+
+    required:
+      true
+
+    minimum_match_score:
+      0.80
+
+
+
+  certification:
+
+    required_for:
+
+      - climate
+      - health
+      - finance
+      - governance
+
+    validation:
+      mandatory
+
+
+
+  jurisdiction:
+
+    required:
+      true
+
+
+
+  conflict_check:
+
+    required:
+      true
+
+    blocking_conflicts:
+
+      - financial_interest
+      - direct_personal_interest
+      - institutional_bias
+
+
+
+  independence:
+
+    avoid_same:
+
+      - organization
+
+      - project_role
+
+      - funding_relationship
+
+
+
+# =============================================================================
+# DECISION RULES
+# =============================================================================
+
+decision_rules:
+
+
+  approval:
+
+    requires:
+
+      minimum_agreement:
+        0.67
+
+
+      rationale:
+        mandatory
+
+
+      evidence_reference:
+        mandatory
+
+
+
+  rejection:
+
+    requires:
+
+      rationale:
+        mandatory
+
+
+      alternative_action:
+        mandatory
+
+
+
+  override:
+
+    allowed:
+      true
+
+    requires:
+
+      authority_level:
+        governance_authority
+
+
+      justification:
+        mandatory
+
+
+      audit_record:
+        mandatory
+
+
+
+# =============================================================================
+# DISAGREEMENT MANAGEMENT
+# =============================================================================
+
+disagreement:
+
+
+  enabled:
+    true
+
+
+  conditions:
+
+
+    expert_disagreement:
+
+      threshold:
+        0.50
+
+      action:
+        escalate
+
+
+
+    unresolved_after_review:
+
+      action:
+        governance_panel
+
+
+
+# =============================================================================
+# ESCALATION POLICY
+# =============================================================================
+
+escalation:
+
+
+  levels:
+
+
+    level_1:
+
+      role:
+        domain_expert
+
+      timeframe:
+        "48h"
+
+
+
+    level_2:
+
+      role:
+        institutional_authority
+
+      timeframe:
+        "72h"
+
+
+
+    level_3:
+
+      role:
+        governance_committee
+
+      timeframe:
+        "7d"
+
+
+
+# =============================================================================
+# AUDIT REQUIREMENTS
+# =============================================================================
+
+audit:
+
+
+  mandatory_fields:
+
+
+    - case_id
+
+    - reviewer_identity
+
+    - reviewer_authority
+
+    - evidence_considered
+
+    - decision
+
+    - rationale
+
+    - timestamp
+
+
+  retention:
+
+    years:
+      7
+
+
+
+# =============================================================================
+# LEARNING LOOP
+# =============================================================================
+
+learning:
+
+
+  capture_decisions:
+    true
+
+
+  capture_patterns:
+    true
+
+
+  update_future_assignments:
+    true
+
+
+  feedback_metrics:
+
+
+    - reviewer_accuracy
+
+    - decision_consistency
+
+    - escalation_frequency
+
+    - resolution_time

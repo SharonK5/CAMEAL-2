@@ -1,0 +1,113 @@
+version: 1.0.0
+
+name: sensitivity_classification
+
+description: >
+  Defines information sensitivity levels based on potential
+  impact of unauthorized access, disclosure, modification,
+  or misuse within CAMEAL.
+
+levels:
+
+  public:
+    label: Public Information
+    description: >
+      Information intentionally released for public access
+      with minimal harm from disclosure.
+    examples:
+      - public reports
+      - open datasets
+      - published policies
+
+  internal:
+    label: Internal Information
+    description: >
+      Information intended for organizational use but not
+      public distribution.
+    examples:
+      - operational documents
+      - internal assessments
+      - working papers
+
+  sensitive:
+    label: Sensitive Information
+    description: >
+      Information requiring controlled handling because
+      misuse could create operational, social, or economic harm.
+    examples:
+      - unpublished research
+      - program performance data
+      - strategic plans
+
+  confidential:
+    label: Confidential Information
+    description: >
+      Information requiring strong protection due to potential
+      legal, privacy, financial, or institutional impacts.
+    examples:
+      - personal data
+      - protected records
+      - contractual information
+
+  highly_confidential:
+    label: Highly Confidential Information
+    description: >
+      Information where unauthorized disclosure could create
+      severe consequences.
+    examples:
+      - critical infrastructure information
+      - security-sensitive information
+      - protected government records
+
+
+impact_categories:
+
+  privacy:
+    description: >
+      Potential impact on individuals or groups.
+
+  legal:
+    description: >
+      Potential regulatory or contractual consequences.
+
+  operational:
+    description: >
+      Potential disruption to services or operations.
+
+  financial:
+    description: >
+      Potential economic or financial harm.
+
+  security:
+    description: >
+      Potential security or safety consequences.
+
+  reputational:
+    description: >
+      Potential damage to institutional trust.
+
+
+handling_requirements:
+
+  public:
+    encryption_required: false
+    audit_required: false
+
+  internal:
+    encryption_required: false
+    audit_required: true
+
+  sensitive:
+    encryption_required: true
+    audit_required: true
+
+  confidential:
+    encryption_required: true
+    audit_required: true
+    access_approval_required: true
+
+  highly_confidential:
+    encryption_required: true
+    audit_required: true
+    access_approval_required: true
+    continuous_monitoring_required: true

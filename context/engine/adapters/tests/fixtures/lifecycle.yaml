@@ -1,0 +1,60 @@
+version: 1.0.0
+
+lifecycle:
+
+  - id: lifecycle-001
+
+    asset_id: asset-001
+
+    status: active
+
+    version:
+      current: 1.0.0
+
+
+    dates:
+
+      created:
+        2025-01-01
+
+      updated:
+        2025-06-01
+
+
+    governance:
+
+      review_frequency:
+        annual
+
+
+      retention:
+        permanent
+
+
+
+  - id: lifecycle-002
+
+    asset_id: asset-002
+
+    status: approved
+
+    version:
+
+      current:
+        1.0.0
+
+
+    dates:
+
+      created:
+        2025-03-01
+
+
+      updated:
+        2025-04-01
+
+
+    governance:
+
+      review_frequency:
+        annual

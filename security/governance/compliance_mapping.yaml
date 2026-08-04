@@ -1,0 +1,126 @@
+# =============================================================================
+# CAMEAL Security Compliance Mapping
+# =============================================================================
+
+version: "1.0.0"
+
+
+frameworks:
+
+
+  iso_27001:
+
+    controls:
+
+      IAM-001:
+        mapping:
+          - A.5.16
+          - A.8.2
+
+      IAM-002:
+        mapping:
+          - A.5.15
+          - A.8.3
+
+      DATA-002:
+        mapping:
+          - A.8.15
+          - A.8.16
+
+      OPS-001:
+        mapping:
+          - A.8.16
+          - A.5.24
+
+
+
+  nist_csf:
+
+
+    identify:
+
+      - asset_management
+      - governance
+      - risk_assessment
+
+
+    protect:
+
+      - identity_management
+      - access_control
+      - data_security
+
+
+    detect:
+
+      - continuous_monitoring
+      - anomaly_detection
+
+
+    respond:
+
+      - incident_management
+
+
+    recover:
+
+      - improvement_process
+
+
+
+  kenya_data_protection_act:
+
+
+    principles:
+
+
+      - lawful_processing
+
+      - data_minimization
+
+      - security_safeguards
+
+      - accountability
+
+
+    mapped_controls:
+
+
+      security_controls:
+
+        - DATA-001
+        - DATA-002
+        - IAM-001
+
+
+
+  eu_ai_act:
+
+
+    applicable_controls:
+
+
+      high_risk_ai:
+
+        - AI-001
+        - AI-002
+
+
+      governance:
+
+        - human_oversight
+        - risk_management
+        - transparency
+
+
+
+cameal_alignment:
+
+
+  constitutional_links:
+
+    - data_sovereignty
+    - human_accountability
+    - evidence_integrity
+    - explainability
+    - auditability

@@ -1,0 +1,37 @@
+version: 1.0.0
+
+synonyms:
+
+  drought:
+
+    equivalent_terms:
+      - water scarcity
+      - rainfall deficit
+      - dry spell
+      - precipitation shortage
+
+    concept:
+      - environmental.climate_stress
+
+
+  farmer:
+
+    equivalent_terms:
+      - smallholder
+      - producer
+      - agricultural household
+      - grower
+
+    concept:
+      - actor.agricultural_producer
+
+
+  accountability:
+
+    equivalent_terms:
+      - responsibility
+      - oversight
+      - answerability
+
+    concept:
+      - governance.accountability

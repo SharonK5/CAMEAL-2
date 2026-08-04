@@ -1,0 +1,35 @@
+version: 1.0.0
+
+id: political
+
+name: Political Context
+
+description: >
+  Represents political environment, governance stability,
+  policy priorities, and stakeholder dynamics.
+
+dimension: political
+
+attributes:
+
+  governance_model:
+    type: string
+
+
+  policy_priority:
+    type: list
+
+
+  stability:
+
+    type: enum
+
+    values:
+
+      - stable
+      - transitioning
+      - unstable
+
+
+  stakeholder_dynamics:
+    type: list

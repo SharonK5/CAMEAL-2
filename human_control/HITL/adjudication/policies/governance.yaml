@@ -1,0 +1,30 @@
+version: "1.0.0"
+
+
+domain:
+
+  name:
+    governance
+
+
+
+high_impact_decisions:
+
+
+  policy_change:
+
+
+    mandatory_review:
+
+      - policy_expert
+
+      - legal_expert
+
+      - institutional_authority
+
+
+
+constitutional_alignment:
+
+  required:
+    true

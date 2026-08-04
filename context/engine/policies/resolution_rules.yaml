@@ -1,0 +1,58 @@
+version: 1.0.0
+
+id: context_resolution_rules
+
+name: Context Resolution Rules
+
+description: >
+  Defines rules for resolving missing, incomplete,
+  or conflicting context dimensions.
+
+rules:
+
+  - id: RES-001
+    name: mandatory_core_dimensions
+    description: >
+      Every CAMEAL object must resolve the five
+      mandatory context dimensions.
+
+    required_dimensions:
+
+      - spatial
+      - temporal
+      - jurisdictional
+      - institutional
+      - operational
+
+    severity: critical
+
+
+  - id: RES-002
+    name: missing_context_enrichment
+
+    description: >
+      Missing context values should be enriched
+      from trusted repositories.
+
+    action:
+      - query_catalog
+      - query_source_repository
+      - query_knowledge_repository
+
+    fallback:
+      action: human_review
+
+
+  - id: RES-003
+    name: context_provenance_required
+
+    description: >
+      Every resolved context value must retain
+      its origin.
+
+    required_fields:
+
+      - source
+      - timestamp
+      - resolver
+      - confidence

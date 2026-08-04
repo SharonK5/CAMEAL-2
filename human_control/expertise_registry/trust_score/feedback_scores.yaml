@@ -1,0 +1,350 @@
+# =============================================================================
+# CAMEAL Expert Feedback Scores Registry
+# File:
+# human_control/expertise_registry/trust_score/feedback_scores.yaml
+#
+# Purpose:
+#   Stores structured feedback from adjudication participants,
+#   peer reviewers, governance bodies, and outcome validation.
+#
+# Used by:
+#   - performance_history.yaml
+#   - expert_assignment.py
+#   - ranking_engine.py
+#   - learning/adaptation modules
+#
+# Principle:
+#   Feedback is evidence.
+#   Feedback does not override authority or expertise requirements.
+# =============================================================================
+
+version: "1.0.0"
+
+
+registry:
+
+  metadata:
+
+    name:
+      Expert Feedback Scores
+
+    owner:
+      human_control
+
+    classification:
+      internal
+
+
+
+feedback_records:
+
+
+  # ===========================================================================
+  # Climate Expert Feedback
+  # ===========================================================================
+
+  - expert_id:
+      EXP-CLIMATE-001
+
+
+    evaluation_period:
+
+      start:
+        "2026-01-01"
+
+      end:
+        "2026-06-30"
+
+
+
+    feedback_sources:
+
+
+      peer_reviewers:
+
+        count:
+          5
+
+        average_score:
+          0.94
+
+
+      case_requesters:
+
+        count:
+          18
+
+        average_score:
+          0.91
+
+
+      governance_reviewers:
+
+        count:
+          3
+
+        average_score:
+          0.96
+
+
+
+    evaluation_dimensions:
+
+
+      technical_quality:
+
+        score:
+          0.94
+
+        evidence:
+          - accurate interpretation of climate datasets
+          - strong uncertainty handling
+
+
+
+      clarity_of_reasoning:
+
+        score:
+          0.95
+
+        evidence:
+          - explanations were traceable
+          - assumptions documented
+
+
+
+      responsiveness:
+
+        score:
+          0.88
+
+        evidence:
+          - occasional delayed reviews
+
+
+
+      collaboration:
+
+        score:
+          0.93
+
+
+
+      governance_compliance:
+
+        score:
+          0.97
+
+
+
+    qualitative_feedback:
+
+
+      strengths:
+
+        - strong analytical reasoning
+        - clear evidence justification
+        - respects escalation protocols
+
+
+      improvement_areas:
+
+        - improve turnaround time during peak periods
+
+
+
+    aggregated_score:
+
+
+      overall:
+        0.93
+
+
+      confidence:
+        0.90
+
+
+      sample_size:
+        26
+
+
+
+    review_status:
+
+
+      status:
+        accepted
+
+
+      reviewed_by:
+        Human Oversight Committee
+
+
+
+# =============================================================================
+# Agriculture Expert Feedback
+# =============================================================================
+
+  - expert_id:
+      EXP-AGRI-001
+
+
+    evaluation_period:
+
+      start:
+        "2026-01-01"
+
+      end:
+        "2026-06-30"
+
+
+
+    feedback_sources:
+
+
+      peer_reviewers:
+
+        count:
+          4
+
+        average_score:
+          0.87
+
+
+      case_requesters:
+
+        count:
+          15
+
+        average_score:
+          0.90
+
+
+
+    evaluation_dimensions:
+
+
+      technical_quality:
+
+        score:
+          0.89
+
+
+      clarity_of_reasoning:
+
+        score:
+          0.86
+
+
+      responsiveness:
+
+        score:
+          0.92
+
+
+      collaboration:
+
+        score:
+          0.91
+
+
+      governance_compliance:
+
+        score:
+          0.95
+
+
+
+    qualitative_feedback:
+
+
+      strengths:
+
+        - strong farmer-data interpretation
+        - good stakeholder communication
+
+
+      improvement_areas:
+
+        - improve explanation of uncertainty ranges
+
+
+
+    aggregated_score:
+
+
+      overall:
+        0.89
+
+
+      confidence:
+        0.85
+
+
+
+# =============================================================================
+# Feedback Governance Rules
+# =============================================================================
+
+feedback_policy:
+
+
+  scoring_dimensions:
+
+
+    technical_quality:
+      weight:
+        0.30
+
+
+    reasoning_quality:
+      weight:
+        0.25
+
+
+    governance_compliance:
+      weight:
+        0.20
+
+
+    collaboration:
+      weight:
+        0.15
+
+
+    responsiveness:
+      weight:
+        0.10
+
+
+
+  minimum_feedback_requirements:
+
+
+    before_score_update:
+
+      minimum_reviews:
+        5
+
+
+      minimum_sources:
+        2
+
+
+
+  safeguards:
+
+
+    anonymous_feedback_allowed:
+      true
+
+
+    single_negative_review_action:
+      none
+
+
+    repeated_quality_issue_action:
+
+      - coaching
+      - competency_review
+      - assignment_restriction

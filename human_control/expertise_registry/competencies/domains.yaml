@@ -1,0 +1,280 @@
+# =============================================================================
+# CAMEAL Expertise Registry
+# Competency Domains Registry
+#
+# Purpose:
+# Defines recognized knowledge domains and their relationships.
+#
+# Used by:
+# - Expert Assignment Engine
+# - HITL Adjudication
+# - Authority Matrix
+# - Competency Matching
+# - Learning System
+#
+# Version: 1.0.0
+# =============================================================================
+
+version: "1.0.0"
+
+domains:
+
+  climate:
+    name: "Climate Science and Risk"
+    description: >
+      Expertise related to climate systems, climate variability,
+      climate impacts, adaptation, and climate risk assessment.
+
+    category:
+      - environmental_science
+
+    subdomains:
+
+      climate_science:
+        description:
+          "Climate processes, trends, variability, and modelling"
+
+      climate_risk:
+        description:
+          "Assessment of climate hazards, exposure, vulnerability, and risk"
+
+      climate_adaptation:
+        description:
+          "Design and evaluation of climate adaptation interventions"
+
+      climate_forecasting:
+        description:
+          "Climate prediction and scenario modelling"
+
+
+  agriculture:
+    name: "Agriculture and Food Systems"
+    description: >
+      Expertise related to agricultural production, value chains,
+      food security, and farmer systems.
+
+    category:
+      - food_systems
+
+    subdomains:
+
+      crop_production:
+        description:
+          "Crop management and production systems"
+
+      livestock_systems:
+        description:
+          "Animal production and livestock management"
+
+      agricultural_extension:
+        description:
+          "Farmer advisory and knowledge transfer systems"
+
+      agri_finance:
+        description:
+          "Financial services supporting agriculture"
+
+      food_security:
+        description:
+          "Availability, access, and resilience of food systems"
+
+
+  health:
+    name: "Public Health and Healthcare Systems"
+    description: >
+      Expertise related to health systems, epidemiology,
+      disease prevention, and health interventions.
+
+    category:
+      - human_development
+
+    subdomains:
+
+      epidemiology:
+        description:
+          "Disease patterns, surveillance, and outbreak analysis"
+
+      health_systems:
+        description:
+          "Health service delivery and governance"
+
+      monitoring_evaluation:
+        description:
+          "Measurement of health program performance"
+
+      health_policy:
+        description:
+          "Health regulation and policy implementation"
+
+
+  governance:
+    name: "Governance and Public Institutions"
+    description: >
+      Expertise related to public administration,
+      institutional systems, accountability, and policy.
+
+    category:
+      - institutional
+
+    subdomains:
+
+      public_policy:
+        description:
+          "Policy development and analysis"
+
+      institutional_management:
+        description:
+          "Organizational governance and performance"
+
+      accountability:
+        description:
+          "Transparency, oversight, and responsibility systems"
+
+      regulatory_compliance:
+        description:
+          "Legal and regulatory adherence"
+
+
+  data_ai:
+    name: "Data Science and Artificial Intelligence"
+    description: >
+      Expertise related to data systems, AI models,
+      analytics, and responsible AI governance.
+
+    category:
+      - technology
+
+    subdomains:
+
+      data_engineering:
+        description:
+          "Data pipelines, storage, and architecture"
+
+      machine_learning:
+        description:
+          "ML model development and evaluation"
+
+      ai_governance:
+        description:
+          "Responsible AI, risk management, and oversight"
+
+      data_quality:
+        description:
+          "Data validation, reliability, and stewardship"
+
+
+  finance:
+    name: "Finance and Economic Systems"
+    description:
+      "Expertise related to financial systems, investment, and economics."
+
+    category:
+      - economic
+
+    subdomains:
+
+      financial_analysis:
+        description:
+          "Financial modelling and analysis"
+
+      development_finance:
+        description:
+          "Funding models for development programs"
+
+      impact_investing:
+        description:
+          "Investment approaches measuring social impact"
+
+
+  environment:
+    name: "Environmental Management"
+    description: >
+      Expertise related to ecosystems, biodiversity,
+      conservation, and environmental sustainability.
+
+    category:
+      - environmental_science
+
+    subdomains:
+
+      biodiversity:
+        description:
+          "Species, ecosystems, and conservation"
+
+      natural_resources:
+        description:
+          "Land, water, and resource management"
+
+      environmental_assessment:
+        description:
+          "Environmental impact evaluation"
+
+
+  monitoring_evaluation:
+    name: "Monitoring, Evaluation, Accountability and Learning"
+    description: >
+      Expertise related to measurement systems,
+      evidence generation, and adaptive learning.
+
+    category:
+      - management_science
+
+    subdomains:
+
+      indicators:
+        description:
+          "Indicator design and measurement"
+
+      evaluation_design:
+        description:
+          "Evaluation methodologies"
+
+      impact_assessment:
+        description:
+          "Assessment of outcomes and long-term effects"
+
+      learning_systems:
+        description:
+          "Feedback loops and organizational learning"
+
+
+relationships:
+
+  climate:
+    related_domains:
+      - agriculture
+      - environment
+      - data_ai
+
+  agriculture:
+    related_domains:
+      - climate
+      - finance
+      - monitoring_evaluation
+
+  health:
+    related_domains:
+      - governance
+      - data_ai
+      - monitoring_evaluation
+
+  governance:
+    related_domains:
+      - finance
+      - data_ai
+      - monitoring_evaluation
+
+
+validation:
+
+  allow_cross_domain_assignment: true
+
+  minimum_domain_match_score:
+    standard: 0.70
+    high_risk: 0.85
+
+  require_secondary_domain_expert_for:
+
+    - climate_risk
+    - public_policy
+    - ai_governance

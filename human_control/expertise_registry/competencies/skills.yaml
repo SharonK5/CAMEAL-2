@@ -1,0 +1,332 @@
+# ============================================================
+# CAMEAL Expertise Registry
+# Competency Skills Catalogue
+# ============================================================
+
+version: "1.0.0"
+
+metadata:
+
+  name: "CAMEAL Human Expertise Skills Registry"
+
+  description:
+    "Controlled vocabulary of expert skills used for HITL assignment,
+     competency matching, and adjudication workflows."
+
+  governance:
+    owner: "CAMEAL Human Control Layer"
+
+    review_cycle:
+      annual
+
+
+# ============================================================
+# Skill Taxonomy
+# ============================================================
+
+skills:
+
+
+# ============================================================
+# CLIMATE DOMAIN
+# ============================================================
+
+  climate:
+
+    climate_analysis:
+
+      description:
+        "Ability to interpret climate data, trends, and risks."
+
+      skills:
+
+        climate_risk_assessment:
+
+          description:
+            "Assess climate-related hazards, vulnerabilities,
+             and potential impacts."
+
+          evidence_required:
+
+            - professional_experience
+            - publications
+            - assessments_completed
+
+
+        climate_projection_analysis:
+
+          description:
+            "Interpret climate projection datasets and scenarios."
+
+          evidence_required:
+
+            - modelling_experience
+            - climate_training
+
+
+        drought_monitoring:
+
+          description:
+            "Evaluate drought indicators and severity."
+
+          evidence_required:
+
+            - drought_assessment_experience
+            - remote_sensing_experience
+
+
+
+# ============================================================
+# AGRICULTURE DOMAIN
+# ============================================================
+
+  agriculture:
+
+    agricultural_systems:
+
+      description:
+        "Skills related to agricultural production systems."
+
+      skills:
+
+
+        crop_risk_analysis:
+
+          description:
+            "Analyse crop vulnerability to environmental,
+             economic, and operational risks."
+
+
+        smallholder_system_analysis:
+
+          description:
+            "Evaluate smallholder farmer systems,
+             productivity constraints, and resilience."
+
+
+        value_chain_analysis:
+
+          description:
+            "Assess agricultural supply chains,
+             market access, and bottlenecks."
+
+
+
+# ============================================================
+# HEALTH DOMAIN
+# ============================================================
+
+  health:
+
+    public_health:
+
+      skills:
+
+
+        epidemiological_analysis:
+
+          description:
+            "Analyse disease patterns and health risks."
+
+
+        health_program_evaluation:
+
+          description:
+            "Evaluate effectiveness of health interventions."
+
+
+        surveillance_analysis:
+
+          description:
+            "Interpret health surveillance information."
+
+
+
+# ============================================================
+# GOVERNANCE DOMAIN
+# ============================================================
+
+  governance:
+
+    institutional_management:
+
+      skills:
+
+
+        policy_analysis:
+
+          description:
+            "Analyse policies, regulations,
+             and institutional frameworks."
+
+
+        governance_assessment:
+
+          description:
+            "Evaluate governance structures,
+             accountability mechanisms,
+             and institutional capacity."
+
+
+        compliance_review:
+
+          description:
+            "Assess alignment with legal,
+             regulatory, and governance requirements."
+
+
+
+# ============================================================
+# DATA & AI DOMAIN
+# ============================================================
+
+  technology:
+
+    artificial_intelligence:
+
+      skills:
+
+
+        machine_learning_evaluation:
+
+          description:
+            "Evaluate ML model performance,
+             limitations, and risks."
+
+
+        data_quality_assessment:
+
+          description:
+            "Assess completeness, accuracy,
+             and reliability of datasets."
+
+
+        AI_governance_review:
+
+          description:
+            "Evaluate AI systems against governance,
+             ethics, and accountability requirements."
+
+
+
+# ============================================================
+# CROSS-CUTTING SKILLS
+# ============================================================
+
+  cross_cutting:
+
+
+    evidence_assessment:
+
+      skills:
+
+
+        evidence_quality_review:
+
+          description:
+            "Evaluate strength, reliability,
+             and relevance of evidence."
+
+
+        research_synthesis:
+
+          description:
+            "Combine multiple sources into
+             structured findings."
+
+
+    decision_support:
+
+
+      skills:
+
+
+        scenario_analysis:
+
+          description:
+            "Compare alternative futures
+             and possible outcomes."
+
+
+        risk_assessment:
+
+          description:
+            "Identify, evaluate, and prioritize risks."
+
+
+        stakeholder_analysis:
+
+          description:
+            "Analyse actors, incentives,
+             and institutional relationships."
+
+
+
+# ============================================================
+# PROFICIENCY MODEL
+# ============================================================
+
+proficiency_levels:
+
+
+  beginner:
+
+    score_range:
+      0-25
+
+    description:
+      "Basic familiarity with the skill."
+
+
+  intermediate:
+
+    score_range:
+      26-50
+
+    description:
+      "Can independently perform routine tasks."
+
+
+  advanced:
+
+    score_range:
+      51-75
+
+    description:
+      "Can handle complex analysis and mentor others."
+
+
+  expert:
+
+    score_range:
+      76-100
+
+    description:
+      "Recognised authority capable of leading reviews."
+
+
+
+# ============================================================
+# Validation Rules
+# ============================================================
+
+validation:
+
+
+  required_fields:
+
+    - description
+    - evidence_required
+
+
+  skill_assignment:
+
+    minimum_proficiency:
+      intermediate
+
+
+  high_risk_decisions:
+
+    require_level:
+
+      expert

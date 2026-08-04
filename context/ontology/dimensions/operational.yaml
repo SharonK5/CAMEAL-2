@@ -1,0 +1,64 @@
+dimension: operational
+
+version: "1.0"
+
+description:
+  Defines implementation and execution context.
+
+
+entity_types:
+
+  program:
+
+  project:
+
+  intervention:
+
+  workflow:
+
+  activity:
+
+  service:
+
+  process:
+
+
+attributes:
+
+  required:
+
+    - id
+    - name
+    - type
+
+
+optional:
+
+    - status
+    - resources
+    - beneficiaries
+    - implementation_stage
+
+
+relationships:
+
+  implements:
+
+  depends_on:
+
+  produces:
+
+  monitors:
+
+
+validation:
+
+  lifecycle_state_required: true
+
+
+states:
+
+  - planned
+  - active
+  - completed
+  - suspended

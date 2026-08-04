@@ -1,0 +1,261 @@
+# ==========================================================
+# CAMEAL Expertise Registry
+# Proficiency Level Definitions
+#
+# Purpose:
+# Standardizes competency maturity across human experts.
+#
+# Used by:
+# - expert_assignment.py
+# - ranking_engine.py
+# - authority_validator.py
+# - learning/performance evaluation
+#
+# Version: 1.0.0
+# ==========================================================
+
+version: "1.0.0"
+
+proficiency_levels:
+
+  novice:
+
+    level: 1
+
+    description:
+      "Basic awareness of concepts and terminology."
+
+    capabilities:
+
+      - Understands foundational concepts
+      - Can follow established procedures
+      - Requires supervision for complex tasks
+
+    decision_permission:
+
+      independent:
+        false
+
+      review:
+        true
+
+      approve:
+        false
+
+
+    evidence_requirements:
+
+      experience_years:
+        minimum: 0
+
+      training:
+        required: true
+
+
+  practitioner:
+
+    level: 2
+
+    description:
+      "Can apply knowledge in routine situations."
+
+    capabilities:
+
+      - Performs standard assessments
+      - Applies documented methods
+      - Identifies common issues
+      - Requires escalation for unusual cases
+
+    decision_permission:
+
+      independent:
+        limited
+
+      review:
+        true
+
+      approve:
+        limited
+
+
+    evidence_requirements:
+
+      experience_years:
+        minimum: 1
+
+      training:
+        required: true
+
+
+  competent:
+
+    level: 3
+
+    description:
+      "Independently performs professional-level work."
+
+    capabilities:
+
+      - Conducts assessments independently
+      - Interprets evidence
+      - Provides technical recommendations
+      - Reviews practitioner outputs
+
+    decision_permission:
+
+      independent:
+        true
+
+      review:
+        true
+
+      approve:
+        conditional
+
+
+    evidence_requirements:
+
+      experience_years:
+        minimum: 3
+
+      demonstrated_cases:
+        minimum: 5
+
+
+  advanced:
+
+    level: 4
+
+    description:
+      "Recognized specialist capable of handling complex cases."
+
+    capabilities:
+
+      - Resolves complex evidence issues
+      - Mentors other reviewers
+      - Designs methodologies
+      - Handles high-risk assessments
+
+    decision_permission:
+
+      independent:
+        true
+
+      review:
+        true
+
+      approve:
+        true
+
+
+    evidence_requirements:
+
+      experience_years:
+        minimum: 5
+
+      demonstrated_cases:
+        minimum: 15
+
+
+  expert:
+
+    level: 5
+
+    description:
+      "Recognized authority with deep domain expertise."
+
+    capabilities:
+
+      - Provides authoritative judgement
+      - Resolves ambiguous cases
+      - Establishes standards
+      - Provides institutional guidance
+
+    decision_permission:
+
+      independent:
+        true
+
+      review:
+        true
+
+      approve:
+        true
+
+
+    evidence_requirements:
+
+      experience_years:
+        minimum: 10
+
+      demonstrated_cases:
+        minimum: 50
+
+
+# ==========================================================
+# Cross-domain calibration
+# ==========================================================
+
+domain_requirements:
+
+  climate:
+
+    drought_assessment:
+
+      minimum_level:
+        advanced
+
+    climate_projection:
+
+      minimum_level:
+        expert
+
+
+  agriculture:
+
+    crop_risk_assessment:
+
+      minimum_level:
+        competent
+
+
+  health:
+
+    epidemiological_interpretation:
+
+      minimum_level:
+        advanced
+
+
+  governance:
+
+    policy_review:
+
+      minimum_level:
+        expert
+
+
+# ==========================================================
+# Confidence adjustment rules
+# ==========================================================
+
+confidence_adjustments:
+
+  verified_certification:
+    increase:
+      0.05
+
+
+  recent_relevant_experience:
+    increase:
+      0.10
+
+
+  expired_certification:
+    decrease:
+      0.15
+
+
+  unresolved_conflict:
+    decrease:
+      1.00

@@ -1,0 +1,37 @@
+concept: Policy
+
+description: >
+  A formal rule, directive, framework, regulation,
+  or governance instrument.
+
+subtypes:
+
+  - law
+  - regulation
+  - strategy
+  - guideline
+  - standard
+  - procedure
+
+attributes:
+
+  required:
+
+    - id
+    - title
+    - policy_type
+
+  optional:
+
+    - issuing_authority
+    - effective_date
+    - expiry_date
+    - jurisdiction
+    - compliance_requirements
+
+relationships:
+
+  - issued_by
+  - applies_to
+  - enforced_by
+  - supersedes

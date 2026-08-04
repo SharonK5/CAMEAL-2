@@ -1,0 +1,66 @@
+version: 1.0
+
+assignment_rules:
+
+  mandatory:
+
+    domain_match:
+      required: true
+
+    competency_match:
+      required: true
+
+    authority_match:
+      required: true
+
+    conflict_check:
+      required: true
+
+    verified_identity:
+      required: true
+
+
+  severity_rules:
+
+    low:
+
+      reviewers_required:
+        1
+
+
+    medium:
+
+      reviewers_required:
+        1
+
+
+    high:
+
+      reviewers_required:
+        2
+
+      require:
+        independent_reviewers: true
+
+
+    critical:
+
+      reviewers_required:
+        3
+
+      require:
+        institutional_authority: true
+        external_reviewer: true
+
+
+  exclusions:
+
+    cannot_assign_if:
+
+      - conflict_of_interest
+
+      - expired_certification
+
+      - inactive_status
+
+      - jurisdiction_not_authorized

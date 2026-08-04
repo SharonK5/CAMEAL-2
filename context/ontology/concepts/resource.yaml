@@ -1,0 +1,33 @@
+concept: Resource
+
+description: >
+  Any asset, input, capability, or commodity
+  used by a system.
+
+subtypes:
+
+  - financial_resource
+  - human_resource
+  - infrastructure
+  - data_resource
+  - natural_resource
+  - technology_resource
+
+attributes:
+
+  required:
+    - id
+    - name
+    - resource_type
+
+  optional:
+    - quantity
+    - availability
+    - ownership
+    - status
+
+relationships:
+
+  - allocated_to
+  - managed_by
+  - consumed_by

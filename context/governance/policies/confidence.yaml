@@ -1,0 +1,35 @@
+# CAMEAL Confidence Policy
+# Version: 1.0.0
+# Description: Dimension weights, stage thresholds, confidence bands, and formula coefficients
+
+dimension_weights:
+  spatial: 0.30
+  temporal: 0.20
+  jurisdictional: 0.20
+  institutional: 0.15
+  operational: 0.15
+
+stage_thresholds:
+  raw: 0.30
+  extracted: 0.60
+  enriched: 0.75
+  validated: 0.85
+
+# Confidence bands (absolute, used for status classification)
+confidence_bands:
+  HIGH: 0.85
+  MEDIUM: 0.70
+  LOW: 0.0
+
+# Spatial confidence formula coefficients
+formula_coefficients:
+  registry_verified: 0.35
+  hierarchy: 0.30
+  inference: 0.25
+  conflict: 0.10
+
+# Default confidence when dimension lacks a declared value
+default_confidence: 0.5
+
+# Optional: maximum hierarchy depth (if not provided by registry)
+max_hierarchy_depth: 4

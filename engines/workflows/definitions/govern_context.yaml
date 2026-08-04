@@ -1,0 +1,47 @@
+version: "1.0"
+
+workflow:
+
+  id: govern_context
+
+
+  trigger:
+    operation: govern_context
+
+
+  input:
+    type: GovernanceContext
+
+
+  stages:
+
+    - id: policy_evaluation
+      component: governance.policy
+
+
+    - id: risk_assessment
+      component: governance.risk
+
+
+    - id: severity_analysis
+      component: governance.severity
+
+
+    - id: approval
+      component: governance.approval
+
+
+    - id: hitl_router
+      component: governance.hitl
+
+
+    - id: decision
+      component: governance.decision
+
+
+    - id: audit
+      component: audit.engine
+
+
+  output:
+    type: GovernanceDecision

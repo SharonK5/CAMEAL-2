@@ -1,0 +1,50 @@
+version: 1.0.0
+
+id: jurisdictional
+
+name: Jurisdictional Context
+
+description: >
+  Defines the legal, regulatory, administrative, and governance
+  authority applicable to an asset or decision.
+
+dimension: jurisdictional
+
+required: true
+
+attributes:
+
+  authority:
+    type: string
+    required: true
+
+
+  administrative_scope:
+    type: enum
+
+    values:
+      - international
+      - national
+      - regional
+      - county
+      - local
+
+
+  applicable_frameworks:
+    type: list
+
+    examples:
+      - constitution
+      - legislation
+      - regulation
+      - policy
+      - standard
+
+
+  mandates:
+    type: list
+    required: false
+
+
+validation:
+  require_authority_source: true

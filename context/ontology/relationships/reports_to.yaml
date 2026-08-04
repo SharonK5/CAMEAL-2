@@ -1,0 +1,29 @@
+relationship:
+  id: reports_to
+
+  description: >
+    Defines organizational accountability
+    and reporting hierarchy.
+
+  inverse: supervises
+
+  domain:
+    - actor
+    - institution_unit
+    - operational_unit
+
+  range:
+    - actor
+    - institution_unit
+
+  cardinality:
+    type: many_to_one
+
+  properties:
+    transitive: true
+    symmetric: false
+
+  inference:
+    - rule: >
+        If A reports_to B and B reports_to C,
+        then C is accountable for A.

@@ -1,0 +1,34 @@
+relationship:
+  id: inherited_from
+
+  description: >
+    Represents contextual attributes passed from
+    parent entities to child entities.
+
+  inverse: provides_context_to
+
+  domain:
+    - context_entity
+
+  range:
+    - context_entity
+
+  cardinality:
+    type: many_to_one
+
+  properties:
+    transitive: true
+    symmetric: false
+
+  inference:
+    - rule: >
+        Child entity inherits approved attributes
+        from parent context.
+
+  constraints:
+    inheritance_scope:
+      allowed:
+        - spatial
+        - temporal
+        - environmental
+        - jurisdictional

@@ -1,0 +1,26 @@
+capacity:
+
+  EXP-CLM-001:
+
+    limits:
+
+      active_cases:
+        maximum: 5
+
+      critical_cases:
+        maximum: 2
+
+      weekly_hours:
+        maximum: 20
+
+
+    current:
+
+      active_cases:
+        3
+
+      critical_cases:
+        1
+
+      weekly_hours:
+        12

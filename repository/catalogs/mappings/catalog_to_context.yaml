@@ -1,0 +1,143 @@
+version: 1.0.0
+
+id: catalog_to_context_mapping
+
+name: Catalog to Context Mapping Rules
+
+description: >
+  Defines default context requirements applied to catalog categories
+  within the CAMEAL Source Repository.
+
+mappings:
+
+  datasets:
+    context_dimensions:
+      - spatial
+      - temporal
+      - jurisdictional
+      - institutional
+      - operational
+
+    required:
+      - spatial
+      - temporal
+
+    optional:
+      - environmental
+      - socioeconomic
+      - technological
+
+
+  documents:
+    context_dimensions:
+      - temporal
+      - jurisdictional
+      - institutional
+      - operational
+
+    required:
+      - temporal
+
+    optional:
+      - spatial
+      - legal
+      - political
+      - socioeconomic
+
+
+  apis:
+    context_dimensions:
+      - operational
+      - institutional
+      - technological
+      - temporal
+
+    required:
+      - operational
+      - technological
+
+    optional:
+      - jurisdictional
+
+
+  databases:
+    context_dimensions:
+      - institutional
+      - operational
+      - technological
+      - temporal
+
+    required:
+      - institutional
+      - operational
+
+
+  imagery:
+    context_dimensions:
+      - spatial
+      - temporal
+      - environmental
+      - technological
+
+    required:
+      - spatial
+      - temporal
+
+
+  sensors:
+    context_dimensions:
+      - spatial
+      - temporal
+      - operational
+      - technological
+
+    required:
+      - spatial
+      - temporal
+
+
+  surveys:
+    context_dimensions:
+      - spatial
+      - temporal
+      - socioeconomic
+      - institutional
+
+    required:
+      - spatial
+      - temporal
+
+
+  models:
+    context_dimensions:
+      - temporal
+      - operational
+      - technological
+      - environmental
+
+    required:
+      - temporal
+      - operational
+
+
+  indicators:
+    context_dimensions:
+      - temporal
+      - spatial
+      - jurisdictional
+      - institutional
+
+    required:
+      - temporal
+
+
+  knowledge_artifacts:
+    context_dimensions:
+      - provenance
+      - temporal
+      - institutional
+      - operational
+
+    required:
+      - provenance
+      - temporal

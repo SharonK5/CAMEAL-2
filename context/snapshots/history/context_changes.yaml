@@ -1,0 +1,49 @@
+version: 1.0.0
+
+changes:
+
+
+  - change_id: CTX-000001
+
+    timestamp: "2026-07-28T12:00:00Z"
+
+
+    object:
+
+      id: asset_era5_temperature
+
+      type:
+        dataset
+
+
+    migration:
+
+      from_version: "1.0.0"
+
+      to_version: "1.1.0"
+
+
+    changes:
+
+      added:
+
+        - spatial.county
+
+
+      modified:
+
+        - spatial.location_resolution
+
+
+    reason:
+      >
+      Improved geographic precision for county-level analysis.
+
+
+    source:
+      Context Registry Amendment
+
+
+    approved_by:
+
+      - CAMEAL Governance Engine

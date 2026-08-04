@@ -1,0 +1,353 @@
+version: 1.0.0
+
+metadata:
+
+  id: context_matching_rules
+
+  name: Context Matching Rules
+
+  description: >
+    Defines rules for determining applicable context dimensions
+    based on object type, domain, source characteristics,
+    and operational requirements.
+
+  owner: CAMEAL Context Registry
+
+  status: active
+
+
+# ============================================================
+# RULE DEFINITIONS
+# ============================================================
+
+rules:
+
+
+  # ----------------------------------------------------------
+  # Generic mandatory rule
+  # ----------------------------------------------------------
+
+  - id: CORE_OBJECT_CONTEXT
+
+    name: Mandatory CAMEAL Context
+
+    description: >
+      All registered objects must resolve against the
+      five mandatory CAMEAL context dimensions.
+
+    applies_to:
+
+      object_types:
+
+        - asset
+        - document
+        - dataset
+        - evidence
+        - query
+        - model
+        - report
+
+
+    required_context:
+
+      - spatial
+      - temporal
+      - jurisdictional
+      - institutional
+      - operational
+
+
+
+  # ----------------------------------------------------------
+  # Dataset Rules
+  # ----------------------------------------------------------
+
+  - id: DATASET_CONTEXT_RULE
+
+    name: Dataset Context Matching
+
+    description: >
+      Applies context requirements for structured datasets.
+
+    applies_to:
+
+      object_types:
+
+        - dataset
+
+
+    required_context:
+
+      - spatial
+      - temporal
+      - institutional
+      - operational
+
+
+    optional_context:
+
+      - environmental
+      - socioeconomic
+      - technological
+
+
+
+  # ----------------------------------------------------------
+  # Climate Domain
+  # ----------------------------------------------------------
+
+  - id: CLIMATE_DATA_RULE
+
+    name: Climate Data Context
+
+    description: >
+      Context requirements for climate observations,
+      projections, and environmental datasets.
+
+    applies_to:
+
+      domains:
+
+        - climate
+        - weather
+        - environmental
+
+
+    required_context:
+
+      - spatial
+      - temporal
+      - environmental
+
+
+    optional_context:
+
+      - socioeconomic
+      - infrastructure
+
+
+    enrichment_sources:
+
+      - climate_repository
+      - spatial_registry
+      - environmental_registry
+
+
+
+  # ----------------------------------------------------------
+  # Agriculture Domain
+  # ----------------------------------------------------------
+
+  - id: AGRICULTURE_CONTEXT_RULE
+
+    name: Agriculture Context
+
+    applies_to:
+
+      domains:
+
+        - agriculture
+        - food_security
+
+
+    required_context:
+
+      - spatial
+      - temporal
+      - operational
+
+
+    optional_context:
+
+      - environmental
+      - socioeconomic
+      - demographic
+
+
+    enrichment_sources:
+
+      - agricultural_registry
+      - climate_registry
+
+
+
+  # ----------------------------------------------------------
+  # Health Domain
+  # ----------------------------------------------------------
+
+  - id: HEALTH_CONTEXT_RULE
+
+    name: Health Data Context
+
+    applies_to:
+
+      domains:
+
+        - health
+        - public_health
+
+
+    required_context:
+
+      - spatial
+      - temporal
+      - jurisdictional
+      - institutional
+
+
+    optional_context:
+
+      - demographic
+      - socioeconomic
+      - infrastructure
+
+
+    sensitivity:
+
+      classification:
+
+        - confidential
+        - restricted
+
+
+
+  # ----------------------------------------------------------
+  # Policy / Governance Documents
+  # ----------------------------------------------------------
+
+  - id: POLICY_DOCUMENT_RULE
+
+    name: Governance Document Context
+
+    applies_to:
+
+      object_types:
+
+        - policy
+        - regulation
+        - legislation
+        - strategy
+        - framework
+
+
+    required_context:
+
+      - jurisdictional
+      - institutional
+      - temporal
+
+
+    optional_context:
+
+      - political
+      - legal
+      - socioeconomic
+
+
+
+  # ----------------------------------------------------------
+  # Research Evidence
+  # ----------------------------------------------------------
+
+  - id: RESEARCH_EVIDENCE_RULE
+
+    name: Research Evidence Context
+
+    applies_to:
+
+      object_types:
+
+        - research_paper
+        - report
+        - evidence
+
+
+    required_context:
+
+      - spatial
+      - temporal
+      - institutional
+
+
+    optional_context:
+
+      - technological
+      - environmental
+
+
+    provenance_required: true
+
+
+
+  # ----------------------------------------------------------
+  # AI / Model Context
+  # ----------------------------------------------------------
+
+  - id: AI_MODEL_RULE
+
+    name: AI Model Context
+
+    applies_to:
+
+      object_types:
+
+        - model
+        - algorithm
+
+
+    required_context:
+
+      - operational
+      - institutional
+
+
+    optional_context:
+
+      - technological
+      - security
+
+
+    additional_requirements:
+
+      - model_provenance
+      - training_data_context
+      - performance_context
+
+
+
+  # ----------------------------------------------------------
+  # Query Context
+  # ----------------------------------------------------------
+
+  - id: QUERY_CONTEXT_RULE
+
+    name: Query Context Matching
+
+    applies_to:
+
+      object_types:
+
+        - query
+
+
+    required_context:
+
+      - temporal
+      - operational
+
+
+    optional_context:
+
+      - spatial
+      - jurisdictional
+      - institutional
+
+
+    query_types:
+
+      - decision_support
+      - analysis
+      - retrieval
+      - research
+      - drafting
+      - monitoring

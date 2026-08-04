@@ -1,0 +1,113 @@
+from .base_adapter import BaseAdapter
+class OntologyAdapter(BaseAdapter):
+
+    # Connection
+    def connect(self):
+        ...
+
+    def disconnect(self):
+        ...
+
+    def health_check(self):
+        ...
+
+    # Entity
+    def get_entity(self, entity_id):
+        ...
+
+    def resolve_entity(self, value):
+        ...
+
+    def entity_exists(self, entity_id):
+        ...
+
+    def list_entities(self):
+        ...
+
+    # Concept
+    def get_concept(self, concept_id):
+        ...
+
+    def resolve_concept(self, value):
+        ...
+
+    def find_concepts(self, query):
+        ...
+
+    # Relationships
+    def get_relationships(self, entity_id):
+        ...
+
+    def resolve_relationships(self, entity_id):
+        ...
+
+    def get_parent(self, entity_id):
+        ...
+
+    def get_children(self, entity_id):
+        ...
+
+    def get_neighbors(self, entity_id):
+        ...
+
+    # Vocabulary
+    def get_term(self, value):
+        ...
+
+    def resolve_synonyms(self, value):
+        ...
+
+    def resolve_aliases(self, value):
+        ...
+
+    def normalize_term(self, value):
+        ...
+
+    # Taxonomy
+    def classify(self, value):
+        ...
+
+    def get_domain(self, value):
+        ...
+
+    def get_taxonomy(self):
+        ...
+
+    def get_hierarchy(self, node):
+        ...
+
+    # Semantics
+    def semantic_similarity(self, left, right):
+        ...
+
+    def infer_semantics(self, entity):
+        ...
+
+    def map_context(self, context):
+        ...
+
+    def build_semantic_context(self, entity):
+        ...
+
+    # Validation
+    def validate_entity(self, entity):
+        ...
+
+    def validate_relationship(self, relationship):
+        ...
+
+    def validate_mapping(self, mapping):
+        ...
+
+    def validate_context(self, context):
+        ...
+
+    # Utilities
+    def transform(self, obj):
+        ...
+
+    def serialize(self, obj):
+        ...
+
+    def export(self, obj):
+        ...

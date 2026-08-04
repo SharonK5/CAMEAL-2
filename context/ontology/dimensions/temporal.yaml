@@ -1,0 +1,61 @@
+dimension: temporal
+
+version: "1.0"
+
+description: >
+  Represents time-based context including observation,
+  reporting, validity, and forecast periods.
+
+
+entity_types:
+
+  instant:
+    description: Point in time
+
+  interval:
+    description: Time range
+
+  period:
+    examples:
+      - year
+      - quarter
+      - season
+
+  event:
+    description: Time-bound occurrence
+
+
+attributes:
+
+  required:
+    - id
+    - start_time
+
+
+  optional:
+    - end_time
+    - frequency
+    - timezone
+    - confidence_window
+
+
+relationships:
+
+  precedes:
+    directional: true
+
+  overlaps:
+    symmetric: true
+
+  derived_from:
+    directional: true
+
+
+validation:
+
+  chronology_check: true
+
+
+inference:
+
+  - rule: evidence_validity_requires_time_alignment

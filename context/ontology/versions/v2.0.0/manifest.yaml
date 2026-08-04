@@ -1,0 +1,239 @@
+# =============================================================================
+# CAMEAL Context Ontology Manifest
+# Version 2.0.0
+# =============================================================================
+
+manifest:
+  id: "cameal-context-ontology-v2.0.0"
+
+  name: "CAMEAL Context Ontology"
+
+  version: "2.0.0"
+
+  status: "stable"
+
+  description: >
+    Second major release of the CAMEAL Context Ontology.
+    Introduces enhanced semantic reasoning, cross-domain context
+    integration, ontology modularization, and governance metadata.
+
+  release_date: "2027-03-15"
+
+  ontology_version: "2.0.0"
+
+  schema_version: "2.0"
+
+  semantic_versioning: true
+
+# =============================================================================
+# Ownership
+# =============================================================================
+
+owner:
+  organization: "Trajectory Strategy & Management Consultants"
+  project: "CAMEAL"
+  maintainer: "CAMEAL Governance Board"
+
+# =============================================================================
+# Compatibility
+# =============================================================================
+
+compatibility:
+
+  kernel:
+    minimum: "2.0.0"
+    maximum: "2.x"
+
+  context_engine:
+    minimum: "2.0.0"
+
+  repository:
+    minimum: "2.0.0"
+
+  governance:
+    minimum: "2.0.0"
+
+  migration:
+    supported_from:
+      - "1.0.0"
+      - "1.1.0"
+
+    automatic: true
+
+# =============================================================================
+# Packages
+# =============================================================================
+
+packages:
+
+  dimensions:
+    version: "2.0.0"
+    path: "dimensions/"
+    checksum: ""
+
+  concepts:
+    version: "2.0.0"
+    path: "concepts/"
+    checksum: ""
+
+  relationships:
+    version: "2.0.0"
+    path: "relationships/"
+    checksum: ""
+
+  constraints:
+    version: "2.0.0"
+    path: "constraints/"
+    checksum: ""
+
+  mappings:
+    version: "2.0.0"
+    path: "mappings/"
+    checksum: ""
+
+  vocabularies:
+    version: "2.0.0"
+    path: "vocabularies/"
+    checksum: ""
+
+# =============================================================================
+# New Capabilities
+# =============================================================================
+
+capabilities:
+
+  semantic_reasoning: true
+
+  ontology_inference: true
+
+  conflict_resolution: true
+
+  context_normalization: true
+
+  provenance_tracking: true
+
+  cross_domain_mapping: true
+
+  ontology_versioning: true
+
+# =============================================================================
+# Statistics
+# =============================================================================
+
+statistics:
+
+  dimensions: 6
+
+  concepts: 24
+
+  relationships: 32
+
+  constraints: 18
+
+  vocabularies: 12
+
+  mappings: 15
+
+# =============================================================================
+# Dependencies
+# =============================================================================
+
+dependencies:
+
+  registry:
+    - context/registry
+
+  validators:
+    - context/validators
+
+  provenance:
+    - context/provenance
+
+  versioning:
+    - context/versioning
+
+# =============================================================================
+# Integrity
+# =============================================================================
+
+integrity:
+
+  checksum_algorithm: "SHA256"
+
+  checksum: ""
+
+  signed: true
+
+  signature: ""
+
+# =============================================================================
+# Governance
+# =============================================================================
+
+governance:
+
+  approved: true
+
+  approved_by: "CAMEAL Architecture Review Board"
+
+  approval_date: "2027-03-10"
+
+  review_cycle: "annual"
+
+  next_review: "2028-03-10"
+
+# =============================================================================
+# Lifecycle
+# =============================================================================
+
+lifecycle:
+
+  deprecated: false
+
+  predecessor: "1.1.0"
+
+  successor: null
+
+  supported_until: "2030-03-15"
+
+# =============================================================================
+# Breaking Changes
+# =============================================================================
+
+breaking_changes:
+
+  - "Context schema upgraded to version 2.0"
+  - "Operational ontology reorganized"
+  - "Relationship identifiers standardized"
+  - "Inference engine requires normalized context"
+  - "Validation rules use the new constraint framework"
+
+# =============================================================================
+# Migration
+# =============================================================================
+
+migration:
+
+  required: true
+
+  migration_script: "migrations/v1_to_v2.py"
+
+  rollback_supported: true
+
+  rollback_version: "1.1.0"
+
+# =============================================================================
+# Metadata
+# =============================================================================
+
+metadata:
+
+  license: "Proprietary"
+
+  language: "en"
+
+  encoding: "UTF-8"
+
+  created: "2027-03-15"
+
+  updated: "2027-03-15"

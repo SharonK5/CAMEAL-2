@@ -1,0 +1,400 @@
+# =============================================================================
+# CAMEAL Expert Calibration History Registry
+#
+# File:
+# human_control/expertise_registry/trust_score/calibration_history.yaml
+#
+# Purpose:
+#   Tracks expert judgment calibration over time.
+#
+# Used by:
+#   - expert_assignment.py
+#   - learning_loop.py
+#   - HITL improvement processes
+#   - governance audits
+#
+# Principle:
+#   Calibration improves human-AI collaboration.
+#   It does not replace human authority.
+# =============================================================================
+
+version: "1.0.0"
+
+
+registry:
+
+  metadata:
+
+    name:
+      Expert Calibration History
+
+    owner:
+      human_control
+
+    classification:
+      internal
+
+
+
+calibration_records:
+
+
+  # ===========================================================================
+  # Climate Expert Calibration
+  # ===========================================================================
+
+  - expert_id:
+      EXP-CLIMATE-001
+
+
+    domain:
+      climate
+
+
+    calibration_period:
+
+      start:
+        "2026-01-01"
+
+      end:
+        "2026-06-30"
+
+
+
+    assessments:
+
+
+      total_predictions_or_reviews:
+        42
+
+
+
+      confidence_alignment:
+
+
+        description:
+          "Comparison between stated confidence and validated outcomes."
+
+
+        score:
+          0.91
+
+
+
+      uncertainty_handling:
+
+
+        description:
+          "Ability to identify uncertainty boundaries."
+
+
+        score:
+          0.94
+
+
+
+      evidence_update_behavior:
+
+
+        description:
+          "Ability to revise conclusions when new evidence appears."
+
+
+        score:
+          0.96
+
+
+
+      bias_detection:
+
+
+        description:
+          "Ability to recognize assumptions and limitations."
+
+
+        score:
+          0.89
+
+
+
+    calibration_events:
+
+
+      - event_id:
+          CAL-CLM-001
+
+
+        case_type:
+          drought_classification
+
+
+        initial_assessment:
+
+
+          confidence:
+            0.80
+
+
+          conclusion:
+            "Severe drought"
+
+
+
+        new_evidence:
+
+
+          source:
+            CHIRPS rainfall analysis
+
+
+          impact:
+            "Moderate drought classification supported"
+
+
+
+        expert_response:
+
+
+          updated_decision:
+            "Moderate drought"
+
+
+          adaptation:
+            true
+
+
+          learning_value:
+            high
+
+
+
+    reliability_trends:
+
+
+      confidence_calibration:
+
+        previous:
+          0.87
+
+        current:
+          0.91
+
+
+
+      overconfidence_rate:
+
+        current:
+          0.04
+
+
+
+      underconfidence_rate:
+
+        current:
+          0.08
+
+
+
+    improvement_actions:
+
+
+      required:
+        false
+
+
+
+# =============================================================================
+# Agriculture Expert Calibration
+# =============================================================================
+
+
+  - expert_id:
+      EXP-AGRI-001
+
+
+    domain:
+      agriculture
+
+
+    calibration_period:
+
+
+      start:
+        "2026-01-01"
+
+      end:
+        "2026-06-30"
+
+
+
+    assessments:
+
+
+      total_predictions_or_reviews:
+        36
+
+
+
+      confidence_alignment:
+
+        score:
+          0.86
+
+
+
+      uncertainty_handling:
+
+        score:
+          0.82
+
+
+
+      evidence_update_behavior:
+
+        score:
+          0.90
+
+
+
+      bias_detection:
+
+        score:
+          0.85
+
+
+
+    calibration_events:
+
+
+      - event_id:
+          CAL-AGRI-001
+
+
+        case_type:
+          crop_failure_risk
+
+
+        initial_assessment:
+
+
+          confidence:
+            0.90
+
+
+          conclusion:
+            "High crop failure risk"
+
+
+
+        new_evidence:
+
+
+          source:
+            farmer field observations
+
+
+          impact:
+            "Risk downgraded"
+
+
+
+        expert_response:
+
+
+          updated_decision:
+            "Moderate crop risk"
+
+
+          adaptation:
+            true
+
+
+
+    improvement_actions:
+
+
+      required:
+        true
+
+
+      actions:
+
+        - improve uncertainty scoring
+        - participate in seasonal calibration workshop
+
+
+
+# =============================================================================
+# Calibration Scoring Framework
+# =============================================================================
+
+
+calibration_model:
+
+
+  dimensions:
+
+
+    confidence_alignment:
+
+      weight:
+        0.30
+
+
+
+    evidence_responsiveness:
+
+      weight:
+        0.25
+
+
+
+    uncertainty_management:
+
+      weight:
+        0.20
+
+
+
+    revision_behavior:
+
+      weight:
+        0.15
+
+
+
+    bias_awareness:
+
+      weight:
+        0.10
+
+
+
+  interpretation:
+
+
+    highly_calibrated:
+
+      minimum_score:
+        0.90
+
+
+
+    calibrated:
+
+      minimum_score:
+        0.75
+
+
+
+    needs_improvement:
+
+      minimum_score:
+        0.60
+
+
+
+    review_required:
+
+      minimum_score:
+        0.50

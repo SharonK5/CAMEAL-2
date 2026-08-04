@@ -1,0 +1,172 @@
+version: 1.0.0
+
+name: domain_classification
+
+description: >
+  Defines knowledge and operational domains used to classify
+  sources, evidence, knowledge objects, and analytical outputs
+  within CAMEAL.
+
+categories:
+
+  agriculture:
+    label: Agriculture
+    description: >
+      Food systems, farming, livestock, fisheries,
+      agricultural production, and value chains.
+    subdomains:
+      - crops
+      - livestock
+      - fisheries
+      - agribusiness
+      - food_security
+      - extension_services
+
+  climate:
+    label: Climate
+    description: >
+      Climate systems, risks, adaptation, mitigation,
+      and climate impacts.
+    subdomains:
+      - climate_change
+      - adaptation
+      - mitigation
+      - climate_risk
+      - projections
+      - resilience
+
+  environment:
+    label: Environment
+    description: >
+      Natural systems, ecosystems, conservation,
+      and environmental management.
+    subdomains:
+      - biodiversity
+      - ecosystems
+      - conservation
+      - pollution
+      - natural_resources
+
+  health:
+    label: Health
+    description: >
+      Public health, healthcare systems, disease,
+      nutrition, and wellbeing.
+    subdomains:
+      - public_health
+      - epidemiology
+      - healthcare_delivery
+      - nutrition
+      - disease_surveillance
+
+  governance:
+    label: Governance
+    description: >
+      Public administration, institutions, policies,
+      accountability, and decision systems.
+    subdomains:
+      - public_policy
+      - administration
+      - accountability
+      - institutions
+      - civic_services
+
+  finance:
+    label: Finance
+    description: >
+      Financial systems, markets, investments,
+      budgeting, and economic management.
+    subdomains:
+      - banking
+      - budgeting
+      - investment
+      - financial_inclusion
+      - insurance
+
+  education:
+    label: Education
+    description: >
+      Learning systems, skills development,
+      research, and knowledge transfer.
+    subdomains:
+      - schools
+      - higher_education
+      - vocational_training
+      - literacy
+      - research
+
+  infrastructure:
+    label: Infrastructure
+    description: >
+      Physical and digital infrastructure systems.
+    subdomains:
+      - transport
+      - energy
+      - water
+      - telecommunications
+      - housing
+
+  technology:
+    label: Technology
+    description: >
+      Digital systems, computing, artificial intelligence,
+      and technology innovation.
+    subdomains:
+      - artificial_intelligence
+      - data_systems
+      - cybersecurity
+      - digital_transformation
+      - software
+
+  social_development:
+    label: Social Development
+    description: >
+      Human development, poverty, inclusion,
+      and community wellbeing.
+    subdomains:
+      - livelihoods
+      - poverty
+      - gender
+      - inclusion
+      - social_protection
+
+  disaster_risk_management:
+    label: Disaster Risk Management
+    description: >
+      Disaster preparedness, response, recovery,
+      and resilience.
+    subdomains:
+      - hazards
+      - emergency_response
+      - preparedness
+      - recovery
+
+  biodiversity:
+    label: Biodiversity
+    description: >
+      Species, ecosystems, conservation science,
+      and ecological monitoring.
+    subdomains:
+      - species
+      - habitats
+      - ecological_monitoring
+      - conservation_planning
+
+  research:
+    label: Research and Innovation
+    description: >
+      Scientific research, innovation systems,
+      and knowledge generation.
+    subdomains:
+      - science
+      - innovation
+      - experimentation
+      - publications
+
+  cross_cutting:
+    label: Cross-Cutting
+    description: >
+      Sources applicable across multiple domains.
+    subdomains:
+      - multi_sector
+      - interdisciplinary

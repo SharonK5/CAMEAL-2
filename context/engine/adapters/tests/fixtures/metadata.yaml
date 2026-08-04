@@ -1,0 +1,97 @@
+version: 1.0.0
+
+metadata:
+
+  - id: metadata-001
+
+    asset_id: asset-001
+
+    ownership:
+
+      organization:
+        name: Copernicus Climate Data Store
+
+        type:
+          - international
+
+
+    technical:
+
+      format:
+        - netcdf
+
+      access_method:
+        - api
+
+
+    context:
+
+      spatial:
+
+        scope:
+          global
+
+
+      temporal:
+
+        coverage:
+          start: 1940-01-01
+          end: 2025-12-31
+
+
+      institutional:
+
+        custodian:
+          Copernicus
+
+
+      operational:
+
+        usage:
+          - climate_analysis
+          - modelling
+
+
+
+  - id: metadata-002
+
+    asset_id: asset-002
+
+    ownership:
+
+      organization:
+        name: County Government of Kakamega
+
+        type:
+          - government
+
+
+    technical:
+
+      format:
+        - pdf
+
+
+    context:
+
+      spatial:
+
+        country:
+          Kenya
+
+        county:
+          Kakamega
+
+
+      temporal:
+
+        year:
+          2025
+
+
+      operational:
+
+        usage:
+
+          - planning
+          - decision_support

@@ -1,0 +1,68 @@
+version: "1.0.0"
+
+conflict_resolution:
+
+
+  priority_order:
+
+    evidence_quality:
+      - verified
+      - authoritative
+      - validated
+      - inferred
+      - unknown
+
+
+    source_authority:
+
+      government:
+        priority: 1
+
+      research_institution:
+        priority: 2
+
+      organization:
+        priority: 3
+
+      user_input:
+        priority: 4
+
+
+
+  conflict_types:
+
+
+    spatial_conflict:
+
+      detection:
+        compare:
+          dimension: spatial
+
+
+      resolution:
+
+        if:
+          source_priority_difference: true
+
+        action:
+          select_highest_authority
+
+
+
+    temporal_conflict:
+
+      action:
+        preserve_all_versions
+
+      escalation:
+        required: true
+
+
+
+    institutional_conflict:
+
+      action:
+        create_competing_assertions
+
+      require:
+        human_review: true

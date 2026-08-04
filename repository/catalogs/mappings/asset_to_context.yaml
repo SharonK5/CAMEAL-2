@@ -1,0 +1,69 @@
+version: 1.0.0
+
+id: asset_to_context_mapping
+
+name: Generic Asset Context Mapping
+
+description: >
+  Defines the common context requirements inherited by all
+  CAMEAL catalog assets.
+
+asset:
+
+  mandatory_context:
+    - spatial
+    - temporal
+    - provenance
+    - institutional
+    - operational
+
+
+context_rules:
+
+  spatial:
+    description: >
+      Geographic location or spatial reference associated
+      with an asset.
+
+    required_fields:
+      - location
+      - geography_level
+
+
+  temporal:
+    description: >
+      Time validity, creation period, observation period,
+      or update cycle.
+
+    required_fields:
+      - created_at
+      - valid_period
+
+
+  provenance:
+    description: >
+      Origin, ownership, lineage, and transformation history.
+
+    required_fields:
+      - source_id
+      - lineage
+
+
+  institutional:
+    description: >
+      Organizations responsible for creation, ownership,
+      governance, or use.
+
+    required_fields:
+      - owner
+      - custodian
+
+
+  operational:
+    description: >
+      How the asset is accessed, processed, consumed,
+      or integrated.
+
+    required_fields:
+      - lifecycle_status
+      - access_method

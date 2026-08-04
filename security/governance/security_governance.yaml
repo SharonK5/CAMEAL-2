@@ -1,0 +1,122 @@
+# =============================================================================
+# CAMEAL Security Governance Framework
+# Defines security governance principles, authority, accountability,
+# and decision structures.
+# =============================================================================
+
+version: "1.0.0"
+
+metadata:
+  name: "CAMEAL Security Governance Framework"
+  domain: "security"
+  classification: "internal"
+  owner: "CAMEAL Security Governance Council"
+
+governance:
+
+  purpose:
+    description: >
+      Establish the principles, responsibilities, and decision mechanisms
+      governing security across the CAMEAL ecosystem.
+
+  objectives:
+
+    - id: SEC-GOV-001
+      objective: "Protect confidentiality, integrity, and availability of CAMEAL assets"
+
+    - id: SEC-GOV-002
+      objective: "Ensure all data, AI systems, users, and services operate within approved trust boundaries"
+
+    - id: SEC-GOV-003
+      objective: "Enable accountable and auditable security decisions"
+
+    - id: SEC-GOV-004
+      objective: "Align security operations with CAMEAL constitutional principles"
+
+
+principles:
+
+  - id: PRINCIPLE-001
+    name: "Security by Design"
+    description: >
+      Security controls must be embedded into architecture,
+      workflows, and lifecycle processes.
+
+  - id: PRINCIPLE-002
+    name: "Zero Trust"
+    description: >
+      No user, service, model, API, or external source is trusted
+      without verification.
+
+  - id: PRINCIPLE-003
+    name: "Least Privilege"
+    description: >
+      Access rights must be limited to the minimum required.
+
+  - id: PRINCIPLE-004
+    name: "Human Accountability"
+    description: >
+      High-impact security decisions require human oversight.
+
+  - id: PRINCIPLE-005
+    name: "Evidence-Based Security"
+    description: >
+      Security decisions must be supported by logs, evidence,
+      provenance, and risk assessments.
+
+
+authority:
+
+  security_governance_council:
+
+    responsibilities:
+      - approve_security_architecture
+      - approve_security_policies
+      - review_security_risk
+      - oversee_incidents
+
+  security_operations:
+
+    responsibilities:
+      - implement_controls
+      - monitor_security_events
+      - maintain_security_services
+
+  system_owners:
+
+    responsibilities:
+      - classify_assets
+      - approve_access
+      - manage lifecycle
+
+
+decision_rights:
+
+  architecture_changes:
+    approval_required: true
+    approver:
+      - security_governance_council
+
+  high_risk_access:
+    approval_required: true
+    human_review: true
+
+  AI_model_access:
+    approval_required: true
+    security_review: true
+
+
+integration:
+
+  components:
+
+    - kernel
+    - cameal_os
+    - knowledge_repository
+    - intelligence_layer
+    - query_layer
+    - external_connectors
+
+  enforcement_point:
+
+    component: "security/orchestration/security_orchestrator"

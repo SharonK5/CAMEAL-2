@@ -1,0 +1,67 @@
+version: "1.0"
+
+workflow:
+  id: construct_context
+  name: "Context Construction Workflow"
+  description: >
+    Converts raw evidence into a validated GovernanceContext.
+
+  trigger:
+    operation: construct_context
+
+  input:
+    type: EvidenceCollection
+    required:
+      - evidence
+
+  execution:
+    mode: sequential
+
+  stages:
+
+    - id: evidence_validation
+      component: evidence.validator
+      required: true
+
+    - id: normalization
+      component: normalization.pipeline
+      required: true
+
+    - id: resolution
+      component: construction.resolver
+      required: true
+
+    - id: ontology_enrichment
+      component: knowledge.ontology
+      required: true
+
+    - id: inference
+      component: inference.engine
+      required: false
+      condition:
+        confidence_threshold: 0.70
+
+    - id: validation
+      component: construction.validator
+      required: true
+
+    - id: provenance
+      component: provenance.builder
+      required: true
+
+    - id: metadata
+      component: metadata.builder
+      required: true
+
+    - id: registry
+      component: context.registry
+      required: true
+
+
+  output:
+    type: GovernanceContext
+
+  events:
+    emit:
+      - ContextConstructionStarted
+      - ContextConstructed

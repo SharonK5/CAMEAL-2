@@ -1,0 +1,37 @@
+concept: Location
+
+description: >
+  A geographic entity where events, operations,
+  actors, and resources exist.
+
+subtypes:
+
+  - country
+  - county
+  - region
+  - sub_county
+  - ward
+  - village
+  - facility
+  - ecosystem
+  - watershed
+
+attributes:
+
+  required:
+    - id
+    - name
+    - location_type
+
+  optional:
+    - latitude
+    - longitude
+    - boundary
+    - administrative_code
+
+relationships:
+
+  - contains
+  - contained_by
+  - adjacent_to
+  - overlaps

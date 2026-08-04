@@ -1,0 +1,119 @@
+version: 1.0.0
+
+name: authority_classification
+
+description: >
+  Defines source authority levels used by CAMEAL to evaluate
+  trust, evidence strength, and suitability for decision support.
+
+categories:
+
+  primary:
+    label: Primary Source
+    description: >
+      Original information directly collected, measured,
+      observed, or recorded by the source owner.
+    examples:
+      - sensor observations
+      - census data
+      - administrative records
+      - field measurements
+
+  official:
+    label: Official Source
+    description: >
+      Information formally released by a recognized authority
+      with institutional responsibility.
+    examples:
+      - government reports
+      - official statistics
+      - regulatory publications
+      - approved policies
+
+  peer_reviewed:
+    label: Peer Reviewed Source
+    description: >
+      Research outputs evaluated through academic or scientific
+      review processes.
+    examples:
+      - journal articles
+      - scientific assessments
+      - academic publications
+
+  institutional:
+    label: Institutional Source
+    description: >
+      Information produced by established organizations with
+      recognized expertise.
+    examples:
+      - research institutes
+      - development organizations
+      - technical agencies
+
+  expert_assessed:
+    label: Expert Assessed Source
+    description: >
+      Information reviewed or validated by qualified experts
+      but not formally published through peer review.
+    examples:
+      - technical reviews
+      - expert assessments
+      - advisory reports
+
+  community_generated:
+    label: Community Generated Source
+    description: >
+      Information generated through community participation,
+      citizen science, or local knowledge systems.
+    examples:
+      - farmer observations
+      - community monitoring
+      - local ecological knowledge
+
+  secondary:
+    label: Secondary Source
+    description: >
+      Information derived from other sources rather than
+      directly collected.
+    examples:
+      - summaries
+      - reviews
+      - aggregated reports
+
+  tertiary:
+    label: Tertiary Source
+    description: >
+      General reference material with limited evidentiary weight.
+    examples:
+      - encyclopedias
+      - educational summaries
+      - public explainers
+
+
+scoring:
+
+  scale:
+    minimum: 1
+    maximum: 5
+
+  interpretation:
+    "5":
+      label: Very High Authority
+    "4":
+      label: High Authority
+    "3":
+      label: Moderate Authority
+    "2":
+      label: Low Authority
+    "1":
+      label: Informational Only
+
+
+assessment_factors:
+
+  - methodological_rigor
+  - transparency
+  - reproducibility
+  - institutional_credibility
+  - update_frequency
+  - independent_validation

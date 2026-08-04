@@ -1,0 +1,57 @@
+version: 1.0
+
+verification_records:
+
+  - verification_id: VER-00001
+
+    expert_id:
+      EXP-CLM-001
+
+    verification_type:
+      competency
+
+    subject:
+      domain:
+        climate
+
+      competency:
+        drought_assessment
+
+    evidence:
+
+      - type:
+          certificate
+
+        reference:
+          CERT-001
+
+      - type:
+          employment_record
+
+        organization:
+          County Environment Department
+
+
+    verification:
+
+      method:
+        document_review
+
+      verified_by:
+        USER-ADMIN-001
+
+      authority:
+        registry_manager
+
+
+      status:
+        verified
+
+
+    timestamps:
+
+      verified_at:
+        2026-07-29T10:00:00Z
+
+      next_review:
+        2027-07-29T10:00:00Z

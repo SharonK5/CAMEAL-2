@@ -1,0 +1,47 @@
+version: "1.0"
+
+embedding:
+
+  provider: sentence_transformer
+
+
+  models:
+
+    default:
+      name: all-MiniLM-L6-v2
+      dimensions: 384
+
+
+    high_accuracy:
+      name: mxbai-embed-large
+      dimensions: 1024
+
+
+  preprocessing:
+
+    lowercase: true
+
+    remove_noise: true
+
+    normalize_unicode: true
+
+
+  chunk_query:
+
+    enabled: true
+
+    max_query_parts: 5
+
+
+  similarity:
+
+    metric: cosine
+
+    normalize_vectors: true
+
+
+  caching:
+
+    enabled: true
+
+    ttl_seconds: 86400

@@ -1,0 +1,17 @@
+institutional:
+  identifier: sample-org
+  name: Sample Organization
+  institution_type: research
+jurisdictional:
+  authority: Sample Authority
+spatial:
+  country: Kenya
+  county: Kakamega
+temporal:
+  start: 2024-01-01
+  end: 2024-12-31
+operational:
+  status: active
+metadata:
+  source: test
+  version: 1

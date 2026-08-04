@@ -1,0 +1,200 @@
+# =============================================================================
+# CAMEAL Context Repository Configuration
+# =============================================================================
+# Purpose:
+#   Defines the persistence configuration for the Context Repository.
+#
+# Version:
+#   1.0.0
+# =============================================================================
+
+version: 1.0.0
+
+repository:
+
+  # Default persistence backend
+  default_backend: memory
+
+  # Available repository implementations
+  backends:
+
+    memory:
+      enabled: true
+      class: MemoryRepository
+
+    sqlite:
+      enabled: false
+      class: SQLiteRepository
+      database: data/context.db
+
+    postgres:
+      enabled: false
+      class: PostgreSQLRepository
+      host: localhost
+      port: 5432
+      database: cameal_context
+      username: cameal
+      password: ""
+
+    filesystem:
+      enabled: false
+      class: FilesystemRepository
+      root_directory: repository/context
+
+# -----------------------------------------------------------------------------
+# Context Storage
+# -----------------------------------------------------------------------------
+
+storage:
+
+  save_current_context: true
+
+  save_snapshots: true
+
+  save_versions: true
+
+  overwrite_existing: false
+
+  auto_create_repository: true
+
+# -----------------------------------------------------------------------------
+# Versioning
+# -----------------------------------------------------------------------------
+
+versioning:
+
+  enabled: true
+
+  strategy: incremental
+
+  initial_version: 1
+
+  keep_history: true
+
+# -----------------------------------------------------------------------------
+# Snapshots
+# -----------------------------------------------------------------------------
+
+snapshots:
+
+  enabled: true
+
+  immutable: true
+
+  create_on_update: true
+
+  create_on_validation: true
+
+  checksum: sha256
+
+# -----------------------------------------------------------------------------
+# Repository Metadata
+# -----------------------------------------------------------------------------
+
+metadata:
+
+  record_created_at: true
+
+  record_updated_at: true
+
+  record_created_by: true
+
+  record_schema_version: true
+
+  record_registry_version: true
+
+  record_ontology_version: true
+
+# -----------------------------------------------------------------------------
+# Provenance
+# -----------------------------------------------------------------------------
+
+provenance:
+
+  preserve_source: true
+
+  preserve_confidence: true
+
+  preserve_processing_history: true
+
+  preserve_lineage: true
+
+# -----------------------------------------------------------------------------
+# Cache
+# -----------------------------------------------------------------------------
+
+cache:
+
+  enabled: true
+
+  ttl_seconds: 3600
+
+  max_entries: 1000
+
+# -----------------------------------------------------------------------------
+# Lifecycle
+# -----------------------------------------------------------------------------
+
+lifecycle:
+
+  auto_archive: true
+
+  archive_after_days: 365
+
+  soft_delete: true
+
+# -----------------------------------------------------------------------------
+# Repository Events
+# -----------------------------------------------------------------------------
+
+events:
+
+  publish_events: true
+
+  event_types:
+
+    - ContextSaved
+    - ContextUpdated
+    - SnapshotCreated
+    - VersionCreated
+    - ContextArchived
+    - ContextDeleted
+
+# -----------------------------------------------------------------------------
+# Validation
+# -----------------------------------------------------------------------------
+
+validation:
+
+  store_invalid_contexts: false
+
+  quarantine_invalid_contexts: true
+
+# -----------------------------------------------------------------------------
+# Security
+# -----------------------------------------------------------------------------
+
+security:
+
+  encrypt_storage: false
+
+  verify_checksums: true
+
+# -----------------------------------------------------------------------------
+# Monitoring
+# -----------------------------------------------------------------------------
+
+monitoring:
+
+  collect_metrics: true
+
+  metrics:
+
+    - contexts_saved
+    - contexts_loaded
+    - snapshots_created
+    - versions_created
+    - repository_size
+    - cache_hits
+    - cache_misses
+    - storage_errors

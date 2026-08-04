@@ -1,0 +1,32 @@
+version: 1.0.0
+
+name: model_profile
+
+description: >
+  Defines metadata requirements for AI, statistical,
+  and simulation model outputs.
+
+required:
+
+  identity:
+    - model_id
+    - name
+    - version
+
+  model:
+    - model_type
+    - algorithm
+    - purpose
+
+  training:
+    - training_data
+    - validation_method
+
+  governance:
+    - explainability
+    - human_review
+    - limitations
+
+  lifecycle:
+    - deployment_status
+    - monitoring_status

@@ -1,0 +1,55 @@
+version: 1.0.0
+
+external_ontologies:
+
+
+  geospatial:
+
+    name:
+      GeoNames
+
+    namespace:
+      https://www.geonames.org/
+
+    maps_to:
+
+      - spatial.location
+
+
+  biodiversity:
+
+    name:
+      GBIF
+
+    namespace:
+      https://www.gbif.org/
+
+    maps_to:
+
+      - environmental.species
+
+
+  climate:
+
+    name:
+      IPCC AR6
+
+    namespace:
+      IPCC Climate Ontology
+
+    maps_to:
+
+      - environmental.climate_risk
+
+
+  organizations:
+
+    name:
+      W3C Organization Ontology
+
+    namespace:
+      https://www.w3.org/TR/vocab-org/
+
+    maps_to:
+
+      - institutional.organization

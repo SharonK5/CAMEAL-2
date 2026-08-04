@@ -1,0 +1,60 @@
+version: 1.0.0
+
+id: temporal
+
+name: Temporal Context
+
+description: >
+  Defines time-related characteristics including periods,
+  validity, trends, cycles, and change.
+
+dimension: temporal
+
+required: true
+
+attributes:
+
+  timestamp:
+    type: datetime
+    required: false
+
+
+  period:
+    type: object
+    required: true
+
+    properties:
+
+      start:
+        type: date
+
+      end:
+        type: date
+
+
+  frequency:
+    type: enum
+
+    values:
+      - real_time
+      - hourly
+      - daily
+      - weekly
+      - monthly
+      - quarterly
+      - annual
+      - seasonal
+
+
+  lifecycle:
+    type: enum
+
+    values:
+      - historical
+      - current
+      - forecast
+      - projected
+
+
+validation:
+  require_temporal_reference: true

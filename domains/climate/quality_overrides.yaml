@@ -1,0 +1,284 @@
+# =============================================================================
+# CAMEAL Climate Domain Quality Overrides
+# =============================================================================
+# Extends global quality parameters with climate-specific evaluation criteria.
+#
+# Applies to:
+# - Climate observations
+# - Climate projections
+# - Remote sensing products
+# - Climate risk assessments
+# - Early warning systems
+#
+# Inherits from:
+# knowledge/parameters/quality.yaml
+# =============================================================================
+
+version: "1.0.0"
+
+metadata:
+
+  domain: climate
+
+  description: >
+    Climate-specific quality parameters for evaluating
+    reliability, uncertainty, spatial validity, temporal
+    consistency, and scientific robustness.
+
+
+# =============================================================================
+# Climate Evidence Quality
+# =============================================================================
+
+evidence:
+
+  dimensions:
+
+    scientific_validity:
+      weight: 0.25
+      minimum_score: 0.85
+
+      criteria:
+        - peer_reviewed_methodology
+        - documented_algorithm
+        - scientific_consensus_alignment
+
+
+    data_provenance:
+      weight: 0.20
+      minimum_score: 0.90
+
+      criteria:
+        - data_source_identified
+        - acquisition_date_available
+        - processing_chain_documented
+
+
+    uncertainty_characterization:
+      weight: 0.20
+      minimum_score: 0.85
+
+      criteria:
+        - uncertainty_range_available
+        - confidence_interval_reported
+        - assumptions_documented
+
+
+    spatial_accuracy:
+      weight: 0.15
+      minimum_score: 0.80
+
+      criteria:
+        - geographic_reference_present
+        - resolution_documented
+
+
+    temporal_accuracy:
+      weight: 0.20
+      minimum_score: 0.80
+
+      criteria:
+        - observation_period_defined
+        - temporal_frequency_known
+
+
+# =============================================================================
+# Climate Dataset Quality
+# =============================================================================
+
+data:
+
+  climate_dataset:
+
+    completeness:
+
+      minimum_score: 0.90
+
+      required_fields:
+
+        - spatial_reference
+        - temporal_reference
+        - measurement_unit
+        - data_source
+        - processing_method
+
+
+    missing_data:
+
+      maximum_allowed: 0.10
+
+
+    anomaly_detection:
+
+      enabled: true
+
+      acceptable_outlier_rate:
+        maximum: 0.05
+
+
+# =============================================================================
+# Climate Model Quality
+# =============================================================================
+
+models:
+
+  projection_quality:
+
+    dimensions:
+
+      model_performance:
+
+        weight: 0.30
+        minimum_score: 0.80
+
+
+      historical_validation:
+
+        weight: 0.25
+        minimum_score: 0.85
+
+
+      scenario_documentation:
+
+        weight: 0.20
+        minimum_score: 0.90
+
+
+      uncertainty_reporting:
+
+        weight: 0.25
+        minimum_score: 0.85
+
+
+    accepted_scenarios:
+
+      - SSP1-2.6
+      - SSP2-4.5
+      - SSP3-7.0
+      - SSP5-8.5
+
+
+# =============================================================================
+# Remote Sensing Quality
+# =============================================================================
+
+remote_sensing:
+
+  requirements:
+
+    satellite_products:
+
+      required:
+
+        - sensor
+        - acquisition_date
+        - spatial_resolution
+        - processing_level
+
+
+      minimum_quality_score:
+        value: 0.85
+
+
+    cloud_coverage:
+
+      maximum_allowed:
+        percentage: 20
+
+
+# =============================================================================
+# Climate Risk Assessment Quality
+# =============================================================================
+
+risk_assessment:
+
+  dimensions:
+
+    hazard_accuracy:
+
+      weight: 0.30
+
+      minimum_score: 0.85
+
+
+    exposure_accuracy:
+
+      weight: 0.25
+
+      minimum_score: 0.80
+
+
+    vulnerability_accuracy:
+
+      weight: 0.25
+
+      minimum_score: 0.80
+
+
+    adaptation_relevance:
+
+      weight: 0.20
+
+      minimum_score: 0.85
+
+
+# =============================================================================
+# CAMEAL Climate Early Warning Quality
+# =============================================================================
+
+early_warning:
+
+  signal_quality:
+
+    minimum_confidence:
+      value: 0.85
+
+
+  alert_generation:
+
+    minimum_evidence_sources:
+      value: 3
+
+
+    minimum_confirmation_period:
+      value: "2 cycles"
+
+
+  false_positive_rate:
+
+    maximum_allowed:
+      value: 0.10
+
+
+# =============================================================================
+# Climate Data Sources Trust Profile
+# =============================================================================
+
+trusted_sources:
+
+  satellite:
+
+    - MODIS
+    - Sentinel-2
+    - Landsat
+
+
+  climate_models:
+
+    - CMIP6
+
+
+  reanalysis:
+
+    - ERA5
+    - ERA5-Land
+
+
+  precipitation:
+
+    - CHIRPS
+
+
+  soil_moisture:
+
+    - NASA_SM

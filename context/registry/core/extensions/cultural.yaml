@@ -1,0 +1,28 @@
+version: 1.0.0
+
+id: cultural
+
+name: Cultural Context
+
+description: >
+  Represents cultural norms, practices, languages,
+  and community considerations.
+
+dimension: cultural
+
+attributes:
+
+  language:
+    type: list
+
+
+  traditions:
+    type: list
+
+
+  community_practices:
+    type: list
+
+
+  acceptance_factors:
+    type: list

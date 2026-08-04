@@ -1,0 +1,39 @@
+assets_repository/
+│
+├── README.md
+├── ARCHITECTURE.md
+├── DESIGN.md
+├── API.md
+├── manifest.yaml
+├── index.yaml
+│
+├── storage/
+│   ├── raw/
+│   ├── processed/
+│   ├── curated/
+│   └── archived/
+│
+├── assets/
+│   ├── documents/
+│   ├── datasets/
+│   ├── imagery/
+│   ├── models/
+│   ├── code/
+│   ├── reports/
+│   └── multimedia/
+│
+├── metadata/
+│
+├── provenance/
+│
+├── lifecycle/
+│
+├── versioning/
+│
+├── access/
+│
+├── validation/
+│
+├── checksums/
+│
+└── tests/

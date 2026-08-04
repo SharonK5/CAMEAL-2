@@ -1,0 +1,31 @@
+version: 1.0.0
+
+name: api_profile
+
+description: >
+  Defines metadata requirements for machine-accessible
+  data services.
+
+required:
+
+  identity:
+    - source_id
+    - name
+
+  endpoint:
+    - url
+    - protocol
+    - authentication_method
+
+  service:
+    - provider
+    - response_format
+    - rate_limits
+
+  security:
+    - access
+    - sensitivity
+
+  monitoring:
+    - availability
+    - uptime_tracking

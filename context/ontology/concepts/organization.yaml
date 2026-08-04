@@ -1,0 +1,36 @@
+concept: Organization
+
+parent: Actor
+
+description: >
+  A formal entity with defined structure, mandate,
+  ownership, or operational responsibility.
+
+subtypes:
+  - government_agency
+  - NGO
+  - private_company
+  - research_institution
+  - cooperative
+  - community_based_organization
+
+attributes:
+
+  required:
+    - id
+    - name
+    - organization_type
+
+  optional:
+    - registration_id
+    - mandate
+    - sector
+    - hierarchy_level
+    - jurisdiction
+
+relationships:
+  - governs
+  - implements
+  - funds
+  - partners_with
+  - reports_to

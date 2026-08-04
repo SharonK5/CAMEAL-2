@@ -1,0 +1,58 @@
+dimension: environmental
+
+version: "1.0"
+
+description:
+  Defines environmental conditions influencing systems.
+
+
+entity_types:
+
+  climate_zone:
+
+  ecosystem:
+
+  watershed:
+
+  soil_type:
+
+  rainfall_pattern:
+
+  temperature_zone:
+
+  hazard_zone:
+
+
+attributes:
+
+  required:
+
+    - id
+    - type
+
+
+optional:
+
+    - measurements
+    - thresholds
+    - indicators
+    - sensors
+
+
+relationships:
+
+  influences:
+
+  affected_by:
+
+  correlates_with:
+
+
+validation:
+
+  measurement_units_required: true
+
+
+inference:
+
+  - rule: climate_condition_affects_operational_risk

@@ -1,0 +1,343 @@
+version: "1.0.0"
+
+metadata:
+  name: "CAMEAL Context Confidence Rules"
+  description: >
+    Defines confidence calculation, propagation, degradation,
+    and escalation rules for contextual assertions.
+
+  owner: "CAMEAL Context Engine"
+
+
+confidence_model:
+
+  scale:
+    minimum: 0.0
+    maximum: 1.0
+
+
+  interpretation:
+
+    very_low:
+      range: "0.00-0.39"
+      action: "REJECT_OR_ENRICH"
+
+    low:
+      range: "0.40-0.59"
+      action: "REQUIRE_REVIEW"
+
+    medium:
+      range: "0.60-0.79"
+      action: "ALLOW_WITH_WARNING"
+
+    high:
+      range: "0.80-0.94"
+      action: "ACCEPT"
+
+    verified:
+      range: "0.95-1.00"
+      action: "TRUST"
+
+
+# --------------------------------------------------
+# Base confidence by acquisition method
+# --------------------------------------------------
+
+base_confidence:
+
+
+  source_types:
+
+    authoritative_source:
+      confidence: 0.95
+      examples:
+        - government_registry
+        - official_policy
+        - statutory_document
+
+
+    validated_dataset:
+      confidence: 0.90
+
+
+    research_publication:
+      confidence: 0.85
+
+
+    organizational_report:
+      confidence: 0.75
+
+
+    user_submitted:
+      confidence: 0.50
+
+
+    inferred:
+      confidence: 0.60
+
+
+
+# --------------------------------------------------
+# Context dimension confidence
+# --------------------------------------------------
+
+dimension_confidence:
+
+
+  spatial:
+
+    verified_coordinates:
+      score: 0.95
+
+    administrative_lookup:
+      score: 0.90
+
+    inferred_from_parent:
+      score: 0.70
+
+
+
+  temporal:
+
+    exact_timestamp:
+      score: 0.95
+
+    reporting_period:
+      score: 0.85
+
+    estimated_period:
+      score: 0.60
+
+
+
+  jurisdictional:
+
+    legal_assignment:
+      score: 0.95
+
+    institutional_mapping:
+      score: 0.85
+
+    inferred_authority:
+      score: 0.65
+
+
+
+  institutional:
+
+    registered_entity:
+      score: 0.95
+
+    verified_actor:
+      score: 0.90
+
+    inferred_actor:
+      score: 0.60
+
+
+
+  operational:
+
+    measured_activity:
+      score: 0.90
+
+    reported_activity:
+      score: 0.75
+
+    inferred_activity:
+      score: 0.60
+
+
+
+  environmental:
+
+    sensor_observation:
+      score: 0.95
+
+    satellite_observation:
+      score: 0.90
+
+    modeled_estimate:
+      score: 0.70
+
+
+
+# --------------------------------------------------
+# Confidence combination rules
+# --------------------------------------------------
+
+aggregation:
+
+
+  method: "weighted_geometric_mean"
+
+
+  weights:
+
+    spatial: 0.15
+    temporal: 0.15
+    jurisdictional: 0.20
+    institutional: 0.20
+    operational: 0.15
+    environmental: 0.15
+
+
+  missing_dimension_penalty:
+
+    enabled: true
+
+    penalty: 0.15
+
+
+
+# --------------------------------------------------
+# Confidence modification rules
+# --------------------------------------------------
+
+adjustments:
+
+
+  increase:
+
+
+    human_verified:
+
+      condition:
+        reviewer_status: approved
+
+      adjustment:
+        +0.10
+
+
+    multiple_confirming_sources:
+
+      condition:
+        independent_sources >= 3
+
+      adjustment:
+        +0.05
+
+
+
+  decrease:
+
+
+    conflicting_sources:
+
+      condition:
+        unresolved_conflict: true
+
+      adjustment:
+        -0.25
+
+
+
+    stale_context:
+
+      condition:
+
+        age_days > threshold
+
+      adjustment:
+        -0.10
+
+
+
+    inferred_chain:
+
+      condition:
+
+        inference_depth > 2
+
+      adjustment:
+        -0.15
+
+
+
+# --------------------------------------------------
+# Confidence propagation
+# --------------------------------------------------
+
+propagation:
+
+
+  inheritance:
+
+
+    parent_context:
+
+      rule:
+
+        child_confidence <= parent_confidence
+
+
+
+  derived_objects:
+
+
+    rule:
+
+      derived_confidence:
+
+        formula:
+
+          source_confidence *
+          inference_confidence
+
+
+
+# --------------------------------------------------
+# Escalation rules
+# --------------------------------------------------
+
+escalation:
+
+
+  hitl_required:
+
+
+    - condition:
+
+        confidence < 0.60
+
+      action:
+        send_to: HITL_REVIEW_QUEUE
+
+
+
+    - condition:
+
+        unresolved_conflict: true
+
+      action:
+        send_to: ADJUDICATION
+
+
+
+  automatic_block:
+
+
+    - condition:
+
+        confidence < 0.40
+
+      action:
+        reject_context
+
+
+
+# --------------------------------------------------
+# Audit requirements
+# --------------------------------------------------
+
+audit:
+
+
+  record:
+
+    - original_confidence
+    - adjustment_history
+    - inference_chain
+    - validation_results
+    - reviewer_actions
+    - final_confidence
