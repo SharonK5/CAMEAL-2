@@ -1,0 +1,9 @@
+# ingestion/policies/storage.yaml
+provider: local
+base_path: /data/artifacts
+retention_days: 30
+# New fields using enums (values as strings)
+default_artifact_type: source_document
+default_lifecycle_state: created
+default_serialization: json
+default_compression: none

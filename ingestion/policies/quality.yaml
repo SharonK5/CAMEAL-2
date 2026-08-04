@@ -1,0 +1,5 @@
+# ingestion/policies/quality.yaml
+min_confidence: 0.8
+required_fields:
+  - content
+  - metadata.title

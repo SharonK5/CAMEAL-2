@@ -1,0 +1,89 @@
+version: "1.0"
+
+connector:
+  name: redis_stream
+  type: messaging
+  protocol: redis
+
+
+description:
+  Redis Streams ingestion connector.
+
+
+required:
+
+  - host
+  - stream
+
+
+properties:
+
+  host:
+
+    type: string
+
+
+  port:
+
+    type: integer
+
+    default: 6379
+
+
+  database:
+
+    type: integer
+
+    default: 0
+
+
+  stream:
+
+    type: string
+
+
+  consumer_group:
+
+    type: string
+
+    default: cameal-group
+
+
+  consumer_name:
+
+    type: string
+
+
+  authentication:
+
+    type: object
+
+    properties:
+
+      password:
+
+        type: secret
+
+
+consumer:
+
+  batch_size:
+
+    type: integer
+
+    default: 100
+
+
+  block_timeout_ms:
+
+    type: integer
+
+    default: 5000
+
+
+health:
+
+  checks:
+
+    - redis_connection
+    - stream_access

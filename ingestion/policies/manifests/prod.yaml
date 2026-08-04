@@ -1,0 +1,13 @@
+# ingestion/policies/manifests/prod.yaml
+version: "1.0"
+domain: ingestion
+
+policies:
+  storage:
+    file: storage.yaml
+    version: "1.0"
+    required: true
+    data:
+      provider: s3
+      bucket: my-prod-bucket
+      default_compression: gzip

@@ -1,0 +1,3 @@
+# ingestion/policies/provenance.yaml
+capture: true
+store_lineage: true

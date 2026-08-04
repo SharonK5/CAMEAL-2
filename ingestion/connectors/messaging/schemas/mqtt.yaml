@@ -1,0 +1,89 @@
+version: "1.0"
+
+connector:
+  name: mqtt
+  type: messaging
+  protocol: mqtt
+
+
+description:
+  MQTT IoT telemetry connector.
+
+
+required:
+
+  - broker
+  - topic
+
+
+properties:
+
+  broker:
+    type: string
+
+
+  port:
+    type: integer
+    default: 8883
+
+
+  topic:
+    type: string
+
+
+  qos:
+
+    type: integer
+
+    allowed:
+      - 0
+      - 1
+      - 2
+
+    default: 1
+
+
+  client_id:
+
+    type: string
+
+
+  authentication:
+
+    type: object
+
+    properties:
+
+      username:
+        type: string
+
+      password:
+        type: secret
+
+
+  tls:
+
+    type: object
+
+    properties:
+
+      enabled:
+        type: boolean
+        default: true
+
+      certificate:
+        type: path
+
+
+  retain:
+
+    type: boolean
+    default: false
+
+
+health:
+
+  checks:
+
+    - broker_connection
+    - topic_subscription

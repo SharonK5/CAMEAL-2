@@ -1,0 +1,4 @@
+# ingestion/policies/ocr.yaml
+enabled: false
+engine: tesseract
+languages: ["eng"]

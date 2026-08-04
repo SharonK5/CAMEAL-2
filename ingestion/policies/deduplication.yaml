@@ -1,0 +1,4 @@
+# ingestion/policies/deduplication.yaml
+enabled: true
+method: hash
+hash_algo: sha256

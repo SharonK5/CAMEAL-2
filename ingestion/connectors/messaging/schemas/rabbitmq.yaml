@@ -1,0 +1,98 @@
+version: "1.0"
+
+connector:
+  name: rabbitmq
+  type: messaging
+  protocol: amqp
+
+
+description:
+  RabbitMQ message broker connector.
+
+
+required:
+  - host
+  - queue
+
+
+properties:
+
+  host:
+    type: string
+
+  port:
+    type: integer
+    default: 5672
+
+  virtual_host:
+    type: string
+    default: /
+
+  queue:
+    type: string
+
+
+  exchange:
+
+    type: string
+
+
+  routing_key:
+
+    type: string
+
+
+  authentication:
+
+    type: object
+
+    required:
+      - username
+      - password
+
+    properties:
+
+      username:
+        type: string
+
+      password:
+        type: secret
+
+
+  tls:
+
+    type: object
+
+    properties:
+
+      enabled:
+        type: boolean
+        default: true
+
+      certificate:
+        type: path
+
+      key:
+        type: path
+
+
+consumer:
+
+  prefetch_count:
+    type: integer
+    default: 100
+
+  acknowledgement:
+    type: string
+    allowed:
+      - auto
+      - manual
+    default: manual
+
+
+health:
+
+  checks:
+
+    - broker_connection
+    - queue_access

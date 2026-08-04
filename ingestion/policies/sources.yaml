@@ -1,0 +1,27 @@
+sources:
+
+  local_pc:
+
+    connector: local_directory
+
+    enabled: true
+
+    config:
+
+      path: "/home/sharon/Documents/CAMEAL_DATA"
+
+      recursive: true
+
+      include:
+
+        - "*.pdf"
+        - "*.docx"
+        - "*.xlsx"
+        - "*.csv"
+        - "*.json"
+
+      exclude:
+
+        - "~$*"
+        - "*.tmp"
+        - ".git"

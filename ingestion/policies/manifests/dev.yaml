@@ -1,0 +1,21 @@
+# ingestion/policies/manifests/dev.yaml
+version: "1.0"
+domain: ingestion
+
+policies:
+  chunking:
+    file: chunking.yaml
+    version: "1.1"
+    required: true
+  ocr:
+    file: ocr.yaml
+    version: "1.0"
+    required: true          # enable OCR in dev
+  storage:
+    file: storage.yaml
+    version: "1.0"
+    required: true
+    # override storage provider for dev
+    data:
+      provider: local
+      base_path: /tmp/dev_artifacts

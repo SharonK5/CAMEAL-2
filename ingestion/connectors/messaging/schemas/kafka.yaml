@@ -1,0 +1,109 @@
+
+version: "1.0"
+
+connector:
+  name: kafka
+  type: messaging
+  protocol: kafka
+
+description:
+  Apache Kafka event streaming connector configuration.
+
+required:
+  - bootstrap_servers
+  - topic
+
+properties:
+
+  bootstrap_servers:
+    type: string
+    description: Kafka broker addresses
+
+  topic:
+    type: string
+    description: Kafka topic name
+
+  consumer_group:
+    type: string
+    default: cameal-ingestion
+
+  client_id:
+    type: string
+    default: cameal-client
+
+  security_protocol:
+    type: string
+    allowed:
+      - PLAINTEXT
+      - SASL_PLAINTEXT
+      - SASL_SSL
+      - SSL
+    default: SASL_SSL
+
+  authentication:
+    type: object
+
+    properties:
+
+      mechanism:
+        type: string
+        allowed:
+          - PLAIN
+          - SCRAM-SHA-256
+          - SCRAM-SHA-512
+
+      username:
+        type: string
+
+      password:
+        type: secret
+
+
+  ssl:
+    type: object
+
+    properties:
+
+      certificate:
+        type: path
+
+      key:
+        type: path
+
+      ca:
+        type: path
+
+
+  consumer:
+
+    type: object
+
+    properties:
+
+      auto_offset_reset:
+        type: string
+        allowed:
+          - earliest
+          - latest
+        default: latest
+
+      batch_size:
+        type: integer
+        default: 100
+
+      timeout_ms:
+        type: integer
+        default: 5000
+
+
+health:
+  checks:
+    - broker_connection
+    - topic_access
+    - authentication
+
+
+security:
+  encryption_required: true
+  secrets_required:
+    - authentication.password

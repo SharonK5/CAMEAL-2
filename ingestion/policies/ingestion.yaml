@@ -1,0 +1,123 @@
+# ingestion/policies/ingestion.yaml
+
+version: "1.0"
+
+runtime:
+
+  default_workflow: document
+
+  max_workers: 8
+
+  retries:
+    max_attempts: 3
+    backoff_seconds: 5
+
+  fail_fast: true
+
+  continue_on_warning: true
+
+  audit_enabled: true
+
+
+features:
+
+  authentication: true
+
+  integrity_check: true
+
+  checksum: true
+
+  duplicate_detection: true
+
+  metadata_extraction: true
+
+  parsing: true
+
+  cleaning: true
+
+  normalization: true
+
+  chunking: true
+
+  evidence_mapping: true
+
+  provenance_capture: true
+
+  quality_assessment: true
+
+  storage: true
+
+  ocr: true
+
+
+limits:
+
+  max_file_size_mb: 2048
+
+  max_batch_size: 10000
+
+  max_documents_per_batch: 5000
+
+  max_parallel_documents: 8
+
+
+timeouts:
+
+  acquisition_seconds: 120
+
+  parsing_seconds: 300
+
+  chunking_seconds: 300
+
+  storage_seconds: 180
+
+
+logging:
+
+  level: INFO
+
+  audit_events: true
+
+  stage_timing: true
+
+  failed_stage_details: true
+
+
+error_handling:
+
+  stop_on_stage_failure: true
+
+  preserve_partial_artifacts: true
+
+  record_stage_errors: true
+
+
+governance:
+
+  require_provenance: true
+
+  require_quality_assessment: true
+
+  require_validation: true
+
+  require_checksum: true
+
+  immutable_artifacts: true
+
+
+performance:
+
+  cache_parsers: true
+
+  cache_policies: true
+
+  cache_providers: true
+
+
+security:
+
+  verify_checksums: true
+
+  sanitize_metadata: true
+
+  validate_file_types: true

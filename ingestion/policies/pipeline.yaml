@@ -1,0 +1,50 @@
+version: "1.0"
+
+pipelines:
+
+  document:
+    description: Standard document ingestion pipeline
+    stages:
+      - acquisition
+      - authentication
+      - format_detection
+      - integrity_check
+      - checksum
+      - duplicate_detection
+      - metadata_extraction
+      - parsing
+      - cleaning
+      - normalization
+      - chunking
+      - evidence_mapping
+      - provenance_capture
+      - quality_assessment
+      - storage
+
+
+  batch:
+    description: Batch ingestion pipeline
+    stages:
+      - acquisition
+      - authentication
+      - format_detection
+      - integrity_check
+      - checksum
+      - duplicate_detection
+      - metadata_extraction
+      - parsing
+      - chunking
+      - storage
+
+
+  evidence:
+    description: Evidence extraction pipeline
+    stages:
+      - acquisition
+      - authentication
+      - format_detection
+      - extraction
+      - evidence_mapping
+      - provenance_capture
+      - quality_assessment
+      - storage

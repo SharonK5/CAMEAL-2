@@ -1,0 +1,6 @@
+# ingestion/policies/security.yaml
+encryption: false
+allowed_sources:
+  - file://
+  - s3://
+  - https://

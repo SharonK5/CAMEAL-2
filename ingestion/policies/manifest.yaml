@@ -1,0 +1,37 @@
+# ingestion/policies/manifest.yaml
+version: "1.0"
+domain: ingestion
+
+policies:
+  ingestion:
+    file: ingestion.yaml
+    version: "1.0"
+    required: true
+  security:
+    file: security.yaml
+    version: "1.0"
+    required: true
+  provenance:
+    file: provenance.yaml
+    version: "1.0"
+    required: true
+  chunking:
+    file: chunking.yaml
+    version: "1.0"
+    required: true
+  deduplication:
+    file: deduplication.yaml
+    version: "1.0"
+    required: true
+  ocr:
+    file: ocr.yaml
+    version: "1.0"
+    required: false
+  storage:
+    file: storage.yaml
+    version: "1.0"
+    required: true
+  quality:
+    file: quality.yaml
+    version: "1.0"
+    required: true
